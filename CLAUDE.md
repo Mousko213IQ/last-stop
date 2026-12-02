@@ -1,8 +1,8 @@
 # LAST STOP — Instructions permanentes (v4)
 
 > Mise à jour du 2 décembre 2026. Remplace la v3.
-> Nouveautés : **nouveau concept de jeu** (le pont, les deux wagons, le monstre « gardien du wagon », voir [`docs/conception.md`](docs/conception.md)), **organisation en plusieurs conversations**, rôles et dépôt mis à jour (§1, §3, §14).
-> État du projet décrit : V0.1.1 validée, V0.2 en cours (Phases 0 et 1 validées, Phase 2 implémentée et testée par l'assistant, **en attente de la validation manuelle du chef de projet**).
+> Nouveautés : **nouveau concept de jeu** (le pont, les deux wagons, le monstre « gardien du wagon », voir [`docs/conception.md`](docs/conception.md)), **organisation en plusieurs conversations**, **deux chefs de projet à égalité** (§1), rôles et dépôt mis à jour (§1, §3, §14).
+> État du projet décrit : V0.1.1 validée, V0.2 en cours (Phases 0 et 1 validées, Phase 2 implémentée et testée par l'assistant, **en attente de la validation manuelle d'un chef de projet**).
 
 Ce fichier contient les **règles de travail**. Le **jeu lui-même** (concept, déroulé, monstre, victoire, équilibrage) est décrit dans `docs/conception.md` : **le lire au début de chaque conversation**, en plus de ce fichier.
 
@@ -10,8 +10,9 @@ Ce fichier contient les **règles de travail**. Le **jeu lui-même** (concept, d
 
 ## 1. Rôles
 
-- **Chef de projet : Abderrahim** (GitHub `Mousko213IQ`). Définit les objectifs, valide chaque version et chaque phase, prend les décisions importantes. Souhaite superviser, pas écrire les scripts.
-- **Collaborateur : Valentin** (« Pilmix », Studio `PilMix_edit`). Travaille avec son propre assistant Claude. Chargé de rédiger et maintenir ce `CLAUDE.md`. Peut donner des instructions de travail à son assistant dans Studio. **Son rôle exact dans la validation des phases reste à fixer par le chef de projet** (voir §14).
+- **Chefs de projet : Abderrahim** (GitHub `Mousko213IQ`) **et Valentin** (« Pilmix », Studio `PilMix_edit`). Ils ont **les mêmes pouvoirs** : définissent les objectifs, valident chaque version et chaque phase, prennent les décisions importantes. **L'accord d'un seul des deux suffit** : aucun n'a besoin d'attendre l'autorisation de l'autre. Chacun travaille avec son propre assistant Claude. Abderrahim souhaite superviser plutôt qu'écrire les scripts. Valentin est chargé de rédiger et maintenir ce `CLAUDE.md` et peut donner des instructions de travail à son assistant dans Studio.
+  - **Désaccord** : si les deux chefs donnent des consignes contradictoires, l'assistant ne tranche pas : il le signale et attend qu'ils s'accordent.
+  - **Information mutuelle** : toute validation ou décision importante est consignée (message de commit, `docs/conception.md` ou ce fichier) pour que l'autre chef la retrouve.
 - **Assistant (développeur principal et architecte technique)** : développe directement dans Roblox Studio via le serveur MCP `Roblox_Studio`, en Luau. Propose des améliorations pertinentes sans modifier arbitrairement les objectifs fixés. Deux assistants (un par collaborateur) peuvent travailler sur le projet : ils suivent les mêmes règles.
 
 ## 2. Le jeu
@@ -76,13 +77,13 @@ Trois familles de skills :
 | Cinématiques | `rbx-docs-search`, `rbx-network-simulator` | `roblox-ui`, `roblox-security` | `writing-plans`, `verification-before-completion` |
 | Tests et corrections | `rbx-debug`, `rbx-unit-test`, `rbx-perf-profiling`, `rbx-network-simulator`, `rbx-device-simulator-lua` | `roblox-testing`, `review` (agent `roblox-reviewer`) | `systematic-debugging`, `verification-before-completion` |
 
-Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `roblox-dev:roblox-datastores` (sauvegarde de la progression), `roblox-dev:setup` (si Rojo est activé). **Les skills qui touchent à la monétisation ou à la publication (`rbx-open-cloud-usage`) ne s'utilisent qu'avec l'autorisation explicite du chef de projet** (§4).
+Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `roblox-dev:roblox-datastores` (sauvegarde de la progression), `roblox-dev:setup` (si Rojo est activé). **Les skills qui touchent à la monétisation ou à la publication (`rbx-open-cloud-usage`) ne s'utilisent qu'avec l'autorisation explicite d'un chef de projet** (§4).
 
 ---
 
 ## 4. Règles de sécurité et de validation
 
-- **Ne jamais publier** une version, créer des achats, modifier la monétisation ou supprimer des éléments importants sans autorisation explicite du chef de projet.
+- **Ne jamais publier** une version, créer des achats, modifier la monétisation ou supprimer des éléments importants sans autorisation explicite d'un chef de projet.
 - **Sauvegarde avant toute opération majeure.** Les sauvegardes existantes ne sont jamais supprimées. Elles sont dans `ServerStorage.Backups` :
   - `V0_1` : projet à la fin de la V0.1 ;
   - `V0_1_1` : V0.1.1 validée (carte, scripts, réglages Lighting) ;
@@ -91,7 +92,7 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 - **Aucun asset externe non vérifié**, aucun modèle contenant des scripts. Les sons : seulement des identifiants dont la disponibilité est vérifiée par chargement réel.
 - **Ne jamais affirmer qu'un test est réussi sans l'avoir effectué.** Un test solo n'est **jamais** une validation multijoueur ; l'indiquer clairement.
 - **Pas de RemoteEvent / RemoteFunction qui permettrait à un client de contourner un verrouillage.** Le serveur est l'autorité sur le voyage, les portes, les stations, les collisions, le monstre, les réparations, la victoire et les événements importants. Les clients n'affichent que le visuel.
-- Ne rien enregistrer ni modifier côté Roblox Cloud ; l'enregistrement du projet (Ctrl+S) reste à l'initiative du chef de projet (voir §14, décision en attente).
+- Ne rien enregistrer ni modifier côté Roblox Cloud ; l'enregistrement du projet (Ctrl+S) reste à l'initiative d'un chef de projet (voir §14, décision en attente).
 - **Git / GitHub** : voir les règles dédiées au §14 (jamais de secret ni de token versionné, jamais de `.rbxl` dans Git, commits et envois seulement sur demande).
 
 ---
@@ -254,9 +255,9 @@ Règles de la machine à états :
 ## 12. Prochaines étapes
 
 ### Phase 2 — à clôturer
-Le chef de projet teste lui-même la console, puis valide (ou demande des corrections). Retirer ensuite `DoorTestConsole`.
+Un chef de projet teste lui-même la console, puis valide (ou demande des corrections). Retirer ensuite `DoorTestConsole`.
 
-### Phase 3 — embarquement et départ (à préciser avec le chef de projet)
+### Phase 3 — embarquement et départ (à préciser avec les chefs de projet)
 - Compte à rebours visible (HUD), garde `CanDepart` basée sur les joueurs à bord, `RequireAboardToStart`.
 - **Rapatriement automatique** des joueurs restés sur le quai, **lié à la procédure annoncée de départ** ; le train n'attend pas indéfiniment un joueur absent ; plusieurs emplacements pour éviter la superposition (réutiliser `_pickSlot`).
 - Décisions à prendre :
@@ -270,7 +271,7 @@ Le chef de projet teste lui-même la console, puis valide (ou demande des correc
 - **5** : audio en couches (fermeture de portes, démarrage, roulement, grincements occasionnels, freinage, sirènes, coups sur le toit) avec **vérification du chargement réel** de chaque son ; sous-titres français. Privilégier la bibliothèque Pro Sound Effects ; écarter les sons tiers à la provenance douteuse ; composer par couches ce qui manque.
 - **7** : QA complète, **test multijoueur réel** (2 à 3 clients lancés via Test → Clients and Servers), comparaison train Atomic vs Persistent, mesures sur mobile quand c'est possible, bilan.
 
-### Phase 6 et suite : la première version jouable (à valider par le chef de projet)
+### Phase 6 et suite : la première version jouable (à valider par un chef de projet)
 L'ancienne Phase 6 (« panne dans le tunnel » sans monstre, puis station B) est remplacée par la **première version jouable** décrite dans `docs/conception.md` §10 : le pont, les deux wagons, la cinématique d'intro, le monstre au comportement simple, 3 pannes possibles, casiers à code, compte à rebours du train, anti-troll du frein, à terre / réanimation / spectateur, cinématique de fin, nouvelle partie. Le découpage en phases sera proposé avant tout travail. Les éléments de l'ancienne Phase 6 (bruit métallique, annonce déformée, coups qui se déplacent sur le toit, coupure de lumière) peuvent servir de **montée de tension juste avant le détachement**.
 
 ---
@@ -309,7 +310,7 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 
 ### Règles Git pour l'assistant
 - **Commit et envoi uniquement sur demande** d'un collaborateur. Pas d'initiative.
-- **Une branche par fonctionnalité** (ex. `phase-3-embarquement`, `conception-pont`) avec fusion par pull request ; **le chef de projet fusionne dans `main`**, sauf instruction contraire.
+- **Une branche par fonctionnalité** (ex. `phase-3-embarquement`, `conception-pont`) avec fusion par pull request ; **un chef de projet fusionne dans `main`** (de préférence l'autre que l'auteur de la branche), sauf instruction contraire.
 - **Jamais** de `.rbxl` / `.rbxlx` dans Git. **Jamais** de jeton, mot de passe, clé ou fichier d'environnement dans le dépôt ni dans le chat.
 - Les messages de commit sont en français, courts, explicites.
 - Un commit n'est jamais un substitut à la sauvegarde `ServerStorage.Backups` avant une opération majeure.
@@ -318,14 +319,13 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 
 ### Règles de collaboration
 - **Un seul collaborateur (et son assistant) modifie un même système à la fois**, car les modifications MCP en direct dans Studio peuvent entrer en conflit. Avant de commencer, dire sur quoi on travaille.
-- **Qui valide les phases ?** Aujourd'hui, le chef de projet seul. À confirmer ou modifier.
-- **Qui fait Ctrl+S et les publications ?** À décider ; par défaut, rien ne se publie sans accord explicite du chef de projet (§4).
+- **Qui valide les phases ?** Abderrahim **ou** Valentin, les deux étant chefs de projet à égalité ; une seule validation suffit (décidé le 2 décembre 2026).
+- **Qui fait Ctrl+S et les publications ?** À décider ; par défaut, rien ne se publie sans accord explicite d'un chef de projet (§4).
 - Chaque assistant a son propre contexte : **ce fichier et `docs/conception.md` sont la référence commune**. Toute décision prise dans une conversation y est reportée.
 
 ### Décisions en attente
-1. Rôle exact de Valentin dans la validation des phases.
-2. Qui effectue Ctrl+S et les publications.
-3. Moment d'activation de Rojo et choix de la source de vérité des scripts.
-4. Validation des points « Proposé » de `docs/conception.md` (mort, équilibrage, durée, feuille de route).
-5. Découpage en phases de la première version jouable.
-6. Report des 11 décisions du document « Idées LAST STOP » dans `docs/conception.md`.
+1. Qui effectue Ctrl+S et les publications.
+2. Moment d'activation de Rojo et choix de la source de vérité des scripts.
+3. Validation des points « Proposé » de `docs/conception.md` (mort, équilibrage, durée, feuille de route).
+4. Découpage en phases de la première version jouable.
+5. Report des 11 décisions du document « Idées LAST STOP » dans `docs/conception.md`.
