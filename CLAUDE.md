@@ -60,6 +60,24 @@ Pour éviter les conversations trop longues, le travail est réparti en plusieur
 
 Chaque conversation de travail **commence par lire `CLAUDE.md` et `docs/conception.md`**. Si elle a besoin d'une décision de conception, elle la demande au lieu de l'inventer.
 
+### Skills à utiliser
+**Prérequis : le plugin `roblox-dev`** (annuaire de plugins Claude) doit être installé sur le compte du collaborateur. Au début de chaque conversation, l'assistant vérifie que ses skills sont disponibles (`roblox-dev:…`). S'ils manquent, il le signale et propose de l'ajouter (recherche du plugin « roblox-dev » puis carte d'installation) : **l'installation se fait par le collaborateur**, l'assistant ne peut pas l'imposer. Installé pour Valentin le 2 décembre ; **à installer côté Abderrahim**.
+
+Trois familles de skills :
+1. **Skills Roblox Studio** (fournis par le serveur MCP, toujours à jour) : appeler `list_roblox_skills` en début de tâche Roblox, puis `get_roblox_skill`. Ne jamais se fier à sa mémoire pour une API Roblox.
+2. **Plugin `roblox-dev`** : bonnes pratiques Luau / Roblox en production.
+3. **Skills de méthode `superpowers`** : façon de travailler.
+
+| Conversation | Skills Roblox Studio | Skills `roblox-dev` | Skills de méthode |
+|---|---|---|---|
+| Direction du projet | `rbx-docs-search` (vérifications) | — | `brainstorming` |
+| Systèmes de jeu | `rbx-docs-search`, `rbx-unit-test`, `rbx-configs-experimentation` (équilibrage) | `roblox-architecture`, `roblox-security`, `new-system`, `luau-strict-typing` | `writing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion` |
+| Décor et ambiance | `rbx-docs-search`, `rbx-scene-analysis`, `rbx-perf-profiling`, `rbx-device-simulator-lua` | `roblox-performance`, `roblox-ui` | `writing-plans`, `verification-before-completion` |
+| Cinématiques | `rbx-docs-search`, `rbx-network-simulator` | `roblox-ui`, `roblox-security` | `writing-plans`, `verification-before-completion` |
+| Tests et corrections | `rbx-debug`, `rbx-unit-test`, `rbx-perf-profiling`, `rbx-network-simulator`, `rbx-device-simulator-lua` | `roblox-testing`, `review` (agent `roblox-reviewer`) | `systematic-debugging`, `verification-before-completion` |
+
+Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `roblox-dev:roblox-datastores` (sauvegarde de la progression), `roblox-dev:setup` (si Rojo est activé). **Les skills qui touchent à la monétisation ou à la publication (`rbx-open-cloud-usage`) ne s'utilisent qu'avec l'autorisation explicite du chef de projet** (§4).
+
 ---
 
 ## 4. Règles de sécurité et de validation
