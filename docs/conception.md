@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026. Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -96,12 +96,17 @@ Il ne tue pas d'un coup : il **met à terre** (voir §7).
 3. **Réparer dans le wagon A** : chaque réparation fait du bruit et attire le monstre ; les autres couvrent (fenêtres, lumière).
 4. **Séquence finale** : desserrer le frein → le wagon repart, le monstre s'accroche, le wagon quitte le pont → **victoire**.
 
-### Anti-troll (Validé)
-Desserrer le frein = **action longue à maintenir**, suivie d'une **annonce dans les deux wagons** et d'un **compte à rebours de 10 s** visible de tous, pour que les joueurs du wagon B puissent revenir.
+### Anti-troll du départ (Validé)
+1. **Maintenir le frein 3 s** pour confirmer. Si le joueur relâche avant la fin, le maintien **revient à zéro** (principe du « maintenir pour confirmer » : on vérifie l'intention, pas l'effort).
+2. **Annonce dans les deux wagons** + **compte à rebours de 15 à 20 s** visible de tous (traversée la plus longue + marge), pour que les joueurs du wagon B puissent revenir. Valeur réglable.
+3. **Pas d'annulation** une fois le compte à rebours lancé (première version) : sinon un troll peut annuler en boucle jusqu'à l'arrivée du train. Si les tests montrent un besoin, on ajoutera une annulation par vote.
+
+### Réparations (Validé)
+La progression d'une réparation est **conservée** quand le joueur lâche (il peut fuir le monstre puis revenir finir).
 
 ### Défaites
 - Le train arrive avant le départ → **collision** (cinématique).
-- Tous les joueurs sont morts.
+- Tous les joueurs sont morts **ou à terre en même temps** (plus personne ne peut relever).
 - Un joueur absent du wagon A au départ est laissé sur le pont et **ne gagne pas**, même si l'équipe réussit.
 
 ### Note technique (Abderrahim)
@@ -109,19 +114,27 @@ La séquence finale n'a **pas besoin de faire réellement rouler le wagon** : le
 
 ---
 
-## 7. Mort et réanimation — Proposé
+## 7. Mort et réanimation — Validé
 
-Inspiré de DOORS (idée de Valentin) :
-1. **À terre** : un coup du monstre met le joueur au sol. Un coéquipier le **relève en maintenant une touche** quelques secondes. Sans aide en 30 s, ou deuxième coup → mort.
-2. **Réanimation jusqu'à la mi-partie** : tant que le compte à rebours n'est pas passé sous la moitié, un mort peut être ramené au **défibrillateur du wagon A**, **une fois par joueur**.
-3. **Mort définitive** après la mi-partie : **spectateur** jusqu'à la fin (au plus quelques minutes grâce à la durée courte).
+Trois étages :
+1. **À terre** : un coup du monstre met le joueur au sol. Un coéquipier le **relève sur place en maintenant une touche** quelques secondes, **partout** (dans un wagon comme sur le pont). Sans aide en 30 s, ou deuxième coup pendant qu'il est à terre → **mort**. Un joueur peut être mis à terre et relevé **plusieurs fois** par partie.
+2. **Défibrillateur** (idée de Valentin) : un **objet unique posé dans le wagon A**. N'importe quel joueur vivant peut le prendre et **l'apporter jusqu'au corps** pour réanimer le joueur mort, qui **se relève là où il est tombé**.
+   - Chaque joueur ne peut être réanimé au défibrillateur **qu'une seule fois** par partie.
+   - Possible seulement **jusqu'à la mi-partie** (tant que le compte à rebours du train n'est pas passé sous la moitié).
+   - Le défibrillateur **ne fait pas de bruit** (il n'attire pas le monstre).
+3. **Mort définitive** (après la mi-partie, ou défibrillateur déjà utilisé pour ce joueur) : **spectateur** jusqu'à la fin de la partie.
+
+**Solo** : personne ne peut relever le joueur, donc **un relevé automatique** au bout de 10 s, **une fois par partie**.
+
+> Écartés : porter le corps d'un joueur à terre jusqu'à un wagon (remplacé par le défibrillateur à transporter, plus simple à programmer) ; réserve de vies commune à l'équipe.
 
 ---
 
-## 8. Joueurs, durée et équilibrage — Proposé
+## 8. Joueurs, durée et équilibrage — Validé
 
 ### Nombre de joueurs
-Jeu pensé pour **2 à 6 joueurs** (maximum 6). Équilibrage initial pour 2 à 4, puis réglage solo et 6 après tests.
+Jeu pensé pour **2 à 6 joueurs** (maximum 6). **Équilibrage initial pour 2 à 4**, puis réglage solo et 6 après tests.
+La difficulté est fixée par le nombre de joueurs **au départ** de la partie :
 
 | Joueurs au départ | Pannes à réparer | Agressivité du monstre | Fenêtres qui cèdent |
 |---|---|---|---|
@@ -129,11 +142,16 @@ Jeu pensé pour **2 à 6 joueurs** (maximum 6). Équilibrage initial pour 2 à 4
 | 2-3 | 2 | moyenne | normalement |
 | 4-6 | 3 | élevée | vite |
 
-**Aides en solo** : volets métalliques qui se referment seuls après un délai ; **fusée éclairante** qui fait fuir le monstre une fois par partie ; la radio donne plus d'indices.
+**Joueurs qui quittent en cours de partie** : les **pannes restent** (déjà tirées et en cours), mais **l'agressivité du monstre est recalculée** selon le nombre de joueurs restants (pour éviter une défaite quasi certaine et sans faute de l'équipe).
 
-### Durée : 12 à 15 minutes par partie
-- Sur Roblox, les joueurs de passage partent en moins de 2 min ; les joueurs réguliers restent ~37 min par session (GameAnalytics, 2025). Les 5 % de meilleurs jeux tournent autour de 30 min par session.
-- Jeux comparables : Dead Rails 10-20 min par partie (mode court 15-25 min), DOORS 15-30 min par partie.
+**Compte à rebours du train** : un **temps de base unique (~11 min)**, **réglable séparément pour chaque palier** (1, 2-3, 4-6 joueurs). Le tableau ci-dessus garde une charge de travail proche par joueur ; les valeurs seront ajustées après les tests.
+
+**Aides en solo** (Plus tard, après la première version) : volets métalliques qui se referment seuls après un délai ; **fusée éclairante** qui fait fuir le monstre une fois par partie ; la radio donne plus d'indices. En première version, seul le **relevé automatique** (§7) aide le joueur solo.
+
+### Durée : 12 à 15 minutes par partie (Validé)
+- Sur Roblox, les joueurs de passage partent en moins de 2 min ; les joueurs réguliers restent ~37 min par session ([GameAnalytics, rapport Roblox 2025](https://www.gameanalytics.com/reports/2025-roblox-report)). Dans la moitié des jeux, une session moyenne ne dépasse pas 6 min, contre ~30 min pour les 5 % les meilleurs ([GameDev Reports, chiffres GameAnalytics 2023](https://gamedevreports.substack.com/p/gameanalytics-key-roblox-and-games)).
+- Jeux comparables : Dead Rails 10-20 min par partie, DOORS 15-30 min ([Earnaldo, blog comparatif, source moins solide](https://earnaldo.com/blog/dead-rails-vs-doors)) ; mode court de Dead Rails 15-25 min ([Pro Game Guides](https://progameguides.com/?p=1039634)).
+- **Cinématique d'intro de moins d'une minute, passable dès la 2ᵉ partie : indispensable.**
 - Objectif : **2 parties par session** pour un joueur régulier ; accroche dans les 2 premières minutes (cinématique courte, passable).
 - Le compte à rebours du train (~11 min) et toutes ces valeurs restent **réglables** et seront ajustés après les premiers tests.
 
@@ -169,21 +187,23 @@ Issu de l'analyse des jeux à succès (DOORS, 99 Nights in the Forest, Dead Rail
 
 ---
 
-## 10. Feuille de route du contenu — Proposé (à valider par le chef de projet)
+## 10. Feuille de route du contenu — Validé dans ses grandes lignes (découpage en phases à faire)
 
 ### Première version jouable
-Un pont, deux wagons, un monstre au comportement simple (saute de toit en toit, regarde par les fenêtres, attaque les joueurs dehors), **3 pannes possibles**, casiers à code, compte à rebours du train, cinématiques d'intro et de fin, à terre / réanimation / spectateur. **Pas de score ni de ré-attelage.**
+Un pont, deux wagons, un monstre au comportement simple (saute de toit en toit, regarde par les fenêtres, attaque les joueurs dehors), **3 pannes possibles**, casiers à code, compte à rebours du train, anti-troll du départ, cinématiques d'intro et de fin, à terre / défibrillateur / spectateur, relevé automatique en solo, recalcul de l'agressivité quand des joueurs partent. **Pas de score, pas de ré-attelage, pas d'aides solo supplémentaires.**
+Trois mécanismes de mort à construire (à terre, défibrillateur, spectateur) : à prévoir dans le planning.
 Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 ### Ensuite
 - Fragments d'histoire (peu coûteux, donnent envie de rejouer) — tôt.
-- Équilibrage solo et 6 joueurs.
+- Équilibrage solo et 6 joueurs, aides en solo (volets, fusée, radio).
 - Règles complètes du monstre (bras, fenêtres qui cèdent, planches, balayage, bruit).
 - **Événements** qui changent les règles d'une partie à l'autre (autre panne, brouillard, monstre plus agressif, nouvelle entité, variante tranchée).
 
 ### Plus tard
 - **Score et progression** (n'ont d'intérêt qu'avec une sauvegarde : monnaie, équipement, cosmétiques, classement).
 - **Bonus « ré-attelage »** (ramener le wagon B et l'atteler) — techniquement lourd avec un train fixe.
+- Annulation du départ par vote (si les tests montrent le besoin).
 - **Fin alternative par radio** (faire freiner le train qui arrive, le rejoindre à pied).
 - **Extérieur d'Abderrahim** : grand terrain de nuit, station BRUME-SUR-RAIL, entités du dehors, ressources (chapitre ou événement).
 - Mode où un joueur incarne le monstre (asymétrique).
@@ -192,8 +212,8 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 ## 11. Questions ouvertes
 
-1. Les règles de mort (§7), l'équilibrage (§8) et la durée sont-ils validés ?
-2. Que contient exactement le wagon B, et quelles sont les 3 premières pannes ?
-3. Comment se passe la transition quai → pont avec l'architecture « train fixe, décor qui défile » (le pont peut-il occuper le « slot » de station) ? Comment séparer physiquement le wagon B du wagon A ?
-4. Que devient l'ancienne Phase 6 (« panne dans le tunnel », station B) : abandonnée, ou réutilisée comme montée de tension avant le détachement ?
-5. Les 11 décisions du document « Idées LAST STOP » d'Abderrahim à reporter ici.
+1. Que contient exactement le wagon B, et quelles sont les 3 premières pannes ?
+2. Comment se passe la transition quai → pont avec l'architecture « train fixe, décor qui défile » (le pont peut-il occuper le « slot » de station) ? Comment séparer physiquement le wagon B du wagon A ?
+3. Que devient l'ancienne Phase 6 (« panne dans le tunnel », station B) : abandonnée, ou réutilisée comme montée de tension avant le détachement ?
+4. Les 11 décisions du document « Idées LAST STOP » d'Abderrahim à reporter ici.
+5. Règles détaillées du monstre (§5, encore au stade Proposé).

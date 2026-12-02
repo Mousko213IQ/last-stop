@@ -326,6 +326,8 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 ### Décisions en attente
 1. Qui effectue Ctrl+S et les publications.
 2. Moment d'activation de Rojo et choix de la source de vérité des scripts.
-3. Validation des points « Proposé » de `docs/conception.md` (mort, équilibrage, durée, feuille de route).
-4. Découpage en phases de la première version jouable.
-5. Report des 11 décisions du document « Idées LAST STOP » dans `docs/conception.md`.
+3. Découpage en phases de la première version jouable.
+4. Report des 11 décisions du document « Idées LAST STOP » dans `docs/conception.md`.
+5. Règles détaillées du monstre (`docs/conception.md` §5).
+
+Décisions prises le 2 décembre 2026 (Valentin et Abderrahim) : départ (maintien 3 s, compte à rebours 15-20 s, pas d'annulation), mort (à terre, défibrillateur à transporter, spectateur, relevé automatique en solo), équilibrage (2-4 d'abord, recalcul de l'agressivité si des joueurs partent, temps de base réglable par palier) et durée (12-15 min). Détail : `docs/conception.md` §6 à §8.
