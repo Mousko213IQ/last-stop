@@ -1,8 +1,10 @@
 # LAST STOP
 
-Jeu Roblox d'horreur, de survie et de coopération pour **1 à 6 joueurs**.
+Jeu Roblox d'horreur, de survie et de coopération pour **2 à 6 joueurs** (solo possible).
 
-Les joueurs sont à bord d'un train mystérieux qui traverse des stations dangereuses : ils explorent, récupèrent des ressources, survivent à des entités paranormales et tentent d'atteindre le terminus.
+L'équipe monte dans un train de nuit. Au milieu d'un pont, deux wagons se détachent et s'immobilisent ; une créature géante, trop grande pour entrer, se pose dessus. Un autre train arrive sur la même voie : les joueurs ont une dizaine de minutes pour réparer leur wagon et quitter le pont.
+
+Conception complète : [`docs/conception.md`](docs/conception.md).
 
 - **Ambiance** : sombre, immersive, inquiétante, mais toujours lisible.
 - **Plateformes** : PC et mobile (les performances comptent à chaque décision).
@@ -26,7 +28,7 @@ Avancement de la V0.2 :
 | 3 | Embarquement, compte à rebours, rapatriement, HUD | À faire |
 | 4 | Décor qui défile, caméra, éclairage de transition | À faire |
 | 5 | Audio et sous-titres | À faire |
-| 6 | Événement mystérieux, station B, arrivée | À faire |
+| 6 | À redéfinir : première version jouable (pont, monstre) | À valider |
 | 7 | QA, test multijoueur réel, bilan | À faire |
 
 ## Organisation du dépôt
@@ -35,9 +37,10 @@ Ce dépôt contient la **documentation et, à terme, les scripts** du jeu.
 La **carte** (`.rbxl`, binaire) n'est pas versionnée ici : elle est partagée via **Team Create** dans Roblox Studio.
 
 ```
-CLAUDE.md      Instructions de travail pour l'assistant (maintenues par Pilmix)
-README.md      Ce fichier
-.gitignore     Exclut les fichiers Roblox binaires, secrets et fichiers d'éditeur
+CLAUDE.md          Instructions de travail pour l'assistant (maintenues par Pilmix)
+docs/conception.md Le jeu : concept, déroulé, monstre, victoire, équilibrage
+README.md          Ce fichier
+.gitignore         Exclut les fichiers Roblox binaires, secrets et fichiers d'éditeur
 ```
 
 ## Méthode de travail
