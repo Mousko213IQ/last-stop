@@ -1,0 +1,36 @@
+# --- Roblox Studio ---
+# Le lieu (carte) est binaire et non fusionnable : il reste géré par Team Create.
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+*.rbxlx.lock
+
+# --- Rojo (si activé plus tard) ---
+sourcemap.json
+/build/
+*.rbxlx.bak
+
+# --- Outils de dev ---
+node_modules/
+.env
+.env.*
+*.log
+
+# --- Éditeurs / système ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# --- Secrets : ne jamais versionner ---
+*.pem
+*.key
+*token*
+*secret*
