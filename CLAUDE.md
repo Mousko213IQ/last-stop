@@ -196,7 +196,7 @@ StarterPlayer.StarterPlayerScripts
 5. **Règle de la valeur locale** : une modification locale d'une propriété répliquée survit à une réaffectation serveur de la **même** valeur. Le serveur ne doit jamais compter sur « remettre la même valeur » pour réinitialiser un client ; le client s'aligne explicitement sur l'état.
 6. **Fusion d'attributs** : si plusieurs états sont publiés dans la même image, le client ne reçoit que le dernier. Les clients déduisent leur état de `PhaseStart` et de la durée ; un événement qui ne doit jamais être manqué passe par un canal dédié.
 7. ~~**Station B (Brume-sur-Rail)**~~ : **en attente**. Elle n'est plus dans le déroulé de la première version jouable (reportée à l'extension « extérieur », voir `docs/conception.md` §10). Ce qui était décidé reste valable si on la reprend : quai côté **NegZ**, ouverture automatique des portes du bon côté, trajet déterministe.
-8. **Séquences de départ et de fin en cinématique** (proposé par Abderrahim, cohérent avec la décision 1) : le wagon ne roule jamais réellement. Le serveur vérifie qui est à bord, puis une cinématique joue le détachement ou le départ. **À confirmer** par une proposition technique (notamment : comment le pont occupe le « slot » de station, comment séparer physiquement le wagon B du wagon A).
+8. **Séquences de départ et de fin en cinématique** (proposé par Abderrahim, cohérent avec la décision 1) : le wagon ne roule jamais réellement. Le serveur vérifie qui est à bord, puis une cinématique joue le détachement ou le départ. Principe retenu le 3 décembre (`docs/conception.md` §3) : le pont occupe la même zone que le quai et est posé **pendant la coupure de lumière du tunnel** ; le wagon B est décalé au même moment, avec les joueurs qui sont dedans. **À confirmer** par une proposition technique et un test à plusieurs joueurs.
 
 ### Mesures de référence (Phase 0, PC, solo)
 - Train déplacé réellement : ancré + `CFrame` seul = joueur non entraîné (inutilisable) ; avec vitesse assignée, joueur entraîné mais plateforme saccadée côté client et position joueur vue par le serveur en retard (jusqu'à 5,7 studs) ; physique non ancrée lisse mais non validée en multijoueur.
@@ -273,7 +273,7 @@ Un chef de projet teste lui-même la console, puis valide (ou demande des correc
 - Décisions à prendre :
   1. Le rapatriement a-t-il lieu pendant le compte à rebours ou seulement à `DoorWarning` ?
   2. Le HUD de fermeture est-il réservé aux joueurs dans le train ?
-  3. Nouveau concept : les joueurs doivent-ils s'**asseoir** avant le départ (la cinématique les montre assis) ?
+  3. ~~Les joueurs doivent-ils s'asseoir avant le départ ?~~ **Oui** (décidé le 3 décembre) : s'asseoir sur un banc du quai = « je suis prêt », minimum 2 joueurs (`docs/conception.md` §2).
 - Réactiver le voyage automatique uniquement quand portes, embarquement et sécurité sont opérationnels.
 
 ### Phases 4, 5 et 7 (rappel)
@@ -338,9 +338,10 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 1. Qui effectue Ctrl+S et les publications.
 2. Moment d'activation de Rojo et choix de la source de vérité des scripts.
 3. Découpage en phases de la première version jouable.
-4. Report des 11 décisions du document « Idées LAST STOP » dans `docs/conception.md`.
-5. Règles détaillées du monstre (`docs/conception.md` §5).
+4. Questions ouvertes de `docs/conception.md` §11 (distance entre les wagons, faisabilité de l'échange quai → pont, minimum 2 joueurs contre mode solo).
 
 Décisions prises le 2 décembre 2026 (Valentin et Abderrahim) : départ (maintien 3 s, compte à rebours 15-20 s, pas d'annulation), mort (à terre, défibrillateur à transporter, spectateur, relevé automatique en solo), équilibrage (2-4 d'abord, recalcul de l'agressivité si des joueurs partent, temps de base réglable par palier) et durée (12-15 min). Détail : `docs/conception.md` §6 à §8.
 
 Décisions prises le 3 décembre 2026 (Valentin) : les 3 pannes (fusibles, batterie, frein), le contenu du wagon B, un seul objet porté à la fois, les lampes (une par joueur dans le wagon A, fixées à l'épaule, visibles par le monstre) et la boutique de départ reportée. Détail : `docs/conception.md` §6 et §10. Valentin autorise son assistant à fusionner les pull requests (3 décembre).
+
+Décisions prises le 3 décembre 2026 (Valentin, avec les remarques d'Abderrahim) : monstre (deux sens, un signal et une parade par comportement, « directeur », ne pas bouger ou condamner la fenêtre, reste sur les toits), enchaînement quai → trajet tutoriel → tunnel → pont, quai en salle d'attente (banc = prêt, minimum 2 joueurs), wagon A à l'avant et B à l'arrière, aucune chute possible, 2 relevés puis la 3ᵉ chute tue, sous-titres directionnels et vibration. Les décisions du document « Idées LAST STOP » sont toutes reportées. Détail : `docs/conception.md` §2 à §5, §7 et §11.

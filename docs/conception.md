@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets et lampes validés par Valentin). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, enchaînement quai → pont, mises à terre et accessibilité validés par Valentin). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -18,73 +18,103 @@ Aucun jeu de train Roblox connu ne repose sur **une créature géante qui enjamb
 
 ---
 
-## 2. Déroulé d'une partie
+## 2. Déroulé d'une partie — Validé
 
-**Durée visée : 12 à 15 minutes** (Proposé, voir §8).
+**Durée visée : 12 à 15 minutes** (§8). **Environ 2 minutes maximum avant de jouer**, raccourcies dès la 2ᵉ partie.
 
 | Étape | Durée indicative | Contenu |
 |---|---|---|
-| 1. Quai | ~30 s | Le train arrive à LAST STOP, les joueurs montent et s'assoient. Réutilise la machine à états du voyage et les portes existantes. |
-| 2. Cinématique d'intro | < 60 s, **passable dès la 2ᵉ partie** | Voir §3. |
-| 3. Survie et réparation | ~11 min (compte à rebours du train) | Le cœur du jeu (§4 à §6). |
-| 4. Fin | ~30 s | Cinématique de victoire ou de collision, résultats, nouvelle partie (un nouveau train arrive au quai). |
+| 1. Quai (salle d'attente) | variable | La station LAST STOP sert de **salle d'attente**. **S'asseoir sur un banc = « je suis prêt »**. **Minimum 2 joueurs** pour lancer une partie. Un joueur qui arrive pendant une partie **attend sur le quai** le prochain train. |
+| 2. Embarquement et départ | ~30 s | Le train arrive, les joueurs montent et **s'assoient avant le départ**. Réutilise la machine à états du voyage et les portes existantes. |
+| 3. Trajet tutoriel | **20 à 30 s jouables** (raccourci dès la 2ᵉ partie) | Annonce déformée ; **coups qui se déplacent sur le toit, du wagon B vers le wagon A** : les joueurs apprennent la présence du monstre avant de le voir (idée d'Abderrahim, reprise de l'ancienne Phase 6). |
+| 4. Tunnel puis pont | quelques secondes | **Lumière coupée dans le tunnel** (masque l'échange quai → pont, voir §3). À la sortie, sur le pont : BOUM, le monstre atterrit, les wagons se détachent. |
+| 5. Survie et réparation | ~11 min (compte à rebours du train) | Le cœur du jeu (§4 à §6). |
+| 6. Fin | ~30 s | Cinématique de victoire ou de collision, résultats, nouvelle partie (un nouveau train arrive au quai). |
+
+> Référence : DOORS démarre dans un hall d'ascenseurs (groupes de 1 à 4 joueurs) et une courte scène d'ascenseur fait la transition. Notre banc joue le rôle de l'ascenseur, et notre trajet celui de la descente, avec en plus l'apprentissage du monstre.
 
 ---
 
-## 3. Cinématique d'intro (idée de Valentin) — Validé
+## 3. Du quai au pont (idées de Valentin et d'Abderrahim) — Validé
 
+### Ce que vivent les joueurs
 1. Plan de face sur les joueurs qui entrent ; ils s'assoient sur les bancs ; le train démarre.
-2. Ellipse : vue dans le wagon, le train roule.
-3. Le train s'engage sur un **pont au-dessus d'un ravin**. D'un coup, les wagons se détachent du reste du train, ralentissent, des **sirènes d'alarme** se déclenchent de tous les côtés, puis s'arrêtent au milieu du pont.
-4. Un gros **BOUM** sur le toit. Les joueurs regardent par la fenêtre : de **grandes pattes noires** descendent dans le vide. C'est le monstre du wagon.
-5. Les joueurs courent vers l'avant du wagon : **le jeu commence**.
+2. **Trajet jouable** (20 à 30 s) : annonce déformée, coups qui se déplacent sur le toit du wagon B vers le wagon A.
+3. Le train entre dans un **tunnel** : la lumière se coupe.
+4. À la sortie du tunnel, sur un **pont au-dessus d'un ravin** : un gros **BOUM** sur le toit, tout tremble. Les joueurs regardent par la fenêtre : de **grandes pattes noires** descendent dans le vide. C'est le monstre du wagon.
+5. Les wagons A et B **se détachent** du reste du train, ralentissent, des **sirènes d'alarme** se déclenchent de tous les côtés, puis ils s'arrêtent au milieu du pont, écartés. Le but : **faire redémarrer le train**.
 
-Règles : moins de 60 s, passable après la première partie, aucun flash agressif (voir règles d'accessibilité de `CLAUDE.md`).
+L'ordre a changé par rapport à la première version : **le BOUM vient d'abord et provoque le détachement** (c'est le monstre qui arrache les wagons).
+
+Règles : partie non jouable (cinématique) de **moins de 60 s**, **passable dès la 2ᵉ partie**, aucun flash agressif (règles d'accessibilité de `CLAUDE.md`).
+
+### Ce qui se passe dans le moteur (train fixe, `CLAUDE.md` §8)
+- **Le quai et le pont occupent la même zone autour du train**, qui ne bouge jamais. On ne les voit jamais en même temps.
+- Pendant le trajet, le **décor défile** autour du train (effet côté joueur).
+- **Pendant la coupure de lumière du tunnel**, le jeu retire le quai et pose le pont, et **décale le wagon B** de quelques mètres en déplaçant avec lui les joueurs qui sont dedans.
+- À valider techniquement par la conversation « Systèmes de jeu » (test à plusieurs joueurs).
 
 ---
 
 ## 4. Le terrain : le pont — Validé
 
 - Les deux wagons sont immobilisés **au milieu d'un viaduc**, au-dessus d'un ravin plongé dans la brume.
-- **Wagon A** (celui où les joueurs démarrent) : poste de commande — frein, électricité, radio, indices.
-- **Wagon B** (détaché quelques mètres plus loin) : contient ce qu'il faut pour s'en sortir — pièces, outils, batterie, casiers à code.
-- **La seule zone extérieure** : les quelques mètres de voie entre les deux wagons (traversée de 10 à 20 s sous le regard du monstre). Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
-- **Limites du terrain** :
-  - des **garde-corps** sur presque tout le pont ;
-  - quelques **passages abîmés**, uniquement entre les deux wagons, là où le danger est voulu et visible ;
-  - le monstre peut **arracher des morceaux de garde-corps** au fil de la partie ;
-  - aux extrémités, la voie se perd dans une brume épaisse : **filet de sécurité annoncé** (« ne quittez pas la zone éclairée ») ;
-  - **murs invisibles uniquement** comme dernier filet technique aux bords de la carte (anti-exploit), jamais comme limite principale.
+- **Wagon A, à l'avant** (celui où les joueurs démarrent) : poste de commande — frein, électricité, radio, indices.
+- **Wagon B, à l'arrière**, **du côté où arrive le train** : contient ce qu'il faut pour s'en sortir (§6). Aller chercher les pièces, c'est marcher vers le danger.
+- **La seule zone extérieure** : la voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
+- **Écart entre les wagons : court, environ 20 à 30 studs** (quelques secondes de course à la vitesse par défaut de 16 studs/s). **La durée d'une traversée (10 à 20 s) vient de l'attente** (guetter le balayage du monstre, contourner les débris, se figer), pas de la distance. Le wagon B reste visible depuis le wagon A. *À confirmer avec le §3 de la réponse de l'assistant d'Abderrahim (« incohérence de distance »).*
+- **Aucune chute possible dans le ravin** : garde-corps, **pattes du monstre posées sur les côtés** et **débris** ferment les bords. Le danger d'une traversée vient uniquement du regard du monstre.
+- Aux extrémités, la voie se perd dans une brume épaisse : **filet de sécurité annoncé** (« ne quittez pas la zone éclairée »).
+- **Murs invisibles uniquement** comme dernier filet technique aux bords de la carte (anti-exploit), jamais comme limite principale.
 - **Plus tard** : variante « tranchée » (voie au fond d'un passage creusé entre deux parois de roche, monstre qui longe la paroi) comme événement d'une partie suivante.
 
-> Écarté : le tunnel (le monstre géant ne peut pas s'y percher), les murs invisibles comme limite principale, la mort automatique comme seule limite.
+> Écartés : le tunnel comme terrain de jeu (le monstre géant ne peut pas s'y percher ; il sert seulement de transition, §3), les murs invisibles comme limite principale, la mort automatique comme seule limite, les passages abîmés et la chute dans le ravin.
 
 ---
 
-## 5. Le monstre : « le gardien du wagon » — Validé (règles détaillées : Proposé)
+## 5. Le monstre : « le gardien du wagon » — Validé
 
 Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop grand pour entrer dans un wagon.** Il ne lâche jamais les wagons : c'est son territoire.
 
-### Ses règles (lisibles, apprenables)
-| Comportement | Signal pour les joueurs | Bonne réaction |
+### Ce qu'on reprend des jeux de référence
+- **DOORS** : chaque monstre a **un signal reconnaissable et une parade précise** (sortir de sa cachette quand les cris de Rush s'arrêtent, détourner le regard d'Eyes) ; le jeu envoie parfois **de faux signaux** (lumières qui clignotent sans Rush) ; Figure, aveugle, repère les joueurs au bruit.
+- **Lethal Company** : **un sens de détection par monstre** (vue, bruit, mouvement hors du champ de vision) ; le **son**, et même son absence, sert d'alerte.
+- **Alien: Isolation** : deux systèmes, un **« directeur »** qui sait où sont les joueurs et rythme la pression (**jauge de menace**), et le monstre qui doit **trouver les joueurs avec ses propres sens, sans jamais tricher**.
+
+### Principes
+1. **Deux sens seulement** : la **vue** (le faisceau de son œil, visible de tous) et l'**ouïe** (le bruit l'attire vers un wagon ou un côté).
+2. **Un signal et une parade pour chaque comportement**, sans exception. Jamais de mise à terre sans signal annonciateur.
+3. **Un « directeur » côté serveur** alterne calme, tension et pics, et accélère à l'approche du train. Le monstre ne sait que ce que ses sens détectent.
+4. **De faux signaux** de temps en temps (des pas sur le toit, puis rien).
+
+### Comportements de la première version
+| Comportement | Signal | Parade |
 |---|---|---|
-| Saute d'un toit à l'autre (un seul wagon surveillé à la fois) | Choc sourd, pas qui se déplacent sur le toit | L'écouter pour savoir où il est |
-| Regarde par une fenêtre ; son œil éclaire l'intérieur | Faisceau lumineux qui entre par la vitre | Ne pas bouger dans le faisceau, se cacher, éteindre la lumière |
-| Secoue le wagon | Grondement + secousse (légère, désactivable) | Se tenir ; on lâche ce qu'on porte si on tombe |
-| Passe un bras par une fenêtre cassée | Vitre qui se fissure avant de céder | Condamner les fenêtres (planches, plaques) |
-| Réagit au bruit (réparations, chutes d'objets) | Il se tourne vers la source | Se couvrir mutuellement pendant les réparations |
-| Balaie le pont du regard depuis le toit | Faisceau qui tourne comme un phare | Traverser entre deux balayages |
-| Repère un joueur dehors : descend le poursuivre | Rugissement, il quitte le toit | Fuir ; le wagon qu'il quitte est sans surveillance |
+| **Saute d'un toit à l'autre** (un seul wagon surveillé à la fois) | BOUM, puis des pas qui se déplacent | L'écouter pour savoir quel wagon il surveille |
+| **Regarde par une fenêtre** | Le faisceau balaie l'intérieur quelques secondes avant de se fixer | **Ne plus bouger dans le faisceau** (« 1, 2, 3, soleil ») **ou condamner la fenêtre** avec une planche ou une plaque (son regard est bloqué, il passe à une autre fenêtre) |
+| **Balaie le pont du regard** | Le faisceau tourne comme un phare, avec un grondement | Traverser entre deux balayages, s'abriter derrière les piliers, les débris ou ses pattes |
+| **Réagit au bruit** (réparation, objet qui tombe, course) | Il se tourne vers la source | Se couvrir pendant les réparations, marcher plutôt que courir |
+| **Frappe** (joueur repéré) | Grognement, puis le bras arrive | Être hors de portée ; le coup **met à terre** (§7) |
+
+- **Il reste sur les toits** dans la première version et frappe avec ses longs bras, qui atteignent toute la voie entre les deux wagons.
+- **Planches limitées** : environ **3 ou 4 planches pour 8 fenêtres par wagon** (réglable). Les joueurs choisissent quelles fenêtres protéger.
+- Une **lampe allumée** qui bouge derrière une fenêtre attire son regard (§6).
 
 ### Montée en puissance pendant une partie
 | Moment | Comportement |
 |---|---|
-| Début | Atterrissage (cinématique), observe surtout |
-| Milieu | Regarde plus souvent par les fenêtres, premières vitres cassées |
-| Fin du compte à rebours | Secoue en continu, bras par les ouvertures, balayage plus rapide |
+| Trajet tutoriel | Coups sur le toit, du wagon B vers le wagon A (on l'entend sans le voir) |
+| Début | Atterrissage (BOUM), observe surtout |
+| Milieu | Regarde plus souvent par les fenêtres, balayages plus fréquents |
+| Fin du compte à rebours | Balayages plus rapides, frappe plus vite |
 | Séquence finale | S'accroche au wagon qui part, dernière attaque (cinématique de fin) |
 
-Il ne tue pas d'un coup : il **met à terre** (voir §7).
+### Accessibilité
+- **Sous-titres qui indiquent la direction** de chaque son du monstre (ex. « ⟵ pas sur le toit », « BOUM ⟶ »).
+- **Vibration sur mobile** pour les chocs et les secousses.
+
+### Plus tard
+Secousses du wagon, bras passé par les fenêtres cassées, fenêtres qui cèdent, planches arrachées, **descente sur le pont pour poursuivre un joueur** (le wagon qu'il quitte est alors sans surveillance).
 
 ---
 
@@ -145,16 +175,17 @@ La séquence finale n'a **pas besoin de faire réellement rouler le wagon** : le
 ## 7. Mort et réanimation — Validé
 
 Trois étages :
-1. **À terre** : un coup du monstre met le joueur au sol. Un coéquipier le **relève sur place en maintenant une touche** quelques secondes, **partout** (dans un wagon comme sur le pont). Sans aide en 30 s, ou deuxième coup pendant qu'il est à terre → **mort**. Un joueur peut être mis à terre et relevé **plusieurs fois** par partie.
+1. **À terre** : un coup du monstre met le joueur au sol. Un coéquipier le **relève sur place en maintenant une touche** quelques secondes, **partout** (dans un wagon comme sur le pont). Sans aide en 30 s, ou deuxième coup pendant qu'il est à terre → **mort**. Un joueur peut être **relevé 2 fois** par partie ; **la 3ᵉ chute est une mort** (comme dans Left 4 Dead). Une icône montre les chutes restantes. Valeur réglable.
 2. **Défibrillateur** (idée de Valentin) : un **objet unique posé dans le wagon A**. N'importe quel joueur vivant peut le prendre et **l'apporter jusqu'au corps** pour réanimer le joueur mort, qui **se relève là où il est tombé**.
    - Chaque joueur ne peut être réanimé au défibrillateur **qu'une seule fois** par partie.
    - Possible seulement **jusqu'à la mi-partie** (tant que le compte à rebours du train n'est pas passé sous la moitié).
    - Le défibrillateur **ne fait pas de bruit** (il n'attire pas le monstre).
+   - Si son porteur est mis à terre ou meurt, il **lâche le défibrillateur sur place** ; un coéquipier peut le ramasser. Il ne peut pas être perdu (aucune chute possible dans le ravin, §4).
 3. **Mort définitive** (après la mi-partie, ou défibrillateur déjà utilisé pour ce joueur) : **spectateur** jusqu'à la fin de la partie.
 
 **Solo** : personne ne peut relever le joueur, donc **un relevé automatique** au bout de 10 s, **une fois par partie**.
 
-> Écartés : porter le corps d'un joueur à terre jusqu'à un wagon (remplacé par le défibrillateur à transporter, plus simple à programmer) ; réserve de vies commune à l'équipe.
+> Écartés : barre de vie (demanderait des soins et des dégâts par attaque) ; porter le corps d'un joueur à terre jusqu'à un wagon (remplacé par le défibrillateur à transporter, plus simple à programmer) ; réserve de vies commune à l'équipe.
 
 ---
 
@@ -241,7 +272,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 ## 11. Questions ouvertes
 
-1. Comment se passe la transition quai → pont avec l'architecture « train fixe, décor qui défile » (le pont peut-il occuper le « slot » de station) ? Comment séparer physiquement le wagon B du wagon A ?
-2. Que devient l'ancienne Phase 6 (« panne dans le tunnel », station B) : abandonnée, ou réutilisée comme montée de tension avant le détachement ?
-3. Les 11 décisions du document « Idées LAST STOP » d'Abderrahim à reporter ici.
-4. Règles détaillées du monstre (§5, encore au stade Proposé).
+1. **Incohérence de distance** signalée par l'assistant d'Abderrahim (§3 de sa réponse) : à confirmer (proposition au §4 : écart court, durée de traversée venant de l'attente).
+2. Faisabilité technique de l'échange quai → pont et du décalage du wagon B pendant la coupure de lumière (§3) : à valider par la conversation « Systèmes de jeu ».
+3. Découpage en phases de la première version jouable.
+4. **Minimum 2 joueurs (§2) contre mode solo (§7, §8)** : avec un minimum de 2 joueurs, le palier « 1 joueur » et le relevé automatique en solo ne servent plus qu'aux parties où l'autre joueur part en cours de route. Garder un vrai mode solo (lancer seul) ou non ?
