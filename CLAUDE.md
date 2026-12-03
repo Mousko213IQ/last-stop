@@ -48,6 +48,16 @@ Règles de séquencement :
 - Les tests jetables se font **sans modifier durablement le projet** (objets créés en session Play uniquement, ou clairement retirés ensuite).
 - Après chaque grande phase : vérifier que les objets sont créés, que le résultat est cohérent, et inspecter par captures quand c'est possible.
 
+### Règle de conception : s'appuyer sur les jeux qui marchent
+**Pour chaque décision ou proposition de conception** (mécanique, monstre, équilibrage, interface, progression, durée…), l'assistant :
+1. **Regarde comment les jeux les plus connus traitent la question** : en priorité les jeux d'horreur Roblox à succès (DOORS, Pressure, 99 Nights in the Forest, Dead Rails, The Mimic, Piggy, Forsaken, Evade…), et quand c'est pertinent les références hors Roblox (Lethal Company, R.E.P.O., Dead by Daylight, Five Nights at Freddy's…). **Recherche web** si nécessaire, plutôt que de se fier à sa mémoire.
+2. **Explique ce qui fonctionne chez eux et pourquoi** (ce que ça apporte au joueur), et ce qui ne fonctionne pas.
+3. **L'adapte à LAST STOP** : nos contraintes (Roblox, PC et mobile, 2 à 6 joueurs, huis clos sur le pont, monstre gardien du wagon, parties de 12 à 15 min) et nos décisions déjà prises (`docs/conception.md`).
+4. **Propose des options concrètes avec sa recommandation**, puis laisse décider un chef de projet.
+5. **Cite ses sources** pour tout chiffre ou fait vérifiable, et signale une source peu fiable ; ne jamais présenter un chiffre non vérifié comme sûr.
+
+Les enseignements durables vont dans `docs/conception.md` §9 (« Ce qui fait marcher un jeu d'horreur Roblox »).
+
 ### Organisation en conversations
 Pour éviter les conversations trop longues, le travail est réparti en plusieurs conversations, chacune avec un rôle :
 
@@ -71,7 +81,7 @@ Trois familles de skills :
 
 | Conversation | Skills Roblox Studio | Skills `roblox-dev` | Skills de méthode |
 |---|---|---|---|
-| Direction du projet | `rbx-docs-search` (vérifications) | — | `brainstorming` |
+| Direction du projet | `rbx-docs-search` (vérifications) | — | `brainstorming` (+ recherche web sur les jeux de référence, §3) |
 | Systèmes de jeu | `rbx-docs-search`, `rbx-unit-test`, `rbx-configs-experimentation` (équilibrage) | `roblox-architecture`, `roblox-security`, `new-system`, `luau-strict-typing` | `writing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion` |
 | Décor et ambiance | `rbx-docs-search`, `rbx-scene-analysis`, `rbx-perf-profiling`, `rbx-device-simulator-lua` | `roblox-performance`, `roblox-ui` | `writing-plans`, `verification-before-completion` |
 | Cinématiques | `rbx-docs-search`, `rbx-network-simulator` | `roblox-ui`, `roblox-security` | `writing-plans`, `verification-before-completion` |
@@ -286,6 +296,7 @@ L'ancienne Phase 6 (« panne dans le tunnel » sans monstre, puis station B) est
 - [ ] Intégrité de la V0.1.1 confirmée (signature de la carte).
 - [ ] Aucun RemoteEvent ajouté sans validation ; aucune publication ; aucun asset externe.
 - [ ] `docs/conception.md` respecté ; toute décision de conception nouvelle signalée au lieu d'être prise seul.
+- [ ] Toute proposition de conception s'appuie sur ce que font les jeux à succès, adapté à LAST STOP, avec sources (§3).
 - [ ] État précis du projet avant la phase suivante et décisions demandées.
 - [ ] **Ne pas enchaîner** avec la phase suivante avant validation.
 
