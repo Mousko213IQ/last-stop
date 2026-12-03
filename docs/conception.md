@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, enchaînement quai → pont, mises à terre et accessibilité validés par Valentin). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo et écart des wagons décidés par Valentin le 3 décembre). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -20,39 +20,40 @@ Aucun jeu de train Roblox connu ne repose sur **une créature géante qui enjamb
 
 ## 2. Déroulé d'une partie — Validé
 
-**Durée visée : 12 à 15 minutes** (§8). **Environ 2 minutes maximum avant de jouer**, raccourcies dès la 2ᵉ partie.
+**Durée visée : 12 à 15 minutes** (§8). **Environ 1 minute de cinématique avant de jouer la 1ʳᵉ fois**, raccourcie dès la 2ᵉ partie.
 
 | Étape | Durée indicative | Contenu |
 |---|---|---|
-| 1. Quai (salle d'attente) | variable | La station LAST STOP sert de **salle d'attente**. **S'asseoir sur un banc = « je suis prêt »**. **Minimum 2 joueurs** pour lancer une partie. Un joueur qui arrive pendant une partie **attend sur le quai** le prochain train. |
-| 2. Embarquement et départ | ~30 s | Le train arrive, les joueurs montent et **s'assoient avant le départ**. Réutilise la machine à états du voyage et les portes existantes. |
-| 3. Trajet tutoriel | **20 à 30 s jouables** (raccourci dès la 2ᵉ partie) | Annonce déformée ; **coups qui se déplacent sur le toit, du wagon B vers le wagon A** : les joueurs apprennent la présence du monstre avant de le voir (idée d'Abderrahim, reprise de l'ancienne Phase 6). |
-| 4. Tunnel puis pont | quelques secondes | **Lumière coupée dans le tunnel** (masque l'échange quai → pont, voir §3). À la sortie, sur le pont : BOUM, le monstre atterrit, les wagons se détachent. |
-| 5. Survie et réparation | ~11 min (compte à rebours du train) | Le cœur du jeu (§4 à §6). |
-| 6. Fin | ~30 s | Cinématique de victoire ou de collision, résultats, nouvelle partie (un nouveau train arrive au quai). |
+| 1. Quai (salle d'attente) | variable | La station LAST STOP sert de **salle d'attente**. Le train attend à quai, portes ouvertes. **Monter dans le wagon = « je suis prêt »** ; un compteur affiche les joueurs à bord (**1/1, 2/2… 6/6**). **De 1 à 6 joueurs** : on peut jouer seul (comme DOORS, où chaque ascenseur forme un groupe de 1 à 4 joueurs). |
+| 2. Départ | — | La partie se lance **quand tous les joueurs du serveur sont à bord**, ou **à la fin d'un compte à rebours** (~20 s, réglable) qui démarre dès que le premier joueur monte (évite qu'un joueur absent bloque les autres). Ceux qui ne sont pas montés, et ceux qui arrivent pendant une partie, **attendent sur le quai** le prochain train. |
+| 3. Cinématique d'intro | **< 60 s** (1ʳᵉ fois), ~20 s ensuite | **Non jouable** : voir §3. |
+| 4. Survie et réparation | ~11 min (compte à rebours du train) | Le cœur du jeu (§4 à §6). |
+| 5. Fin | ~30 s | Cinématique de victoire ou de collision, résultats, retour au quai, un nouveau train arrive. |
 
-> Référence : DOORS démarre dans un hall d'ascenseurs (groupes de 1 à 4 joueurs) et une courte scène d'ascenseur fait la transition. Notre banc joue le rôle de l'ascenseur, et notre trajet celui de la descente, avec en plus l'apprentissage du monstre.
+> Écarté : le trajet tutoriel **jouable** de 20 à 30 s (idée d'Abderrahim). Tout ce qui se passe quand le train bouge est **dans la cinématique**, pour éviter les problèmes de joueurs sur un objet en mouvement (décision de Valentin, 3 décembre). Les éléments du tutoriel (annonce déformée, coups sur le toit) sont repris dans la cinématique.
 
 ---
 
-## 3. Du quai au pont (idées de Valentin et d'Abderrahim) — Validé
+## 3. La cinématique d'intro (idée de Valentin) — Validé
 
-### Ce que vivent les joueurs
-1. Plan de face sur les joueurs qui entrent ; ils s'assoient sur les bancs ; le train démarre.
-2. **Trajet jouable** (20 à 30 s) : annonce déformée, coups qui se déplacent sur le toit du wagon B vers le wagon A.
-3. Le train entre dans un **tunnel** : la lumière se coupe.
-4. À la sortie du tunnel, sur un **pont au-dessus d'un ravin** : un gros **BOUM** sur le toit, tout tremble. Les joueurs regardent par la fenêtre : de **grandes pattes noires** descendent dans le vide. C'est le monstre du wagon.
-5. Les wagons A et B **se détachent** du reste du train, ralentissent, des **sirènes d'alarme** se déclenchent de tous les côtés, puis ils s'arrêtent au milieu du pont, écartés. Le but : **faire redémarrer le train**.
+### Ce que voient les joueurs (non jouable)
+1. **Les joueurs s'assoient** sur les bancs du wagon A (placés automatiquement).
+2. **Les portes se ferment.**
+3. **Le train part** : la gare s'éloigne derrière les fenêtres.
+4. **Les joueurs discutent** pendant le trajet : petites animations des avatars (tête qui tourne, gestes) ; le **chat reste ouvert**, et les messages s'affichent en bulles au-dessus des avatars assis. Pendant ce temps : **annonce déformée**, puis **coups qui se déplacent sur le toit, du wagon B vers le wagon A** (on entend le monstre avant de le voir).
+5. **Le train entre dans le tunnel** : la lumière se coupe.
+6. **À la sortie, sur le pont**, le train **se secoue brusquement** (BOUM).
+7. **De grandes pattes noires prennent possession du train**, visibles par les fenêtres. L'attelage cède, les **sirènes** se déclenchent, les wagons A et B ralentissent et **s'arrêtent, écartés de 100 studs**.
+8. **Passage au jeu** : la caméra de la cinématique **glisse en ~1 s jusqu'à la vue de chaque joueur**, qui reprend la main sans coupure. **Solution de repli** : un court fondu au noir si la transition directe pose problème.
 
-L'ordre a changé par rapport à la première version : **le BOUM vient d'abord et provoque le détachement** (c'est le monstre qui arrache les wagons).
+Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès la 2ᵉ partie** sur le même serveur ; aucun flash agressif ; secousses légères et désactivables (`CLAUDE.md` §5) ; sous-titres pour l'annonce et les sons du monstre.
 
-Règles : partie non jouable (cinématique) de **moins de 60 s**, **passable dès la 2ᵉ partie**, aucun flash agressif (règles d'accessibilité de `CLAUDE.md`).
-
-### Ce qui se passe dans le moteur (train fixe, `CLAUDE.md` §8)
-- **Le quai et le pont occupent la même zone autour du train**, qui ne bouge jamais. On ne les voit jamais en même temps.
-- Pendant le trajet, le **décor défile** autour du train (effet côté joueur).
-- **Pendant la coupure de lumière du tunnel**, le jeu retire le quai et pose le pont, et **décale le wagon B** de quelques mètres en déplaçant avec lui les joueurs qui sont dedans.
-- À valider techniquement par la conversation « Systèmes de jeu » (test à plusieurs joueurs).
+### Ce qui se passe dans le moteur (`CLAUDE.md` §8)
+- **Le monde est construit en entier** : la gare LAST STOP, l'entrée du tunnel et le pont sont **trois vrais endroits** de la carte.
+- **Pendant le trajet**, le train reste immobile au quai ; les joueurs sont assis et ne contrôlent rien. Le décor qui défile (copie visuelle du quai qui s'éloigne, arbres, poteaux, brume, puis l'entrée du tunnel) est **joué côté joueur**, comme un décor de cinéma derrière une voiture immobile.
+- **Dans le noir du tunnel**, le serveur **téléporte d'un coup le train et tous les joueurs sur le pont**, et pose les wagons A et B à 100 studs l'un de l'autre. Le pont est **chargé chez les joueurs avant** la téléportation (moins d'une demi-seconde pour un modèle de cette taille, d'après les mesures de la Phase 0).
+- **Avantages** : un monde qu'on comprend d'un coup d'œil dans Studio, plus simple à déboguer, et de nouveaux lieux faciles à ajouter (tranchée, BRUME-SUR-RAIL, extérieur) : il suffit de téléporter le train ailleurs.
+- À valider par une proposition technique et un test à plusieurs joueurs (conversation « Systèmes de jeu » et « Cinématiques »).
 
 ---
 
@@ -61,8 +62,16 @@ Règles : partie non jouable (cinématique) de **moins de 60 s**, **passable dè
 - Les deux wagons sont immobilisés **au milieu d'un viaduc**, au-dessus d'un ravin plongé dans la brume.
 - **Wagon A, à l'avant** (celui où les joueurs démarrent) : poste de commande — frein, électricité, radio, indices.
 - **Wagon B, à l'arrière**, **du côté où arrive le train** : contient ce qu'il faut pour s'en sortir (§6). Aller chercher les pièces, c'est marcher vers le danger.
-- **La seule zone extérieure** : la voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
-- **Écart entre les wagons : court, environ 20 à 30 studs** (quelques secondes de course à la vitesse par défaut de 16 studs/s). **La durée d'une traversée (10 à 20 s) vient de l'attente** (guetter le balayage du monstre, contourner les débris, se figer), pas de la distance. Le wagon B reste visible depuis le wagon A. *À confirmer avec le §3 de la réponse de l'assistant d'Abderrahim (« incohérence de distance »).*
+- **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
+- **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
+
+| Situation | Vitesse | Traversée |
+|---|---|---|
+| En courant (course légère à ajouter) | 20 studs/s | **5 s** |
+| En marchant (vitesse par défaut Roblox) | 16 studs/s | ~6 s |
+| En portant la batterie | ~10 studs/s | **~10 s** |
+
+  À cela s'ajoute l'attente entre deux balayages du monstre. Conséquences : un pont assez long, et un monstre capable de frapper sur toute la voie (bras très longs, ou position à cheval au milieu) : à régler à la construction.
 - **Aucune chute possible dans le ravin** : garde-corps, **pattes du monstre posées sur les côtés** et **débris** ferment les bords. Le danger d'une traversée vient uniquement du regard du monstre.
 - Aux extrémités, la voie se perd dans une brume épaisse : **filet de sécurité annoncé** (« ne quittez pas la zone éclairée »).
 - **Murs invisibles uniquement** comme dernier filet technique aux bords de la carte (anti-exploit), jamais comme limite principale.
@@ -96,15 +105,15 @@ Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop 
 | **Réagit au bruit** (réparation, objet qui tombe, course) | Il se tourne vers la source | Se couvrir pendant les réparations, marcher plutôt que courir |
 | **Frappe** (joueur repéré) | Grognement, puis le bras arrive | Être hors de portée ; le coup **met à terre** (§7) |
 
-- **Il reste sur les toits** dans la première version et frappe avec ses longs bras, qui atteignent toute la voie entre les deux wagons.
+- **Il reste sur les toits** dans la première version et frappe avec ses longs bras, qui doivent atteindre toute la voie entre les deux wagons (100 studs ; §4).
 - **Planches limitées** : environ **3 ou 4 planches pour 8 fenêtres par wagon** (réglable). Les joueurs choisissent quelles fenêtres protéger.
 - Une **lampe allumée** qui bouge derrière une fenêtre attire son regard (§6).
 
 ### Montée en puissance pendant une partie
 | Moment | Comportement |
 |---|---|
-| Trajet tutoriel | Coups sur le toit, du wagon B vers le wagon A (on l'entend sans le voir) |
-| Début | Atterrissage (BOUM), observe surtout |
+| Cinématique (trajet) | Coups sur le toit, du wagon B vers le wagon A (on l'entend sans le voir) |
+| Début | Prend possession du train (cinématique), puis observe surtout |
 | Milieu | Regarde plus souvent par les fenêtres, balayages plus fréquents |
 | Fin du compte à rebours | Balayages plus rapides, frappe plus vite |
 | Séquence finale | S'accroche au wagon qui part, dernière attaque (cinématique de fin) |
@@ -192,7 +201,7 @@ Trois étages :
 ## 8. Joueurs, durée et équilibrage — Validé
 
 ### Nombre de joueurs
-Jeu pensé pour **2 à 6 joueurs** (maximum 6). **Équilibrage initial pour 2 à 4**, puis réglage solo et 6 après tests.
+Jeu pensé pour **2 à 6 joueurs** (maximum 6), **jouable en solo** comme DOORS (minimum 1 joueur). **Équilibrage initial pour 2 à 4**, puis réglage solo et 6 après tests.
 La difficulté est fixée par le nombre de joueurs **au départ** de la partie :
 
 | Joueurs au départ | Pannes à réparer | Agressivité du monstre | Fenêtres qui cèdent |
@@ -272,7 +281,8 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 ## 11. Questions ouvertes
 
-1. **Incohérence de distance** signalée par l'assistant d'Abderrahim (§3 de sa réponse) : à confirmer (proposition au §4 : écart court, durée de traversée venant de l'attente).
-2. Faisabilité technique de l'échange quai → pont et du décalage du wagon B pendant la coupure de lumière (§3) : à valider par la conversation « Systèmes de jeu ».
-3. Découpage en phases de la première version jouable.
-4. **Minimum 2 joueurs (§2) contre mode solo (§7, §8)** : avec un minimum de 2 joueurs, le palier « 1 joueur » et le relevé automatique en solo ne servent plus qu'aux parties où l'autre joueur part en cours de route. Garder un vrai mode solo (lancer seul) ou non ?
+1. Faisabilité technique de la cinématique : décor qui défile, téléportation du train et des joueurs vers le pont dans le noir du tunnel, transition directe de la caméra vers le jeu (§3). À valider par les conversations « Systèmes de jeu » et « Cinématiques ».
+2. Découpage en phases de la première version jouable.
+3. Aides au solo (volets, fusée, radio) : plus tard (§8).
+
+> Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8). Si l'« incohérence de distance » signalée par l'assistant d'Abderrahim portait sur autre chose, la reporter ici.
