@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique et règles des assets décidés par Valentin le 3 décembre). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -161,6 +161,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 
 ### Transport des objets (Validé)
 **Un seul objet porté à la fois** (simple à comprendre et à programmer, multiplie les traversées). La lampe n'en fait pas partie (voir ci-dessous).
+**Lâcher la batterie** : elle ne se casse pas, mais fait un **grand BANG qui attire le monstre** (cohérent avec son ouïe, §5). Inspiré de R.E.P.O., où les objets lourds et fragiles transforment la panique en chaos drôle et tendu.
 
 ### Lampes (Validé)
 - **Première version** : un **casier du conducteur** dans le wagon A contient **autant de lampes que de joueurs**.
@@ -248,6 +249,11 @@ Issu de l'analyse des jeux à succès (DOORS, 99 Nights in the Forest, Dead Rail
 - **Mobile d'abord** (contrôles tactiles, performances).
 - **Mises à jour régulières**, événements, chapitres.
 
+### Leçons de l'analyse du 3 décembre
+- **Hell Rails: The Scary Train** (concurrent direct dans un train, jeu à règles en solo, barman dans un train de passagers étranges) : pic à **3 000 joueurs simultanés** en juillet 2026, puis **−29 % sur 30 jours** ([RoWatcher](https://rowatcher.com/games/10415720978/hell-rails-the-scary-train/dying)). Le thème du train attire, mais un jeu à règles qu'on finit par connaître s'essouffle : **la coopération, le monstre et la variété d'une partie à l'autre** sont notre différence.
+- **R.E.P.O.** : physique des objets (lourds, fragiles) qui transforme la panique en chaos comique ; **chat vocal de proximité** ; pic à **266 908 joueurs simultanés** ([YourStory](https://yourstory.com/2025/03/everyones-playing-repo-addictive-indie)).
+- **Rétention des jeux d'horreur Roblox** : rejouabilité, peur et jeu entre amis ([DevForum](https://devforum.roblox.com/t/how-do-horror-games-succeed/3375294)) ; DOORS fait revenir avec **badges et succès** ([DevForum](https://devforum.roblox.com/t/struggling-to-grow-my-horror-game/3067454)) ; la peur baisse une fois les schémas des monstres mémorisés ([RoWatcher](https://rowatcher.com/news/which-roblox-games-keep-players-hooked-the-longest)) ; les quêtes quotidiennes seraient le levier le plus efficace si elles tiennent en une session de 15 à 45 min ([RoWatcher](https://rowatcher.com/news/roblox-retention-by-genre-which-games-keep-players-longest), source moins solide).
+
 ### À éviter
 - Jumpscares sans mécanique derrière (tendance en déclin).
 - Morts sans signal annonciateur.
@@ -274,7 +280,9 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 - **Événements** qui changent les règles d'une partie à l'autre (autre panne, brouillard, monstre plus agressif, nouvelle entité, variante tranchée).
 
 ### Plus tard
-- **Boutique avant la partie** (façon DOORS) : lampe améliorée, fusée éclairante, planches supplémentaires… Nécessite une **monnaie gagnée en jeu** (victoire, fragments d'histoire) et la **sauvegarde de la progression**. **Tout achat en Robux relève de la monétisation** : décision explicite d'un chef de projet obligatoire (`CLAUDE.md` §4).
+- **Boutique avant la partie** (façon DOORS) : lampe améliorée, fusée éclairante, planches supplémentaires… Elle fonctionnera **avec la monnaie gagnée en jeu et avec les Robux**, construites ensemble (décidé le 3 décembre). Nécessite la **sauvegarde de la progression**. La partie Robux relève de la monétisation : **feu vert explicite d'un chef de projet au moment de la construire** (`CLAUDE.md` §4).
+- **Quêtes quotidiennes et monnaie** : en même temps que la boutique.
+- **Plusieurs trains par serveur** (comme les ascenseurs du hall de DOORS).
 - **Score et progression** (n'ont d'intérêt qu'avec une sauvegarde : monnaie, équipement, cosmétiques, classement).
 - **Bonus « ré-attelage »** (ramener le wagon B et l'atteler) — techniquement lourd avec un train fixe.
 - Annulation du départ par vote (si les tests montrent le besoin).
@@ -287,10 +295,11 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 ## 11. Questions ouvertes
 
 1. Faisabilité technique de la cinématique : décor qui défile, téléportation du train et des joueurs vers le pont dans le noir du tunnel, transition directe de la caméra vers le jeu (§3). À valider par les conversations « Systèmes de jeu » et « Cinématiques ».
-2. Découpage en phases de la première version jouable.
-3. Aides au solo (volets, fusée, radio) : plus tard (§8).
+2. **Histoire** : qui est le monstre, pourquoi « LAST STOP », que racontent les fragments d'histoire ? En réflexion (Valentin et Abderrahim). Non bloquant avant la phase 9.
+3. **Nom du monstre** (nom de travail : « le Gardien ») : en réflexion. Non bloquant avant la phase 9.
+4. Aides au solo (volets, fusée, radio) : plus tard (§8).
 
-> Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8). Si l'« incohérence de distance » signalée par l'assistant d'Abderrahim portait sur autre chose, la reporter ici.
+> Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8) ; découpage en phases (`CLAUDE.md` §12) ; expérience de jeu (§13).
 
 ---
 
@@ -332,4 +341,29 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 - **Dans le dépôt GitHub** : `assets/` avec `references/` (dessins, images de référence), `entities/`, `objects/`, `environment/`, `ui/`, `music/`, `sfx/` (fichiers sources).
 - En cas de doute sur un nom ou un emplacement : **demander à un chef de projet**.
 - Les fichiers lourds (sons, sources Blender) alourdissent Git : si leur nombre augmente, activer **Git LFS**.
+
+---
+
+## 13. Expérience de jeu — Validé (3 décembre)
+
+### Serveurs
+- **Un seul train par serveur**, **6 joueurs maximum**, en première version. Plusieurs trains par serveur : plus tard (§10).
+
+### Apprentissage
+- Le joueur **apprend en jouant**, comme dans DOORS : pas de tutoriel imposé.
+- **Indications optionnelles** (activables ou non par chaque joueur) : la **radio** qui guide (« trouvez ce qui est en panne… »), le **carnet du conducteur**, de courtes **indications à l'écran** près des objets.
+
+### Interface
+- **Pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche).
+- **Écran de fin** : survivants, temps restant, fragments d'histoire trouvés, badges gagnés. **Pas de score sauvegardé** en première version.
+- **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**.
+
+### Communication entre joueurs
+- **Chat vocal de proximité** de Roblox activé pour les joueurs qui y ont droit (conditions d'âge et d'éligibilité à vérifier dans la documentation Roblox). Plus tard, le monstre pourra **entendre les voix**.
+- Le chat écrit reste disponible (bulles au-dessus des avatars, y compris pendant la cinématique, §3).
+
+### Progression et rejouabilité
+- **Badges dès la première version** (ex. première victoire, survivre sans être mis à terre, victoire en solo, tous les fragments d'histoire) : peu coûteux, levier prouvé chez DOORS (§9).
+- **Pas d'événements** en première version : seules les pannes et les codes tirés au hasard varient. Événements après le premier test.
+- Quêtes quotidiennes, monnaie et boutique : plus tard (§10).
 

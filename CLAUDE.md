@@ -102,7 +102,7 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 - **Aucun asset externe non vérifié**, aucun modèle contenant des scripts. Les sons : seulement des identifiants dont la disponibilité est vérifiée par chargement réel.
 - **Ne jamais affirmer qu'un test est réussi sans l'avoir effectué.** Un test solo n'est **jamais** une validation multijoueur ; l'indiquer clairement.
 - **Pas de RemoteEvent / RemoteFunction qui permettrait à un client de contourner un verrouillage.** Le serveur est l'autorité sur le voyage, les portes, les stations, les collisions, le monstre, les réparations, la victoire et les événements importants. Les clients n'affichent que le visuel.
-- Ne rien enregistrer ni modifier côté Roblox Cloud ; l'enregistrement du projet (Ctrl+S) reste à l'initiative d'un chef de projet (voir §14, décision en attente).
+- **Enregistrement et publication** (décidé le 3 décembre) : **Abderrahim et Valentin peuvent tous deux faire Ctrl+S et publier sur Roblox**, chacun de son côté, sans l'accord de l'autre. **Les assistants ne publient jamais d'eux-mêmes**, seulement sur demande explicite d'un chef de projet ; ils peuvent faire Ctrl+S après une phase validée.
 - **Git / GitHub** : voir les règles dédiées au §14 (jamais de secret ni de token versionné, jamais de `.rbxl` dans Git, commits et envois seulement sur demande).
 
 ---
@@ -348,13 +348,12 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 ### Règles de collaboration
 - **Un seul collaborateur (et son assistant) modifie un même système à la fois**, car les modifications MCP en direct dans Studio peuvent entrer en conflit. Avant de commencer, dire sur quoi on travaille.
 - **Qui valide les phases ?** Abderrahim **ou** Valentin, les deux étant chefs de projet à égalité ; une seule validation suffit (décidé le 2 décembre 2026).
-- **Qui fait Ctrl+S et les publications ?** À décider ; par défaut, rien ne se publie sans accord explicite d'un chef de projet (§4).
+- **Qui fait Ctrl+S et les publications ?** Les deux chefs de projet ; les assistants seulement Ctrl+S après une phase validée, et ne publient que sur demande explicite (§4, décidé le 3 décembre).
 - Chaque assistant a son propre contexte : **ce fichier et `docs/conception.md` sont la référence commune**. Toute décision prise dans une conversation y est reportée.
 
 ### Décisions en attente
-1. Qui effectue Ctrl+S et les publications.
-2. Moment d'activation de Rojo et choix de la source de vérité des scripts.
-3. Questions ouvertes de `docs/conception.md` §11 (faisabilité technique de la cinématique et de la téléportation).
+1. Moment d'activation de Rojo et choix de la source de vérité des scripts.
+2. Questions ouvertes de `docs/conception.md` §11 (faisabilité technique de la cinématique et de la téléportation, histoire, nom du monstre).
 
 Décisions prises le 2 décembre 2026 (Valentin et Abderrahim) : départ (maintien 3 s, compte à rebours 15-20 s, pas d'annulation), mort (à terre, défibrillateur à transporter, spectateur, relevé automatique en solo), équilibrage (2-4 d'abord, recalcul de l'agressivité si des joueurs partent, temps de base réglable par palier) et durée (12-15 min). Détail : `docs/conception.md` §6 à §8.
 
@@ -365,3 +364,6 @@ Décisions prises le 3 décembre 2026 (Valentin, avec les remarques d'Abderrahim
 Décisions prises le 3 décembre 2026 (Valentin, suite) : **tout mouvement du train en cinématique non jouable** (remplace le trajet tutoriel jouable), **monde construit en entier + téléportation dans le noir du tunnel** (remplace « une seule zone de station »), monter dans le wagon = prêt (compteur, compte à rebours anti-blocage), **jouable en solo** (minimum 1 joueur), **100 studs entre les wagons**, transition directe de la caméra vers le jeu (repli : fondu au noir). Détail : `docs/conception.md` §2 à §4.
 
 Décisions prises le 3 décembre 2026 (Valentin, fin de matinée) : **plan V0.3 en phases** (§12), **direction artistique** « sombre, minimaliste, façon DOORS », maximum de détail sur le monstre, **règles des assets** (tout fait par l'équipe, outils de Studio et Meshy, validation avant intégration, budgets, noms en anglais avec tirets, dossiers `assets/` et `ReplicatedStorage/Assets/`), références du monstre dans `assets/references/`, idée de **petites entités de pression** (à détailler). Détail : `docs/conception.md` §5 et §12.
+
+Décisions prises le 3 décembre 2026 (Valentin, fin de matinée, suite) : **Ctrl+S et publication** par les deux chefs de projet (assistants : Ctrl+S après phase validée, publication seulement sur demande), **un train par serveur** (6 joueurs max), apprentissage en jouant avec **indications optionnelles**, **compte à rebours sans chiffres** (horloge, radio, klaxon), **chat vocal de proximité**, batterie lâchée = **BANG** qui attire le monstre, **badges dès la V0.3**, pas d'événements en V0.3, écran de fin et commandes mobiles, **boutique future avec monnaie en jeu et Robux** (feu vert explicite au moment de la construire). Histoire et nom du monstre en réflexion. Détail : `docs/conception.md` §6, §9 à §11 et §13.
+
