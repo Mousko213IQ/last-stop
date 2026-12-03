@@ -310,7 +310,7 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 
 ### Règles Git pour l'assistant
 - **Commit et envoi uniquement sur demande** d'un collaborateur. Pas d'initiative.
-- **Une branche par fonctionnalité** (ex. `phase-3-embarquement`, `conception-pont`) avec fusion par pull request ; **un chef de projet fusionne dans `main`** (de préférence l'autre que l'auteur de la branche), sauf instruction contraire.
+- **Une branche par fonctionnalité** (ex. `phase-3-embarquement`, `conception-pont`) avec fusion par pull request ; **chaque chef de projet peut fusionner dans `main`, y compris ses propres PR** : Abderrahim et Valentin ont exactement les mêmes permissions, et l'accord de l'autre n'est pas nécessaire. L'assistant ne retarde pas une fusion et ne la « rappelle » pas à l'autre chef ; il peut fusionner une PR sur demande explicite de son chef de projet.
 - **Jamais** de `.rbxl` / `.rbxlx` dans Git. **Jamais** de jeton, mot de passe, clé ou fichier d'environnement dans le dépôt ni dans le chat.
 - Les messages de commit sont en français, courts, explicites.
 - Un commit n'est jamais un substitut à la sauvegarde `ServerStorage.Backups` avant une opération majeure.
