@@ -322,6 +322,7 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 
 ## 13. Checklist avant tout compte rendu de phase
 
+- [ ] Travail fait sur la **version en ligne** (`placeId 137362623389121`, Team Create), jamais sur un `.rbxl` local (§14) ; `docs/en-cours.md` mis à jour.
 - [ ] Sauvegarde présente avant les changements importants.
 - [ ] Scripts créés / modifiés listés (arborescence).
 - [ ] Fonctionnalités opérationnelles décrites avec chiffres.
@@ -339,7 +340,7 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 ## 14. Dépôt GitHub et collaboration
 
 ### Dépôt
-- **Dépôt GitHub privé** : `Mousko213IQ/last-stop`. Contenu : `CLAUDE.md` (ce fichier), `docs/conception.md` (le jeu), `docs/prompts-conversations.md` (prompts de démarrage des conversations), `assets/` (références et sources des assets, voir `docs/conception.md` §12), `README.md`, `.gitignore`.
+- **Dépôt GitHub privé** : `Mousko213IQ/last-stop`. Contenu : `CLAUDE.md` (ce fichier), `docs/conception.md` (le jeu), `docs/prompts-conversations.md` (prompts de démarrage des conversations), `docs/en-cours.md` (qui travaille sur quoi), `assets/` (références et sources des assets, voir `docs/conception.md` §12), `README.md`, `.gitignore`.
 - **Clone local d'Abderrahim** : `Documents\LAST STOP\last-stop` (via WSL), à côté du fichier `LAST STOP.rbxl`.
 - **Clone local de Valentin** : via GitHub Desktop ; dossiers de travail `E:\Jeux Roblox\`.
 - Les deux assistants ont le dépôt rattaché à leur session avec droit d'écriture.
@@ -361,6 +362,14 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 - Un commit n'est jamais un substitut à la sauvegarde `ServerStorage.Backups` avant une opération majeure.
 - Ne pas supprimer de branche ni réécrire l'historique (`push --force`, `reset --hard` sur du travail partagé) sans autorisation explicite.
 - **`CLAUDE.md` et `docs/conception.md`** ne sont modifiés que sur demande explicite d'un collaborateur, idéalement depuis la conversation « Direction du projet ».
+
+### Une seule version du monde (décidé le 3 décembre)
+Problème constaté le 3 décembre : `DoorTestConsole` existait dans la copie locale d'Abderrahim (`LAST STOP.rbxl`) mais **pas dans la version en ligne** partagée. Deux versions du monde = du travail perdu ou écrasé. Règles :
+1. **La seule version de référence du monde est la place en ligne** `LAST STOP` (`placeId 137362623389121`), ouverte dans Studio **en Team Create** (Studio → Expériences → LAST STOP). **Personne ne travaille sur un fichier `.rbxl` local.** Un `.rbxl` local ne sert que de **copie de secours exportée**, jamais de base de travail.
+2. **Vérification obligatoire par l'assistant au début de chaque session Studio** : appeler `list_roblox_studios` et vérifier que l'instance visée a `persistedToCloud = true` et `placeId = 137362623389121`. **Si ce n'est pas le cas (fichier local, autre place), l'assistant ne modifie rien** et prévient le chef de projet.
+3. **Rapatrier ce qui n'existe qu'en local** : si un élément n'existe que dans une copie locale, le chef de projet concerné le copie dans la version en ligne (copier-coller entre deux fenêtres Studio), puis l'assistant vérifie sa présence.
+4. **Annoncer avant de travailler** : avant de modifier Studio, l'assistant inscrit dans **`docs/en-cours.md`** le système concerné, le chef de projet, la conversation et la date, puis l'en retire à la fin (statut « terminé »). Il **vérifie d'abord ce fichier** : si le système est déjà pris par l'autre chef de projet, il **ne commence pas** et le signale. Exception à la règle « commit seulement sur demande » : l'assistant peut committer et pousser **directement sur `main`** les seules modifications de `docs/en-cours.md`.
+5. **Partager ce qui est fait** : en fin de phase, l'assistant fait Ctrl+S (§4) pour que les changements soient enregistrés dans la version en ligne, et le note dans `docs/en-cours.md`. La **publication** du jeu pour les joueurs reste séparée (§4).
 
 ### Règles de collaboration
 - **Un seul collaborateur (et son assistant) modifie un même système à la fois**, car les modifications MCP en direct dans Studio peuvent entrer en conflit. Avant de commencer, dire sur quoi on travaille.
@@ -385,3 +394,5 @@ Décisions prises le 3 décembre 2026 (Valentin, fin de matinée) : **plan V0.3 
 Décisions prises le 3 décembre 2026 (Valentin, fin de matinée, suite) : **Ctrl+S et publication** par les deux chefs de projet (assistants : Ctrl+S après phase validée, publication seulement sur demande), **un train par serveur** (6 joueurs max), apprentissage en jouant avec **indications optionnelles**, **compte à rebours sans chiffres** (horloge, radio, klaxon), **chat vocal de proximité**, batterie lâchée = **BANG** qui attire le monstre, **badges dès la V0.3**, pas d'événements en V0.3, écran de fin et commandes mobiles, **boutique future avec monnaie en jeu et Robux** (feu vert explicite au moment de la construire). Histoire et nom du monstre en réflexion. Détail : `docs/conception.md` §6, §9 à §11 et §13.
 
 Décision prise le 3 décembre 2026 (Valentin) : l'assistant **conseille avant chaque tâche** la conversation, le modèle et l'effort à utiliser (§3) ; les prompts de démarrage sont versionnés dans `docs/prompts-conversations.md`.
+
+Décision prise le 3 décembre 2026 (Valentin) : **une seule version du monde** (la place en ligne en Team Create, jamais de `.rbxl` local comme base de travail), vérification par l'assistant au début de chaque session, et suivi de « qui travaille sur quoi » dans `docs/en-cours.md` (§14).
