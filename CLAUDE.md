@@ -331,3 +331,5 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 5. Règles détaillées du monstre (`docs/conception.md` §5).
 
 Décisions prises le 2 décembre 2026 (Valentin et Abderrahim) : départ (maintien 3 s, compte à rebours 15-20 s, pas d'annulation), mort (à terre, défibrillateur à transporter, spectateur, relevé automatique en solo), équilibrage (2-4 d'abord, recalcul de l'agressivité si des joueurs partent, temps de base réglable par palier) et durée (12-15 min). Détail : `docs/conception.md` §6 à §8.
+
+Décisions prises le 3 décembre 2026 (Valentin) : les 3 pannes (fusibles, batterie, frein), le contenu du wagon B, un seul objet porté à la fois, les lampes (une par joueur dans le wagon A, fixées à l'épaule, visibles par le monstre) et la boutique de départ reportée. Détail : `docs/conception.md` §6 et §10. Valentin autorise son assistant à fusionner les pull requests (3 décembre).

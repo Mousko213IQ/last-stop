@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets et lampes validés par Valentin). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -95,6 +95,34 @@ Il ne tue pas d'un coup : il **met à terre** (voir §7).
 2. **Récupérer les pièces dans le wagon B** : cachées, ou dans des **casiers à code** dont le code est donné par les indices du wagon A (l'équipe doit communiquer).
 3. **Réparer dans le wagon A** : chaque réparation fait du bruit et attire le monstre ; les autres couvrent (fenêtres, lumière).
 4. **Séquence finale** : desserrer le frein → le wagon repart, le monstre s'accroche, le wagon quitte le pont → **victoire**.
+
+### Les pannes (Validé)
+Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dans le wagon B → une réparation dans le wagon A**. Au moins une traversée par panne.
+
+| Panne | Indice (wagon A) | À trouver (wagon B) | Réparation (wagon A) | Ce qui la rend intéressante |
+|---|---|---|---|---|
+| **1. Fusibles grillés** | Le tableau électrique montre les emplacements morts et leur couleur | Les fusibles de la bonne couleur, dans une boîte qui contient aussi des fusibles inutiles | Insérer chaque fusible (maintien court) ; la lumière revient dans le wagon A | Il faut **bien lire l'indice** : un mauvais fusible ne marche pas, il faut retraverser |
+| **2. Batterie de secours vide** | Voyant « batterie » sur le tableau de bord | La batterie, posée au sol | La brancher puis tourner la dynamo (maintien long, bruyant) | La batterie est **lourde** : porteur lent, mains prises, lampe inutilisable. Les autres **l'escortent** |
+| **3. Frein bloqué** | Le carnet du conducteur donne le code d'un casier | La manivelle du frein, dans un **casier à code** | Tourner la manivelle (maintien long, très bruyant) | Il faut **communiquer** : un joueur lit le code dans le wagon A, un autre le tape dans le wagon B |
+
+**Variété à chaque partie** : 1, 2 ou 3 pannes tirées selon le nombre de joueurs (§8) ; couleurs des fusibles et code du casier tirés au hasard ; objets placés sur des emplacements aléatoires du wagon B ; ordre des réparations libre.
+
+### Le wagon B (Validé)
+- **2 à 3 casiers à code** : l'un contient la manivelle, les autres un fragment d'histoire ou rien.
+- **Une boîte de fusibles de rechange** (bonnes couleurs mélangées à de mauvaises).
+- **La batterie de secours.**
+- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser).
+- **Fragments d'histoire** : notes de passagers, affiches, badge du conducteur.
+- **Plongé dans le noir** (plus de courant) ; on y entend mieux le monstre sur le toit.
+
+### Transport des objets (Validé)
+**Un seul objet porté à la fois** (simple à comprendre et à programmer, multiplie les traversées). La lampe n'en fait pas partie (voir ci-dessous).
+
+### Lampes (Validé)
+- **Première version** : un **casier du conducteur** dans le wagon A contient **autant de lampes que de joueurs**.
+- La lampe se **fixe à l'épaule** (mains libres) ; elle est **inutilisable pendant le transport de la batterie** (deux mains).
+- **Allumer sa lampe rend visible** : un faisceau qui bouge derrière une fenêtre attire le regard du monstre. Choix permanent entre voir (wagon B dans le noir) et rester discret.
+- **Plus tard** : boutique avant la partie, façon DOORS (voir §10).
 
 ### Anti-troll du départ (Validé)
 1. **Maintenir le frein 3 s** pour confirmer. Si le joueur relâche avant la fin, le maintien **revient à zéro** (principe du « maintenir pour confirmer » : on vérifie l'intention, pas l'effort).
@@ -201,6 +229,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 - **Événements** qui changent les règles d'une partie à l'autre (autre panne, brouillard, monstre plus agressif, nouvelle entité, variante tranchée).
 
 ### Plus tard
+- **Boutique avant la partie** (façon DOORS) : lampe améliorée, fusée éclairante, planches supplémentaires… Nécessite une **monnaie gagnée en jeu** (victoire, fragments d'histoire) et la **sauvegarde de la progression**. **Tout achat en Robux relève de la monétisation** : décision explicite d'un chef de projet obligatoire (`CLAUDE.md` §4).
 - **Score et progression** (n'ont d'intérêt qu'avec une sauvegarde : monnaie, équipement, cosmétiques, classement).
 - **Bonus « ré-attelage »** (ramener le wagon B et l'atteler) — techniquement lourd avec un train fixe.
 - Annulation du départ par vote (si les tests montrent le besoin).
@@ -212,8 +241,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 ## 11. Questions ouvertes
 
-1. Que contient exactement le wagon B, et quelles sont les 3 premières pannes ?
-2. Comment se passe la transition quai → pont avec l'architecture « train fixe, décor qui défile » (le pont peut-il occuper le « slot » de station) ? Comment séparer physiquement le wagon B du wagon A ?
-3. Que devient l'ancienne Phase 6 (« panne dans le tunnel », station B) : abandonnée, ou réutilisée comme montée de tension avant le détachement ?
-4. Les 11 décisions du document « Idées LAST STOP » d'Abderrahim à reporter ici.
-5. Règles détaillées du monstre (§5, encore au stade Proposé).
+1. Comment se passe la transition quai → pont avec l'architecture « train fixe, décor qui défile » (le pont peut-il occuper le « slot » de station) ? Comment séparer physiquement le wagon B du wagon A ?
+2. Que devient l'ancienne Phase 6 (« panne dans le tunnel », station B) : abandonnée, ou réutilisée comme montée de tension avant le détachement ?
+3. Les 11 décisions du document « Idées LAST STOP » d'Abderrahim à reporter ici.
+4. Règles détaillées du monstre (§5, encore au stade Proposé).
