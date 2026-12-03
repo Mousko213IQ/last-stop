@@ -71,6 +71,23 @@ Pour éviter les conversations trop longues, le travail est réparti en plusieur
 
 Chaque conversation de travail **commence par lire `CLAUDE.md` et `docs/conception.md`**. Si elle a besoin d'une décision de conception, elle la demande au lieu de l'inventer.
 
+### Choisir la bonne conversation, le bon modèle et le bon effort
+Les chefs de projet choisissent eux-mêmes le modèle et l'effort au lancement d'une conversation ; l'assistant ne peut pas les changer. **L'assistant doit donc les conseiller avant de commencer une tâche** :
+- **Avant de commencer** (et en particulier au passage de la réflexion au code), il dit en une ligne si la tâche doit se faire **dans cette conversation ou dans une nouvelle**, et avec **quel modèle et quel effort**. Si la conversation actuelle n'est pas la bonne, il **ne commence pas** : il indique la conversation à ouvrir et le prompt à utiliser (`docs/prompts-conversations.md`).
+- **Il conseille d'ouvrir une nouvelle conversation** quand : la tâche relève d'une autre conversation (§3, tableau ci-dessus) ; on change de phase ; la conversation actuelle devient longue (risque d'oublier des détails) ; ou le modèle et l'effort actuels ne conviennent pas à la tâche.
+- Repères (à adapter à la difficulté réelle) :
+
+| Type de tâche | Modèle | Effort |
+|---|---|---|
+| Décisions de conception, analyse des jeux de référence | Opus | Élevé |
+| Systèmes complexes (monstre, machine de partie, multijoueur, sécurité serveur) | Opus | Élevé |
+| Systèmes simples, interface, cinématiques | Opus | Moyen |
+| Décor, éclairage, sons, assets | Sonnet | Moyen |
+| Tests, corrections de bugs ciblés | Sonnet | Moyen |
+| Petites retouches (texte, valeur de réglage, renommage) | Sonnet | Faible |
+
+Les prompts de démarrage de chaque conversation sont dans **`docs/prompts-conversations.md`**.
+
 ### Skills à utiliser
 **Prérequis : le plugin `roblox-dev`** (annuaire de plugins Claude) doit être installé sur le compte du collaborateur. Au début de chaque conversation, l'assistant vérifie que ses skills sont disponibles (`roblox-dev:…`). S'ils manquent, il le signale et propose de l'ajouter (recherche du plugin « roblox-dev » puis carte d'installation) : **l'installation se fait par le collaborateur**, l'assistant ne peut pas l'imposer. Installé pour Valentin le 2 décembre ; **à installer côté Abderrahim**.
 
@@ -322,7 +339,7 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 ## 14. Dépôt GitHub et collaboration
 
 ### Dépôt
-- **Dépôt GitHub privé** : `Mousko213IQ/last-stop`. Contenu : `CLAUDE.md` (ce fichier), `docs/conception.md` (le jeu), `assets/` (références et sources des assets, voir `docs/conception.md` §12), `README.md`, `.gitignore`.
+- **Dépôt GitHub privé** : `Mousko213IQ/last-stop`. Contenu : `CLAUDE.md` (ce fichier), `docs/conception.md` (le jeu), `docs/prompts-conversations.md` (prompts de démarrage des conversations), `assets/` (références et sources des assets, voir `docs/conception.md` §12), `README.md`, `.gitignore`.
 - **Clone local d'Abderrahim** : `Documents\LAST STOP\last-stop` (via WSL), à côté du fichier `LAST STOP.rbxl`.
 - **Clone local de Valentin** : via GitHub Desktop ; dossiers de travail `E:\Jeux Roblox\`.
 - Les deux assistants ont le dépôt rattaché à leur session avec droit d'écriture.
@@ -367,3 +384,4 @@ Décisions prises le 3 décembre 2026 (Valentin, fin de matinée) : **plan V0.3 
 
 Décisions prises le 3 décembre 2026 (Valentin, fin de matinée, suite) : **Ctrl+S et publication** par les deux chefs de projet (assistants : Ctrl+S après phase validée, publication seulement sur demande), **un train par serveur** (6 joueurs max), apprentissage en jouant avec **indications optionnelles**, **compte à rebours sans chiffres** (horloge, radio, klaxon), **chat vocal de proximité**, batterie lâchée = **BANG** qui attire le monstre, **badges dès la V0.3**, pas d'événements en V0.3, écran de fin et commandes mobiles, **boutique future avec monnaie en jeu et Robux** (feu vert explicite au moment de la construire). Histoire et nom du monstre en réflexion. Détail : `docs/conception.md` §6, §9 à §11 et §13.
 
+Décision prise le 3 décembre 2026 (Valentin) : l'assistant **conseille avant chaque tâche** la conversation, le modèle et l'effort à utiliser (§3) ; les prompts de démarrage sont versionnés dans `docs/prompts-conversations.md`.
