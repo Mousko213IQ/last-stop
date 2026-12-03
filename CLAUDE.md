@@ -281,8 +281,25 @@ Un chef de projet teste lui-même la console, puis valide (ou demande des correc
 - **5** : audio en couches (fermeture de portes, démarrage, roulement, grincements occasionnels, freinage, sirènes, coups sur le toit) avec **vérification du chargement réel** de chaque son ; sous-titres français. Privilégier la bibliothèque Pro Sound Effects ; écarter les sons tiers à la provenance douteuse ; composer par couches ce qui manque.
 - **7** : QA complète, **test multijoueur réel** (2 à 3 clients lancés via Test → Clients and Servers), comparaison train Atomic vs Persistent, mesures sur mobile quand c'est possible, bilan.
 
-### Phase 6 et suite : la première version jouable (à valider par un chef de projet)
-L'ancienne Phase 6 (« panne dans le tunnel » sans monstre, puis station B) est remplacée par la **première version jouable** décrite dans `docs/conception.md` §10 : le pont, les deux wagons, la cinématique d'intro, le monstre au comportement simple, 3 pannes possibles, casiers à code, compte à rebours du train, anti-troll du frein, à terre / réanimation / spectateur, cinématique de fin, nouvelle partie. Le découpage en phases sera proposé avant tout travail. Les éléments de l'ancienne Phase 6 (bruit métallique, annonce déformée, coups qui se déplacent sur le toit, coupure de lumière) peuvent servir de **montée de tension juste avant le détachement**.
+### V0.3 « Première partie jouable » — plan validé le 3 décembre (Valentin)
+Principe : **une partie jouable le plus tôt possible avec des formes simples**, puis les cinématiques et l'habillage. Remplace les phases 3 à 7 de la V0.2 (correspondance : ancienne 3 → 1, 4 → 6, 5 → 8, 6 → 2 à 5, 7 → 10). **Une phase à la fois, validée par un chef de projet** (§3).
+
+| # | Phase | Contenu | Conversation |
+|---|---|---|---|
+| 0 | Clôturer la V0.2 | Valider les portes (Phase 2), retirer `DoorTestConsole`, sauvegarde | Tests |
+| 1 | Quai et déroulé de la partie | Compteur 1/1 à 6/6, compte à rebours anti-blocage, états de la partie (quai, intro, survie, fin, retour) ; **intro provisoire** : fondu au noir + téléportation sur le pont | Systèmes |
+| 2 | Pont en formes simples | Pont, garde-corps, débris, wagons A et B à 100 studs, point d'arrivée de la téléportation | Décor |
+| 3 | Boucle de réparation, sans monstre | 3 pannes, indices, casiers à code, un objet porté à la fois, lampes, planches, frein anti-troll, compte à rebours du train, victoire et collision | Systèmes |
+| 4 | Le monstre (V1) | Directeur, sauts de toit en toit, faisceau par les fenêtres, balayage du pont, ouïe, frappe, faux signaux (silhouette provisoire) | Systèmes |
+| 5 | La mort | À terre et relevé (2 fois), défibrillateur, spectateur, relevé auto en solo, défaite si tous à terre, recalcul de l'agressivité | Systèmes |
+| ★ | Premier test réel | Partie complète à 2 ou 3 joueurs : est-ce que ça fait peur, est-ce qu'on a envie de rejouer ? Ajustements | Tests + chefs |
+| 6 | Cinématique d'intro | Départ, décor qui défile, tunnel, téléportation, pattes, détachement, passage direct au jeu, version courte | Cinématiques |
+| 7 | Fin de partie | Cinématique de victoire ou de collision, résultats, retour au quai, nouveau train | Cinématiques |
+| 8 | Son et accessibilité | Sons vérifiés, sous-titres directionnels, vibration mobile, réduction des mouvements | Décor |
+| 9 | Habillage | Décor final, modèle du monstre, objets (`docs/conception.md` §12) | Décor |
+| 10 | Contrôle qualité et bilan | Test réel à plusieurs, mobile, performances, bilan | Tests |
+
+**Travail en parallèle autorisé** sur des systèmes différents (ex. Décor sur le pont ou les assets pendant que Systèmes fait les phases 3 à 5), en respectant « un seul système à la fois » (§14). La **création d'assets** (phase 9) peut commencer à tout moment, sans toucher aux systèmes en cours, en suivant `docs/conception.md` §12.
 
 ---
 
@@ -305,7 +322,7 @@ L'ancienne Phase 6 (« panne dans le tunnel » sans monstre, puis station B) est
 ## 14. Dépôt GitHub et collaboration
 
 ### Dépôt
-- **Dépôt GitHub privé** : `Mousko213IQ/last-stop`. Contenu : `CLAUDE.md` (ce fichier), `docs/conception.md` (le jeu), `README.md`, `.gitignore`.
+- **Dépôt GitHub privé** : `Mousko213IQ/last-stop`. Contenu : `CLAUDE.md` (ce fichier), `docs/conception.md` (le jeu), `assets/` (références et sources des assets, voir `docs/conception.md` §12), `README.md`, `.gitignore`.
 - **Clone local d'Abderrahim** : `Documents\LAST STOP\last-stop` (via WSL), à côté du fichier `LAST STOP.rbxl`.
 - **Clone local de Valentin** : via GitHub Desktop ; dossiers de travail `E:\Jeux Roblox\`.
 - Les deux assistants ont le dépôt rattaché à leur session avec droit d'écriture.
@@ -337,8 +354,7 @@ Si Team Create et Rojo gèrent les mêmes scripts, ils peuvent s'écraser : **un
 ### Décisions en attente
 1. Qui effectue Ctrl+S et les publications.
 2. Moment d'activation de Rojo et choix de la source de vérité des scripts.
-3. Découpage en phases de la première version jouable.
-4. Questions ouvertes de `docs/conception.md` §11 (faisabilité technique de la cinématique et de la téléportation).
+3. Questions ouvertes de `docs/conception.md` §11 (faisabilité technique de la cinématique et de la téléportation).
 
 Décisions prises le 2 décembre 2026 (Valentin et Abderrahim) : départ (maintien 3 s, compte à rebours 15-20 s, pas d'annulation), mort (à terre, défibrillateur à transporter, spectateur, relevé automatique en solo), équilibrage (2-4 d'abord, recalcul de l'agressivité si des joueurs partent, temps de base réglable par palier) et durée (12-15 min). Détail : `docs/conception.md` §6 à §8.
 
@@ -347,3 +363,5 @@ Décisions prises le 3 décembre 2026 (Valentin) : les 3 pannes (fusibles, batte
 Décisions prises le 3 décembre 2026 (Valentin, avec les remarques d'Abderrahim ; l'enchaînement, le banc et le minimum de 2 joueurs sont remplacés par le paragraphe suivant) : monstre (deux sens, un signal et une parade par comportement, « directeur », ne pas bouger ou condamner la fenêtre, reste sur les toits), enchaînement quai → trajet tutoriel → tunnel → pont, quai en salle d'attente (banc = prêt, minimum 2 joueurs), wagon A à l'avant et B à l'arrière, aucune chute possible, 2 relevés puis la 3ᵉ chute tue, sous-titres directionnels et vibration. Les décisions du document « Idées LAST STOP » sont toutes reportées. Détail : `docs/conception.md` §2 à §5, §7 et §11.
 
 Décisions prises le 3 décembre 2026 (Valentin, suite) : **tout mouvement du train en cinématique non jouable** (remplace le trajet tutoriel jouable), **monde construit en entier + téléportation dans le noir du tunnel** (remplace « une seule zone de station »), monter dans le wagon = prêt (compteur, compte à rebours anti-blocage), **jouable en solo** (minimum 1 joueur), **100 studs entre les wagons**, transition directe de la caméra vers le jeu (repli : fondu au noir). Détail : `docs/conception.md` §2 à §4.
+
+Décisions prises le 3 décembre 2026 (Valentin, fin de matinée) : **plan V0.3 en phases** (§12), **direction artistique** « sombre, minimaliste, façon DOORS », maximum de détail sur le monstre, **règles des assets** (tout fait par l'équipe, outils de Studio et Meshy, validation avant intégration, budgets, noms en anglais avec tirets, dossiers `assets/` et `ReplicatedStorage/Assets/`), références du monstre dans `assets/references/`, idée de **petites entités de pression** (à détailler). Détail : `docs/conception.md` §5 et §12.
