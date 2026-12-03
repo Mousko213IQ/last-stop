@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo et écart des wagons décidés par Valentin le 3 décembre). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique et règles des assets décidés par Valentin le 3 décembre). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -85,6 +85,8 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 
 Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop grand pour entrer dans un wagon.** Il ne lâche jamais les wagons : c'est son territoire.
 
+**Références visuelles** : `assets/references/monster-guardian-sketch-valentin.png` (croquis d'origine) et `assets/references/monster-guardian-gemini-v1.png` (première représentation, à améliorer). **Attention** : sur l'image v1, le visage (rond, noir, yeux blancs lumineux, grand sourire) rappelle beaucoup **Rush de DOORS**. À différencier pour ne pas passer pour une copie. Piste proposée : **des yeux comme des phares de train** (ronds, éblouissants, avec un faisceau), ce qui relie son visage à sa mécanique de regard et au thème ferroviaire ; bouche différente (pas de sourire, ou grille de métal tordue).
+
 ### Ce qu'on reprend des jeux de référence
 - **DOORS** : chaque monstre a **un signal reconnaissable et une parade précise** (sortir de sa cachette quand les cris de Rush s'arrêtent, détourner le regard d'Eyes) ; le jeu envoie parfois **de faux signaux** (lumières qui clignotent sans Rush) ; Figure, aveugle, repère les joueurs au bruit.
 - **Lethal Company** : **un sens de détection par monstre** (vue, bruit, mouvement hors du champ de vision) ; le **son**, et même son absence, sert d'alerte.
@@ -121,6 +123,9 @@ Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop 
 ### Accessibilité
 - **Sous-titres qui indiquent la direction** de chaque son du monstre (ex. « ⟵ pas sur le toit », « BOUM ⟶ »).
 - **Vibration sur mobile** pour les chocs et les secousses.
+
+### Petites entités de pression (idée de Valentin) — Proposé, à détailler
+Des créatures secondaires **inoffensives ou presque** (ex. des **rats**) qui mettent la pression, comme Screech dans DOORS (le « psst » qui surgit dans les pièces sombres). Règles à définir (où, quand, signal, parade, dégâts éventuels) en restant fidèle au principe « un signal, une parade ».
 
 ### Plus tard
 Secousses du wagon, bras passé par les fenêtres cassées, fenêtres qui cèdent, planches arrachées, **descente sur le pont pour poursuivre un joueur** (le wagon qu'il quitte est alors sans surveillance).
@@ -286,3 +291,45 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 3. Aides au solo (volets, fusée, radio) : plus tard (§8).
 
 > Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8). Si l'« incohérence de distance » signalée par l'assistant d'Abderrahim portait sur autre chose, la reporter ici.
+
+---
+
+## 12. Direction artistique et assets — Validé
+
+### Direction artistique : « sombre, minimaliste, façon DOORS »
+- **Style** : réalisme stylisé **minimaliste** mais clairement horrifique. Formes simples et nettes, matériaux Roblox (métal, béton, tôle) avec textures légères. **C'est la lumière qui fait l'ambiance**, pas la précision des modèles.
+- **Priorité de détail** : **le maximum sur le monstre**, le minimum nécessaire sur les objets et le décor.
+- **Couleurs** : **bleu nuit et gris acier** (le monde, comme le train actuel) ; **jaune sodium** (lampadaires, bandes du train) ; **rouge** (alarmes, danger) ; **blanc pur réservé au monstre** (yeux) : seule chose vraiment blanche du jeu, repérable instantanément.
+- **Lumière** : sombre mais toujours lisible (on voit où aller et ce qui est dangereux) ; la brume donne la profondeur.
+- **Monstre** : noir mat qui absorbe la lumière, mouvements saccadés, silhouette reconnaissable de loin (voir §5).
+- **Interface** : minimaliste, police inspirée de la signalétique ferroviaire, en français.
+- **Son** : industriel (grincements de métal, vent dans le ravin), silences pesants entre les alertes.
+- Les joueurs peuvent baisser la **qualité graphique** dans les réglages Roblox (distance d'affichage, ombres, effets), mais cela ne simplifie pas les modèles eux-mêmes : les budgets ci-dessous restent nécessaires.
+
+### Règles des assets
+- **Tout est fait par l'équipe** (ou généré par nos outils) et **propre au jeu**. **Aucun asset externe**, aucun asset dont les droits ne sont pas clairs, aucun modèle contenant des scripts.
+- **Outils autorisés** : tous ceux que l'assistant sait utiliser, notamment les **outils de génération de Roblox Studio** (modèles 3D, textures, matériaux, animations) et **Meshy** (installé pour Valentin le 3 décembre ; **vérifier ses conditions d'utilisation** pour s'assurer que les modèles générés appartiennent à l'équipe et sont utilisables dans un jeu).
+- **Validation** : chaque asset est montré (capture) à un chef de projet **avant d'être intégré** au jeu.
+- **Assets provisoires** : les phases 1 à 5 utilisent des formes simples (blocs, silhouette du monstre). Les assets définitifs les remplacent ensuite **sans bloquer le développement**, à condition de respecter les dimensions du jeu.
+
+### Dimensions à respecter
+- Wagon : **64 × 16 studs** ; plancher à 3,5 studs ; écart entre les wagons sur le pont : **100 studs**.
+- **Monstre** : doit **enjamber un wagon** et **frapper sur toute la voie entre les deux wagons** ; il doit avoir un **squelette (rig)** pour être animé.
+
+### Budget de taille (fluidité sur mobile, réglable)
+| Type d'asset | Triangles maximum | Texture maximum |
+|---|---|---|
+| Petit objet (fusible, lampe) | ~2 000 | 512 px |
+| Gros objet (batterie, casier) | ~5 000 | 1024 px |
+| Élément de décor (pilier, morceau de pont) | ~5 000 | 1024 px |
+| Monstre | ~20 000 | 1024 px |
+
+Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa documentation avant chaque import.
+
+### Rangement et noms
+- **Noms en anglais, en minuscules, avec des tirets**, sans suffixe « -asset » (le dossier l'indique déjà). Ex. : `monster-guardian`, `defibrillator`, `fuse-red`, `battery`, `brake-crank`, `lamp`, `plank`, `bridge`, `tunnel-entrance`, `debris-01`.
+- **Dans Studio** : `ReplicatedStorage/Assets/` avec les dossiers `entities/`, `objects/`, `environment/`, `ui/`, `audio/music/`, `audio/sfx/`.
+- **Dans le dépôt GitHub** : `assets/` avec `references/` (dessins, images de référence), `entities/`, `objects/`, `environment/`, `ui/`, `music/`, `sfx/` (fichiers sources).
+- En cas de doute sur un nom ou un emplacement : **demander à un chef de projet**.
+- Les fichiers lourds (sons, sources Blender) alourdissent Git : si leur nombre augmente, activer **Git LFS**.
+
