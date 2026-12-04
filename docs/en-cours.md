@@ -6,13 +6,12 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
-| Phase 0 V0.3 : sauvegarde `V0_2_Phase2` + bug 1 (tableau des départs / panneau « LAST STOP ») | Valentin | Tests et corrections | 4 déc. 2026 | En cours (proposition en attente de validation, rien modifié dans Studio) |
+| — | — | — | — | — |
 
 ## Problèmes connus à traiter
 
 | # | Problème | Signalé par | Conversation prévue |
 |---|---|---|---|
-| 1 | Gare : le tableau des départs passe derrière le panneau « LAST STOP » | Valentin (3 déc.) | Tests |
 | 2 | Quai : les joueurs peuvent marcher très loin dans la carte (pas de limites) | Valentin (3 déc.) | Tests |
 | 3 | Texte rouge « WAGON 2 / ISSUE CONDAMNÉE » mal affiché de loin | Valentin (3 déc.) | Tests |
 | 4 | Panneau « << WAGON 1 » au-dessus du passage condamné : laisse croire qu'on peut passer (à revoir avec les wagons séparés) | Valentin (3 déc.) | Tests |
@@ -22,3 +21,5 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Date | Ctrl+S fait |
 |---|---|---|---|---|
+| Sauvegarde `ServerStorage.Backups.V0_2_Phase2` (scripts : `ServerScriptService`, `ReplicatedStorage.Shared`, `StarterPlayerScripts` ; sans la carte, identique à `V0_1_1`, et sans `DoorTestConsole`, absent de la version en ligne) | Valentin | Tests et corrections | 4 déc. 2026 | Oui (version 11) |
+| Bug 1 corrigé : `Panneau_Horaires` déplacé de x = −8 à x = −16 (il chevauchait `Panneau_LAST_STOP` et le pilastre de x = −8). Seul écart de la carte avec `V0_1_1` ; 857 parts, 22 lumières | Valentin | Tests et corrections | 4 déc. 2026 | Oui (version 11) |
