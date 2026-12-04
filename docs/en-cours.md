@@ -6,7 +6,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| Phase 0 V0.3 : sauvegarde `V0_2_Phase2` + bug 1 (tableau des départs / panneau « LAST STOP ») | Valentin | Tests et corrections | 4 déc. 2026 | En cours (proposition en attente de validation, rien modifié dans Studio) |
 
 ## Problèmes connus à traiter
 
