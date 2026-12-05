@@ -155,7 +155,7 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 
 ### Monde (V0.1.1 — validée)
 - `Workspace.Map` : **857 parts**, 22 lumières.
-  - `Train` (modèle indépendant de la station, pivot `TrainRoot` en (0 ; 3,5 ; 0), 541 parts) : `Wagon_1`, `Wagon_2`, `Soufflet`. Le train est orienté le long de X, quai côté **+Z (PosZ)**. Dans le nouveau concept : `Wagon_1` = **wagon A** (poste de commande), `Wagon_2` = **wagon B** (pièces) — à confirmer.
+  - `Train` (modèle indépendant de la station, pivot `TrainRoot` en (0 ; 3,5 ; 0), 541 parts) : `Wagon_1`, `Wagon_2`, `Soufflet`. Le train est orienté le long de X, quai côté **+Z (PosZ)**. Dans le nouveau concept : `Wagon_1` = **wagon A** (poste de commande, portes fermées et verrouillées au quai), `Wagon_2` (x > 0) = **wagon B** (pièces, **le seul où l'on monte au quai**) — confirmé le 5 décembre par la validation du plan de la phase 1 de la V0.3 (Valentin).
   - `Station` (LAST STOP) : quai de 160×24, auvent, lampes, signalétique, objets abandonnés.
   - `Environnement` : arbres proches et lointains, signal, brume basse.
 - À la racine de `Workspace`, hors `Map` : une `Baseplate` et une `Part` (observées le 2 décembre). Restes de tests probables : **ne pas supprimer sans accord**.
@@ -290,7 +290,7 @@ Un chef de projet teste lui-même la console, puis valide (ou demande des correc
 - Décisions à prendre :
   1. Le rapatriement a-t-il lieu pendant le compte à rebours ou seulement à `DoorWarning` ?
   2. Le HUD de fermeture est-il réservé aux joueurs dans le train ?
-  3. ~~Les joueurs doivent-ils s'asseoir avant le départ ?~~ Décidé le 3 décembre : **monter dans le wagon = « je suis prêt »** (compteur 1/1 à 6/6), départ quand tous sont à bord ou à la fin d'un compte à rebours ; les joueurs sont **assis automatiquement** au début de la cinématique ; **minimum 1 joueur** (`docs/conception.md` §2 et §3).
+  3. ~~Les joueurs doivent-ils s'asseoir avant le départ ?~~ Décidé le 3 décembre, précisé le 5 décembre : **entrer dans le wagon B = « je suis prêt »**, départ 5 s après que le train est plein ou que tous les joueurs présents sont montés, sinon compte à rebours de 20 s à partir de 2 joueurs à bord ; les joueurs sont **assis automatiquement** (wagon B) au début de la cinématique ; **solo par un train solo** dans le hall (`docs/conception.md` §2 et §3). Cette phase est reprise par la phase 1 de la V0.3 ci-dessous.
 - Réactiver le voyage automatique uniquement quand portes, embarquement et sécurité sont opérationnels.
 
 ### Phases 4, 5 et 7 (rappel)
@@ -304,7 +304,7 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 | # | Phase | Contenu | Conversation |
 |---|---|---|---|
 | 0 | Clôturer la V0.2 | Valider les portes (Phase 2), retirer `DoorTestConsole`, sauvegarde | Tests |
-| 1 | Quai et déroulé de la partie | Compteur 1/1 à 6/6, compte à rebours anti-blocage, états de la partie (quai, intro, survie, fin, retour) ; **intro provisoire** : fondu au noir + téléportation sur le pont | Systèmes |
+| 1 | Quai et déroulé de la partie | Montée **dans le wagon B seulement** (portes du A verrouillées), décompte en haut de l'écran (« 2/6 à bord · Départ dans 12 s »), départ 5 s après « plein », compte à rebours anti-blocage de 20 s à partir de 2 joueurs, états de la partie (quai, intro, survie, fin, retour) ; point d'apparition provisoire sur le quai ; **intro provisoire** : fondu au noir + téléportation sur le pont. Plan : `docs/superpowers/plans/2026-12-05-v03-phase1-quai-deroule.md` | Systèmes |
 | 2 | Pont en formes simples | Pont, garde-corps, débris, wagons A et B à 100 studs, point d'arrivée de la téléportation | Décor |
 | 3 | Boucle de réparation, sans monstre | 3 pannes, indices, casiers à code, un objet porté à la fois, lampes, planches, frein anti-troll, compte à rebours du train, victoire et collision | Systèmes |
 | 4 | Le monstre (V1) | Directeur, sauts de toit en toit, faisceau par les fenêtres, balayage du pont, ouïe, frappe, faux signaux (silhouette provisoire) | Systèmes |
@@ -314,9 +314,10 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 | 7 | Fin de partie | Cinématique de victoire ou de collision, résultats, retour au quai, nouveau train | Cinématiques |
 | 8 | Son et accessibilité | Sons vérifiés, sous-titres directionnels, vibration mobile, réduction des mouvements | Décor |
 | 9 | Habillage | Décor final, modèle du monstre, objets (`docs/conception.md` §12) | Décor |
+| 9 bis | Hall et serveurs de partie | Univers à deux places : **Hall** (apparition, couloir de 10 s de marche maximum, quai, train d'équipe + train solo) et **Partie** (pont, wagons, monstre ; 6 joueurs max) ; un serveur réservé par partie (`TeleportService:ReserveServer`), changement de serveur dans le noir du tunnel, retour au hall en fin de partie. **Obligatoire avant le premier test public** (le test entre amis ★ s'en passe) ; place exacte dans le plan à fixer par un chef de projet (`docs/conception.md` §2) | Systèmes (serveurs, téléportations) + Décor (construction du hall et du couloir) |
 | 10 | Contrôle qualité et bilan | Test réel à plusieurs, mobile, performances, bilan | Tests |
 
-**Travail en parallèle autorisé** sur des systèmes différents (ex. Décor sur le pont ou les assets pendant que Systèmes fait les phases 3 à 5), en respectant « un seul système à la fois » (§14). La **création d'assets** (phase 9) peut commencer à tout moment, sans toucher aux systèmes en cours, en suivant `docs/conception.md` §12.
+**Travail en parallèle autorisé** sur des systèmes différents (ex. Décor sur le pont, le hall ou les assets pendant que Systèmes fait les phases 3 à 5), en respectant « un seul système à la fois » (§14). La **création d'assets** (phase 9) peut commencer à tout moment, sans toucher aux systèmes en cours, en suivant `docs/conception.md` §12.
 
 ---
 
@@ -379,7 +380,8 @@ Problème constaté le 3 décembre : `DoorTestConsole` existait dans la copie lo
 
 ### Décisions en attente
 1. Moment d'activation de Rojo et choix de la source de vérité des scripts.
-2. Questions ouvertes de `docs/conception.md` §11 (faisabilité technique de la cinématique et de la téléportation, histoire, nom du monstre).
+2. Questions ouvertes de `docs/conception.md` §11 (faisabilité technique de la cinématique et de la téléportation, devenue un changement de serveur ; histoire ; nom du monstre ; lampes dans le wagon A alors qu'on démarre dans le B ; sens des coups sur le toit).
+3. Place de la phase « Hall et serveurs de partie » (9 bis) dans le plan V0.3 (§12).
 
 Décisions prises le 2 décembre 2026 (Valentin et Abderrahim) : départ (maintien 3 s, compte à rebours 15-20 s, pas d'annulation), mort (à terre, défibrillateur à transporter, spectateur, relevé automatique en solo), équilibrage (2-4 d'abord, recalcul de l'agressivité si des joueurs partent, temps de base réglable par palier) et durée (12-15 min). Détail : `docs/conception.md` §6 à §8.
 
@@ -391,8 +393,10 @@ Décisions prises le 3 décembre 2026 (Valentin, suite) : **tout mouvement du tr
 
 Décisions prises le 3 décembre 2026 (Valentin, fin de matinée) : **plan V0.3 en phases** (§12), **direction artistique** « sombre, minimaliste, façon DOORS », maximum de détail sur le monstre, **règles des assets** (tout fait par l'équipe, outils de Studio et Meshy, validation avant intégration, budgets, noms en anglais avec tirets, dossiers `assets/` et `ReplicatedStorage/Assets/`), références du monstre dans `assets/references/`, idée de **petites entités de pression** (à détailler). Détail : `docs/conception.md` §5 et §12.
 
-Décisions prises le 3 décembre 2026 (Valentin, fin de matinée, suite) : **Ctrl+S et publication** par les deux chefs de projet (assistants : Ctrl+S après phase validée, publication seulement sur demande), **un train par serveur** (6 joueurs max), apprentissage en jouant avec **indications optionnelles**, **compte à rebours sans chiffres** (horloge, radio, klaxon), **chat vocal de proximité**, batterie lâchée = **BANG** qui attire le monstre, **badges dès la V0.3**, pas d'événements en V0.3, écran de fin et commandes mobiles, **boutique future avec monnaie en jeu et Robux** (feu vert explicite au moment de la construire). Histoire et nom du monstre en réflexion. Détail : `docs/conception.md` §6, §9 à §11 et §13.
+Décisions prises le 3 décembre 2026 (Valentin, fin de matinée, suite) : **Ctrl+S et publication** par les deux chefs de projet (assistants : Ctrl+S après phase validée, publication seulement sur demande), **un train par serveur** (6 joueurs max ; cible remplacée le 5 décembre par le hall et un serveur réservé par partie), apprentissage en jouant avec **indications optionnelles**, **compte à rebours sans chiffres** (horloge, radio, klaxon), **chat vocal de proximité**, batterie lâchée = **BANG** qui attire le monstre, **badges dès la V0.3**, pas d'événements en V0.3, écran de fin et commandes mobiles, **boutique future avec monnaie en jeu et Robux** (feu vert explicite au moment de la construire). Histoire et nom du monstre en réflexion. Détail : `docs/conception.md` §6, §9 à §11 et §13.
 
 Décision prise le 3 décembre 2026 (Valentin) : l'assistant **conseille avant chaque tâche** la conversation, le modèle et l'effort à utiliser (§3) ; les prompts de démarrage sont versionnés dans `docs/prompts-conversations.md`.
 
 Décision prise le 3 décembre 2026 (Valentin) : **une seule version du monde** (la place en ligne en Team Create, jamais de `.rbxl` local comme base de travail), vérification par l'assistant au début de chaque session, et suivi de « qui travaille sur quoi » dans `docs/en-cours.md` (§14).
+
+Décisions prises le 5 décembre 2026 (Valentin, conversation « Systèmes de jeu », reportées par « Direction du projet » ; remplacent sur ces points celles du 3 décembre) : **on ne monte que dans le wagon B** (portes du A fermées et verrouillées au quai, le A ne s'ouvre que sur le pont), **la partie commence dans le wagon B** ; **entrer dans le B = prêt**, départ **5 s** après « plein » (6/6 ou tous les joueurs présents), sinon **compte à rebours de 20 s à partir de 2 joueurs à bord** ; **train solo** séparé dans le hall ; **décompte chiffré en haut de l'écran sur le quai** (la règle « pas de chiffres » ne vise que la survie) ; **hall de gare** où l'on apparaît, **couloir de 10 s de marche maximum** jusqu'au quai ; **grand hall + un serveur réservé par partie** avant le premier test public (remplace « un train par serveur » et « plusieurs trains par serveur : plus tard ») ; `Wagon_2` = wagon B confirmé. Détail : `docs/conception.md` §2, §3, §4, §8, §10, §11 et §13 ; plan : `docs/superpowers/plans/2026-12-05-v03-phase1-quai-deroule.md`.
