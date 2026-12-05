@@ -7,7 +7,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
 | Partie (quai, déroulé) : V0.3 phase 1 — scripts (`ServerScriptService`, `ReplicatedStorage.Shared`, `StarterPlayerScripts`), `ServerStorage.UnitTest`, `Workspace.Provisoire`, `SpawnLocation` du wagon 1 (`Enabled`) | Valentin | Systèmes de jeu | 5 déc. 2026 | Implémentée et testée (solo) ; ajout « seul sur le serveur = train solo » (5 déc.) ; **validation manuelle en attente** ; Ctrl+S pas encore fait |
-| Pont (décor) : V0.3 phase 2 — `Workspace.Pont` (270 parts, centre (3000 ; 120 ; 0), Atomic), repères `Pont.Reperes.EmplacementWagonA/B`, `ArriveePont` | Valentin | Décor et ambiance | 5 déc. 2026 | Construit ; Ctrl+S fait le 5 déc. ; **phase 2 NON validée** : on attend la décision sur la **largeur du train**, qui peut élargir le tablier (30 studs actuellement) ; ne pas passer à la suite avant |
+| Pont (décor) : V0.3 phase 2 — `Workspace.Pont` (270 parts, centre (3000 ; 120 ; 0), Atomic), repères `Pont.Reperes.EmplacementWagonA/B`, `ArriveePont` | Valentin | Décor et ambiance | 5 déc. 2026 | Construit ; Ctrl+S fait le 5 déc. ; **phase 2 NON validée** : on attend la décision sur la **largeur du train**, qui peut élargir le tablier (30 studs actuellement) ; ne pas passer à la suite avant. **Mise à jour du 5 déc. (Direction du projet)** : on élargit l'allée, pas le wagon (problème 6) ; le tablier n'a donc pas à changer. Reste à tester le pont en jeu (marche, saut contre les garde-corps) avant validation |
 
 > **Phase 0 validée par Valentin le 5 déc. 2026 « par l'usage »** : la phase 2 (portes) est validée sans `DoorTestConsole` ; les portes sont éprouvées en conditions réelles pendant la recette de la phase 1 (départ, anti-écrasement au départ).
 
@@ -15,8 +15,10 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | # | Problème | Signalé par | Conversation prévue |
 |---|---|---|---|
-| 2 | Quai : les joueurs peuvent marcher très loin dans la carte (pas de limites) | Valentin (3 déc.) | Tests |
-| 4 | Panneau « << WAGON 1 » au-dessus du passage condamné : laisse croire qu'on peut passer (à revoir avec les wagons séparés) | Valentin (3 déc.) | Tests |
+| 2 | Quai : les joueurs peuvent marcher très loin dans la carte (pas de limites). **Décidé le 4 déc. : option A**, quai fermé par le décor : mur ou grille derrière, barrières aux bouts, heurtoirs sur la voie, sol limité dans la brume à la place de la `Baseplate` (2 048 × 2 048 studs, cause du bug ; suppression autorisée après vérification que rien n'en dépend), murs invisibles en dernier recours, retour automatique sur le quai (`docs/conception.md` §2) | Valentin (3 déc.) | **Décor et ambiance** |
+| 4 | Panneau « << WAGON 1 » au-dessus du passage condamné : laisse croire qu'on peut passer. **Décidé le 4 déc.** : `Wagon_2.Details.Panneau_Passage` affiche « WAGON 1 » et `Wagon_1.Details.Panneau_Passage` « WAGON 2 », sans flèches | Valentin (3 déc.) | Tests |
+| 6 | Allée du wagon trop étroite : 10 studs entre les bancs, **7,6 studs entre les 12 barres verticales** de chaque wagon (avatar jusqu'à 4,6 studs de large). **Décidé le 5 déc.** : retirer les barres verticales (garder les mains courantes), affiner les bancs si besoin, **sans déplacer les sièges utilisés par la phase 1** ; sauvegarde avant, nouvelle signature de la carte après (`CLAUDE.md` §7) | Valentin (5 déc.) | **Décor et ambiance** (après la phase 1, pour ne pas toucher le wagon B pendant sa recette) |
+| 7 | **Textes du jeu à passer en anglais** (décidé le 5 déc., `CLAUDE.md` §5) : ~98 textes dans la carte et l'interface + ceux écrits par les scripts ; langue source anglais + traduction automatique de Roblox | Valentin (5 déc.) | Décor (panneaux) et Systèmes (affichages, annonces) |
 | 5 | ~~`DoorTestConsole` absent de la version en ligne~~ : contourné, phase 0 validée par l'usage (5 déc.). La copie locale d'Abderrahim n'est plus nécessaire | Valentin (3 déc.) | — |
 
 ## Terminé
