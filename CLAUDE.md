@@ -2,7 +2,7 @@
 
 > Mise à jour du 2 décembre 2026. Remplace la v3.
 > Nouveautés : **nouveau concept de jeu** (le pont, les deux wagons, le monstre « gardien du wagon », voir [`docs/conception.md`](docs/conception.md)), **organisation en plusieurs conversations**, **deux chefs de projet à égalité** (§1), rôles et dépôt mis à jour (§1, §3, §14).
-> État du projet décrit : V0.1.1 validée, V0.2 en cours (Phases 0 et 1 validées, Phase 2 implémentée et testée par l'assistant, **en attente de la validation manuelle d'un chef de projet**).
+> État du projet décrit (5 décembre) : V0.1.1 validée, V0.2 close (portes validées par l'usage), **V0.3 : phases 0, 1 et 2 validées**, barres verticales des wagons retirées. Prochaine phase : 3 (boucle de réparation).
 
 Ce fichier contient les **règles de travail**. Le **jeu lui-même** (concept, déroulé, monstre, victoire, équilibrage) est décrit dans `docs/conception.md` : **le lire au début de chaque conversation**, en plus de ce fichier.
 
@@ -114,8 +114,10 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 - **Sauvegarde avant toute opération majeure.** Les sauvegardes existantes ne sont jamais supprimées. Elles sont dans `ServerStorage.Backups` :
   - `V0_1` : projet à la fin de la V0.1 ;
   - `V0_1_1` : V0.1.1 validée (carte, scripts, réglages Lighting) ;
-  - `V0_2_Phase1` : scripts avant la réécriture de la Phase 2.
-- **Préserver intégralement** les éléments validés (wagons, station, portes physiques). Contrôle d'intégrité par signature de la carte (857 parts) comparée à `V0_1_1`.
+  - `V0_2_Phase1` : scripts avant la réécriture de la Phase 2 ;
+  - `V0_2_Phase2` : scripts à la fin de la V0.2 (4 décembre) ;
+  - `V0_3_Wagons` : intérieur des deux wagons avant le retrait des barres (5 décembre).
+- **Préserver intégralement** les éléments validés (wagons, station, portes physiques). Contrôle d'intégrité par signature de la carte (**833 parts** depuis le retrait des barres le 5 décembre ; 857 avant) comparée à `V0_1_1`, les écarts connus étant listés dans `docs/en-cours.md`.
 - **Aucun asset externe non vérifié**, aucun modèle contenant des scripts. Les sons : seulement des identifiants dont la disponibilité est vérifiée par chargement réel.
 - **Ne jamais affirmer qu'un test est réussi sans l'avoir effectué.** Un test solo n'est **jamais** une validation multijoueur ; l'indiquer clairement.
 - **Pas de RemoteEvent / RemoteFunction qui permettrait à un client de contourner un verrouillage.** Le serveur est l'autorité sur le voyage, les portes, les stations, les collisions, le monstre, les réparations, la victoire et les événements importants. Les clients n'affichent que le visuel.
@@ -154,9 +156,9 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 ## 7. État du projet
 
 ### Monde (V0.1.1 — validée)
-- `Workspace.Map` : **857 parts**, 22 lumières.
+- `Workspace.Map` : **833 parts**, 22 lumières (857 jusqu'au retrait des 24 barres le 5 décembre).
   - `Train` (modèle indépendant de la station, pivot `TrainRoot` en (0 ; 3,5 ; 0), 541 parts) : `Wagon_1`, `Wagon_2`, `Soufflet`. Le train est orienté le long de X, quai côté **+Z (PosZ)**. Dans le nouveau concept : `Wagon_1` = **wagon A** (poste de commande, portes fermées et verrouillées au quai), `Wagon_2` (x > 0) = **wagon B** (pièces, **le seul où l'on monte au quai**) — confirmé le 5 décembre par la validation du plan de la phase 1 de la V0.3 (Valentin).
-  - **Intérieur des wagons** (mesuré le 5 décembre) : 15 studs de large, 10,5 studs sous plafond ; allée de 10 studs entre les bancs, **réduite à 7,6 studs par 12 barres verticales par wagon**. Décidé le 5 décembre (Valentin) : **élargir l'allée** en retirant ces barres (garder les mains courantes au-dessus des bancs) et en affinant les bancs si besoin, **sans déplacer les sièges utilisés par le déroulé de la partie** ; l'échelle des wagons (64 × 16) est conservée. Exception autorisée à « préserver intégralement les wagons » (§4) : sauvegarde avant, puis nouvelle signature de référence de la carte.
+  - **Intérieur des wagons** (mesuré le 5 décembre) : 15 studs de large, 10,5 studs sous plafond ; allée de 10 studs entre les bancs, réduite à 7,6 studs par 12 barres verticales par wagon. Décidé le 5 décembre (Valentin) : **élargir l'allée** en retirant ces barres (garder les mains courantes au-dessus des bancs) et en affinant les bancs si besoin, **sans déplacer les sièges utilisés par le déroulé de la partie** ; l'échelle des wagons (64 × 16) est conservée. Exception autorisée à « préserver intégralement les wagons » (§4) : sauvegarde avant, puis nouvelle signature de référence de la carte. **Fait le 5 décembre** (« Décor et ambiance ») : 24 barres retirées, mains courantes et sièges inchangés, sauvegarde `ServerStorage.Backups.V0_3_Wagons`.
   - `Station` (LAST STOP) : quai de 160×24, auvent, lampes, signalétique, objets abandonnés. Décidé le 4 décembre : le quai sera **fermé par le décor** (`docs/conception.md` §2).
   - `Environnement` : arbres proches et lointains, signal, brume basse.
 - À la racine de `Workspace`, hors `Map` : une `Baseplate` et une `Part` (observées le 2 décembre). Restes de tests probables : **ne pas supprimer sans accord**.
@@ -174,19 +176,27 @@ ServerScriptService
    ├─ StationService         (station courante/suivante ; PrepareNext / CancelPrepared)
    ├─ JourneyService         (machine à états serveur du voyage)
    ├─ DoorService            (autorité serveur sur les portes)
-   └─ DebugBridge            (pont de test, Studio uniquement)
+   ├─ DebugBridge            (pont de test, Studio uniquement)
+   ├─ PassengerService       (V0.3 : autorité serveur sur « qui est à bord » du wagon B)
+   └─ MatchService           (V0.3 : machine serveur de la partie, Quai → Intro → Survie → Fin → Retour)
+└─ UnitTestRunner            (Script désactivé : l'activer puis Play pour lancer les tests de ServerStorage.UnitTest)
 ReplicatedStorage.Shared
 ├─ TrainConfig               (constantes, tags, attributs, streaming)
 ├─ Signal                    (utilitaire d'événements)
 ├─ JourneyDefinitions        (phases, durées, transitions, route, portes)
 ├─ JourneyState              (lecteur de l'état répliqué)
 ├─ DoorSync                  (contrat de synchro des portes)
-└─ DoorVisuals               (animation visuelle côté client)
+├─ DoorVisuals               (animation visuelle côté client)
+├─ BoardingRules             (V0.3 : règles pures du départ, testables)
+└─ MatchDefinitions          (V0.3 : réglages du quai et de la partie, dont SoloWhenAlone)
 StarterPlayer.StarterPlayerScripts
 ├─ LightFlickerClient        (vacillement 100 % client, LightMode)
 ├─ JourneyClient             (état du voyage, attribut JourneyReady)
-└─ DoorClient                (animation des portes + HUD d'avertissement)
+├─ DoorClient                (animation des portes + HUD d'avertissement)
+└─ MatchClient               (V0.3 : affichage seul — décompte du quai, fondus)
+Workspace.Provisoire         (V0.3 : SpawnQuai, PontProvisoire, ArriveePont ; à remplacer par le vrai pont)
 ```
+Arborescence relevée dans Studio le 5 décembre, après la phase 1 de la V0.3.
 
 ### Avancement de la V0.2 « Le premier voyage du train »
 | Phase | Contenu | État |
@@ -303,9 +313,9 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 
 | # | Phase | Contenu | Conversation |
 |---|---|---|---|
-| 0 | Clôturer la V0.2 | Valider les portes (Phase 2), retirer `DoorTestConsole`, sauvegarde | Tests |
-| 1 | Quai et déroulé de la partie | Montée **dans le wagon B seulement** (portes du A verrouillées), décompte en haut de l'écran (« 2/6 à bord · Départ dans 12 s »), départ 5 s après « plein », compte à rebours anti-blocage de 20 s à partir de 2 joueurs, états de la partie (quai, intro, survie, fin, retour) ; point d'apparition provisoire sur le quai ; **intro provisoire** : fondu au noir + téléportation sur le pont. Plan : `docs/superpowers/plans/2026-12-05-v03-phase1-quai-deroule.md` | Systèmes |
-| 2 | Pont en formes simples | Pont, garde-corps, débris, wagons A et B à 100 studs, point d'arrivée de la téléportation | Décor |
+| 0 | Clôturer la V0.2 | Valider les portes (Phase 2), retirer `DoorTestConsole`, sauvegarde. **Validée le 5 décembre** (par l'usage, console abandonnée) | Tests |
+| 1 | Quai et déroulé de la partie | **Validée le 5 décembre** (Valentin). Montée **dans le wagon B seulement** (portes du A verrouillées), décompte en haut de l'écran (« 2/6 à bord · Départ dans 12 s »), départ 5 s après « plein », compte à rebours anti-blocage de 20 s à partir de 2 joueurs, états de la partie (quai, intro, survie, fin, retour) ; point d'apparition provisoire sur le quai ; **intro provisoire** : fondu au noir + téléportation sur le pont. Plan : `docs/superpowers/plans/2026-12-05-v03-phase1-quai-deroule.md` | Systèmes |
+| 2 | Pont en formes simples | **Validée le 5 décembre** (Valentin). `Workspace.Pont` (270 parts, tablier de 30 studs), repères `EmplacementWagonA/B` et `ArriveePont`. Pas encore testé en jeu : marche et saut contre les garde-corps | Décor |
 | 3 | Boucle de réparation, sans monstre | 3 pannes, indices, casiers à code, un objet porté à la fois, lampes, planches, frein anti-troll, compte à rebours du train, victoire et collision | Systèmes |
 | 4 | Le monstre (V1) | Directeur, sauts de toit en toit, faisceau par les fenêtres, balayage du pont, ouïe, frappe, faux signaux (silhouette provisoire) | Systèmes |
 | 5 | La mort | À terre et relevé (2 fois), défibrillateur, spectateur, relevé auto en solo, défaite si tous à terre, recalcul de l'agressivité | Systèmes |
@@ -410,3 +420,7 @@ Décisions prises les 4 et 5 décembre 2026 (Valentin, conversation « Direction
 - **Textes du jeu en anglais** (§5).
 - **Largeur du train** : élargir l'allée, pas le wagon (§7). À revoir avant la phase 3 si ce n'est pas suffisant.
 - **Taille des avatars** : proposé de la fixer à ~5 studs (réglages d'avatar de Roblox, « Custom Scale ») ; **non décidé**, à tester.
+
+Décisions prises le 5 décembre 2026 (Valentin, suite) :
+- **Phase 1 de la V0.3 validée**, y compris le réglage **« seul sur le serveur = train solo »** (`MatchDefinitions.Settings.SoloWhenAlone`) : tant que le hall et le train solo n'existent pas, un joueur seul sur le serveur peut partir seul.
+- **Lampes dans le wagon A** (question ouverte n° 5 de `docs/conception.md` §11) : la partie commence dans le wagon B **sans lampe** ; la première traversée va du B sombre vers le A éclairé ; **veilleuses de secours** dans le B pour qu'il ne soit jamais dans le noir complet. Détail : `docs/conception.md` §6.

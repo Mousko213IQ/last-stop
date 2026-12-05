@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -40,7 +40,7 @@ Aucun jeu de train Roblox connu ne repose sur **une créature géante qui enjamb
 - **Deux lieux** : le **Hall** (apparition, couloir de 10 s maximum, quai, **train d'équipe** de 6 places et **train solo** d'une place ; ~20 à 30 joueurs) et la **Partie** (pont, wagons, monstre ; 6 joueurs maximum). Tailles de serveur à régler au moment de la construction.
 - **Le noir du tunnel devient le moment du changement de serveur** : le groupe du train est envoyé dans un serveur réservé ([`TeleportService:ReserveServer`](https://create.roblox.com/docs/reference/engine/classes/TeleportService#ReserveServer), documentation Roblox) au lieu d'être téléporté sur le pont du même serveur (§3).
 - **En fin de partie**, retour au hall ; le train du hall revient à quai pour le groupe suivant.
-- **D'ici là** (première partie jouable, test entre amis) : un seul train par serveur, sans hall ; le joueur apparaît sur le quai ; un joueur arrivé pendant une partie attend le train suivant. Le solo se teste avec un réglage de test (1 joueur suffit pour partir).
+- **D'ici là** (première partie jouable, test entre amis) : un seul train par serveur, sans hall ; le joueur apparaît sur le quai ; un joueur arrivé pendant une partie attend le train suivant. Le solo passe par le réglage **« seul sur le serveur = train solo »** (`MatchDefinitions.Settings.SoloWhenAlone`, validé le 5 décembre) : un joueur seul sur le serveur peut partir seul.
 
 ### Limites du quai (décidé le 4 décembre) — Validé
 Comme les halls de DOORS ou de Pressure, la zone d'attente est **petite et fermée par le décor**, pas par des murs invisibles. **Option A** : le quai seul, avec un mur ou une grille derrière, des barrières aux deux bouts, des heurtoirs sur la voie au-delà du train (côté voie, le train fait mur), un **sol limité qui se perd dans la brume** à la place de la `Baseplate` actuelle (2 048 × 2 048 studs, cause du bug), des murs invisibles en dernier recours et un **retour automatique sur le quai** pour qui tombe ou s'éloigne. Le hall et son couloir (ci-dessus) s'y raccorderont plus tard.
@@ -77,7 +77,7 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 - Les deux wagons sont immobilisés **au milieu d'un viaduc**, au-dessus d'un ravin plongé dans la brume.
 - **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices. **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
 - **Wagon B, à l'arrière**, **du côté où arrive le train** : **celui où les joueurs démarrent** (on y monte au quai, la partie commence dedans ; décidé le 5 décembre, auparavant le wagon A). Contient ce qu'il faut pour s'en sortir (§6).
-- **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début) ou à compenser (voir §11, lampes).
+- **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début). Décidé le 5 décembre : les lampes restent dans le wagon A ; la première traversée se fait sans lampe, dans la pénombre des veilleuses de secours (§6, Lampes).
 - **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
 - **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
 
@@ -173,7 +173,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **La batterie de secours.**
 - **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser).
 - **Fragments d'histoire** : notes de passagers, affiches, badge du conducteur.
-- **Plongé dans le noir** (plus de courant) ; on y entend mieux le monstre sur le toit.
+- **Plongé dans le noir** (plus de courant) ; on y entend mieux le monstre sur le toit. **Veilleuses de secours** faibles (décidé le 5 décembre) : le wagon n'est **jamais dans le noir complet**, on distingue les formes, les casiers et l'allée, mais pas les détails (codes, couleurs des fusibles) sans lampe.
 
 ### Transport des objets (Validé)
 **Un seul objet porté à la fois** (simple à comprendre et à programmer, multiplie les traversées). La lampe n'en fait pas partie (voir ci-dessous).
@@ -183,6 +183,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **Première version** : un **casier du conducteur** dans le wagon A contient **autant de lampes que de joueurs**.
 - La lampe se **fixe à l'épaule** (mains libres) ; elle est **inutilisable pendant le transport de la batterie** (deux mains).
 - **Allumer sa lampe rend visible** : un faisceau qui bouge derrière une fenêtre attire le regard du monstre. Choix permanent entre voir (wagon B dans le noir) et rester discret.
+- **Départ sans lampe** (décidé le 5 décembre, Valentin) : la partie commence dans le wagon B, **sans lampe**. La **première traversée** va du B sombre vers le A éclairé, que l'on voit par les fenêtres : un but évident, qui sert aussi de tutoriel. Le directeur du monstre reste **calme** pendant cette première traversée. Les lampes restent dans le casier du conducteur du wagon A.
 - **Plus tard** : boutique avant la partie, façon DOORS (voir §10).
 
 ### Anti-troll du départ (Validé)
@@ -224,7 +225,7 @@ Trois étages :
 
 ### Nombre de joueurs
 Jeu pensé pour **2 à 6 joueurs** (maximum 6), **jouable en solo** comme DOORS (minimum 1 joueur). **Équilibrage initial pour 2 à 4**, puis réglage solo et 6 après tests.
-**Solo et départ** (5 décembre) : le **train d'équipe** ne lance son compte à rebours qu'à partir de **2 joueurs à bord** (§2) ; le solo passe par un **train solo** séparé dans le hall. Tant que le hall n'existe pas, le solo se teste avec un réglage de test.
+**Solo et départ** (5 décembre) : le **train d'équipe** ne lance son compte à rebours qu'à partir de **2 joueurs à bord** (§2) ; le solo passe par un **train solo** séparé dans le hall. Tant que le hall n'existe pas, un joueur seul sur le serveur part seul (`MatchDefinitions.Settings.SoloWhenAlone`, validé le 5 décembre).
 La difficulté est fixée par le nombre de joueurs **au départ** de la partie :
 
 | Joueurs au départ | Pannes à réparer | Agressivité du monstre | Fenêtres qui cèdent |
@@ -318,7 +319,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 2. **Histoire** : qui est le monstre, pourquoi « LAST STOP », que racontent les fragments d'histoire ? En réflexion (Valentin et Abderrahim). Non bloquant avant la phase 9.
 3. **Nom du monstre** (nom de travail : « le Gardien ») : en réflexion. Non bloquant avant la phase 9.
 4. Aides au solo (volets, fusée, radio) : plus tard (§8).
-5. **Départ dans le wagon B, lampes dans le wagon A** (conséquence du 5 décembre) : les joueurs démarrent dans le wagon B, plongé dans le noir, alors que les lampes sont dans le casier du conducteur du wagon A (§6). Garder ainsi (première traversée sans lumière, plus effrayante) ou déplacer les lampes ? À décider.
+5. ~~**Départ dans le wagon B, lampes dans le wagon A**~~ : **résolu le 5 décembre** (Valentin) : les lampes restent dans le wagon A, départ du B sans lampe, veilleuses de secours dans le B (§6).
 6. **Sens des coups sur le toit pendant la cinématique** (§3) : « du wagon B vers le wagon A » s'éloigne maintenant des joueurs. Inverser (du A vers le B, le monstre se rapproche) ? À décider avec la conversation « Cinématiques ».
 
 7. **Noms des gares** (PUITS-NOIR, LES CENDRES, BRUME-SUR-RAIL…) maintenant que le jeu est en anglais (§13) : les garder en français comme des noms propres, ou les traduire ? Non bloquant avant la phase 9.
