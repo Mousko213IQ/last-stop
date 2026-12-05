@@ -7,7 +7,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
 | Partie (quai, déroulé) : V0.3 phase 1 — scripts (`ServerScriptService`, `ReplicatedStorage.Shared`, `StarterPlayerScripts`), `ServerStorage.UnitTest`, `Workspace.Provisoire`, `SpawnLocation` du wagon 1 (`Enabled`) | Valentin | Systèmes de jeu | 5 déc. 2026 | Implémentée et testée (solo) ; ajout « seul sur le serveur = train solo » (5 déc.) ; **validation manuelle en attente** ; Ctrl+S pas encore fait |
-| Pont (décor) : V0.3 phase 2 — `Workspace.Pont` (270 parts, centre (3000 ; 120 ; 0), Atomic), repères `Pont.Reperes.EmplacementWagonA/B`, `ArriveePont` | Valentin | Décor et ambiance | 5 déc. 2026 | Construit ; Ctrl+S fait le 5 déc. (Team Create : rien à enregistrer, déjà à jour) ; **phase 2 non validée** (Valentin) |
+| Pont (décor) : V0.3 phase 2 — `Workspace.Pont` (270 parts, centre (3000 ; 120 ; 0), Atomic), repères `Pont.Reperes.EmplacementWagonA/B`, `ArriveePont` | Valentin | Décor et ambiance | 5 déc. 2026 | Construit ; Ctrl+S fait le 5 déc. ; **phase 2 NON validée** : on attend la décision sur la **largeur du train**, qui peut élargir le tablier (30 studs actuellement) ; ne pas passer à la suite avant |
 
 > **Phase 0 validée par Valentin le 5 déc. 2026 « par l'usage »** : la phase 2 (portes) est validée sans `DoorTestConsole` ; les portes sont éprouvées en conditions réelles pendant la recette de la phase 1 (départ, anti-écrasement au départ).
 
