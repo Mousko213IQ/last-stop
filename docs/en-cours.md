@@ -6,7 +6,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
-| Partie : le monstre (V0.3 phase 4) | Valentin | Systèmes de jeu | 5 déc. 2026 | Plan proposé (`docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`, décisions M1 à M12), rien modifié dans Studio ; attente de validation |
+| Partie : le monstre (V0.3 phase 4) | Valentin | Systèmes de jeu | 5 déc. 2026 | Plan validé (M1 à M4 par Valentin le 5 déc. ; plan `docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`) ; construction en cours dans Studio (sauvegarde `Backups.V0_3_Phase4_avant`) |
 
 > **V0.3 phase 1 (quai et déroulé de la partie) validée par Valentin le 5 déc. 2026**, ajout « seul sur le serveur = train solo » compris (réglage `MatchDefinitions.Settings.SoloWhenAlone`). Reportée dans `docs/conception.md` et `CLAUDE.md` (PR n° 16, 5 déc.), avec la phase 2 (pont) validée et la décision sur les lampes (wagon A, départ du B sans lampe, veilleuses de secours dans le B).
 
