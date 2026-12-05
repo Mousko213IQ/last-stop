@@ -7,7 +7,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
 
-> **V0.3 phase 1 (quai et déroulé de la partie) validée par Valentin le 5 déc. 2026**, ajout « seul sur le serveur = train solo » compris (réglage `MatchDefinitions.Settings.SoloWhenAlone`). Décision à reporter dans `docs/conception.md` et `CLAUDE.md` par « Direction du projet ».
+> **V0.3 phase 1 (quai et déroulé de la partie) validée par Valentin le 5 déc. 2026**, ajout « seul sur le serveur = train solo » compris (réglage `MatchDefinitions.Settings.SoloWhenAlone`). Reportée dans `docs/conception.md` et `CLAUDE.md` (PR n° 16, 5 déc.), avec la phase 2 (pont) validée et la décision sur les lampes (wagon A, départ du B sans lampe, veilleuses de secours dans le B).
 
 > **Phase 0 validée par Valentin le 5 déc. 2026 « par l'usage »** : la phase 2 (portes) est validée sans `DoorTestConsole` ; les portes sont éprouvées en conditions réelles pendant la recette de la phase 1 (départ, anti-écrasement au départ).
 
