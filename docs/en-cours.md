@@ -6,7 +6,9 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| Partie (quai, déroulé) : V0.3 phase 1 — scripts (`ServerScriptService`, `ReplicatedStorage.Shared`, `StarterPlayerScripts`), `ServerStorage.UnitTest`, `Workspace.Provisoire`, `SpawnLocation` du wagon 1 (`Enabled`) | Valentin | Systèmes de jeu | 5 déc. 2026 | En cours |
+
+> **Phase 0 validée par Valentin le 5 déc. 2026 « par l'usage »** : la phase 2 (portes) est validée sans `DoorTestConsole` ; les portes sont éprouvées en conditions réelles pendant la recette de la phase 1 (départ, anti-écrasement au départ).
 
 ## Problèmes connus à traiter
 
@@ -14,7 +16,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 |---|---|---|---|
 | 2 | Quai : les joueurs peuvent marcher très loin dans la carte (pas de limites) | Valentin (3 déc.) | Tests |
 | 4 | Panneau « << WAGON 1 » au-dessus du passage condamné : laisse croire qu'on peut passer (à revoir avec les wagons séparés) | Valentin (3 déc.) | Tests |
-| 5 | `DoorTestConsole` absent de la version en ligne : la phase 0 (validation des portes) est bloquée. À rapatrier depuis la copie locale d'Abderrahim, ou à recréer | Valentin (3 déc.) | Abderrahim, puis Tests |
+| 5 | ~~`DoorTestConsole` absent de la version en ligne~~ : contourné, phase 0 validée par l'usage (5 déc.). La copie locale d'Abderrahim n'est plus nécessaire | Valentin (3 déc.) | — |
 
 ## Terminé
 
