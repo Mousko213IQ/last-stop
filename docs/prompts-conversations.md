@@ -13,7 +13,7 @@ Les fichiers de référence sont sur la branche **`main`**.
 
 Prérequis : le plugin **roblox-dev** installé sur le compte (déjà fait pour Valentin ; Abderrahim doit l'ajouter aussi).
 
-Phases de la V0.3 par conversation (`CLAUDE.md` §12) : **Tests** → phases 0, ★ et 10 ; **Systèmes** → 1, 3, 4, 5 ; **Décor** → 2, 8, 9 ; **Cinématiques** → 6, 7. Au début de chaque phase, dire à l'assistant **quelle phase** il doit faire.
+Phases de la V0.3 par conversation (`CLAUDE.md` §12) : **Tests** → phases 0, ★ et 10 ; **Systèmes** → 1, 3, 4, 5, 9 bis (serveurs) ; **Décor** → 2, 8, 9, 9 bis (hall et couloir) ; **Cinématiques** → 6, 7. Au début de chaque phase, dire à l'assistant **quelle phase** il doit faire.
 
 Règle commune : **une seule conversation à la fois sur un même système dans Studio.** Toute décision de conception passe par la conversation 1, qui met à jour `CLAUDE.md` et `docs/conception.md`.
 

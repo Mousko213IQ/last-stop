@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu »). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -24,23 +24,33 @@ Aucun jeu de train Roblox connu ne repose sur **une créature géante qui enjamb
 
 | Étape | Durée indicative | Contenu |
 |---|---|---|
-| 1. Quai (salle d'attente) | variable | La station LAST STOP sert de **salle d'attente**. Le train attend à quai, portes ouvertes. **Monter dans le wagon = « je suis prêt »** ; un compteur affiche les joueurs à bord (**1/1, 2/2… 6/6**). **De 1 à 6 joueurs** : on peut jouer seul (comme DOORS, où chaque ascenseur forme un groupe de 1 à 4 joueurs). |
-| 2. Départ | — | La partie se lance **quand tous les joueurs du serveur sont à bord**, ou **à la fin d'un compte à rebours** (~20 s, réglable) qui démarre dès que le premier joueur monte (évite qu'un joueur absent bloque les autres). Ceux qui ne sont pas montés, et ceux qui arrivent pendant une partie, **attendent sur le quai** le prochain train. |
+| 0. Hall de gare | ≤ 10 s de marche | Le joueur **apparaît dans le hall de gare**, relié au quai par un **couloir de 10 s de marche maximum** (6 à 8 s visés, soit ~100 à 130 studs). Voir « Hall et serveurs de partie » ci-dessous. |
+| 1. Quai (salle d'attente) | variable | La station LAST STOP sert de **salle d'attente**. Le train attend à quai. **On ne monte que dans le wagon B** : ses portes côté quai sont ouvertes, celles du wagon A restent **fermées et verrouillées**. **Entrer dans le wagon B = « je suis prêt »** ; un **décompte affiché en haut de l'écran** indique les joueurs à bord et le temps avant le départ (ex. « 2/6 à bord · Départ dans 12 s »), lisible sur mobile. Un tableau dans le décor du quai pourra s'y ajouter plus tard. |
+| 2. Départ | 5 à 20 s | Le train part **5 s après qu'il est plein** (6/6) **ou que tous les joueurs présents sont montés**. Sinon, un **compte à rebours anti-blocage de 20 s** (réglable) démarre **à partir de 2 joueurs à bord**, et s'annule si on repasse sous 2 (seuil de 2 plutôt que 3, pour ne pas bloquer les duos d'amis). Ceux qui ne sont pas montés, et ceux qui arrivent pendant une partie, **attendent sur le quai** le prochain train. **Solo** : un **train solo** séparé dans le hall (1 place, départ 5 s après être monté), comme les ascenseurs solo de DOORS. |
 | 3. Cinématique d'intro | **< 60 s** (1ʳᵉ fois), ~20 s ensuite | **Non jouable** : voir §3. |
 | 4. Survie et réparation | ~11 min (compte à rebours du train) | Le cœur du jeu (§4 à §6). |
-| 5. Fin | ~30 s | Cinématique de victoire ou de collision, résultats, retour au quai, un nouveau train arrive. |
+| 5. Fin | ~30 s | Cinématique de victoire ou de collision, résultats, retour au quai (au hall dans la version cible, voir ci-dessous), un nouveau train arrive. |
 
 > Écarté : le trajet tutoriel **jouable** de 20 à 30 s (idée d'Abderrahim). Tout ce qui se passe quand le train bouge est **dans la cinématique**, pour éviter les problèmes de joueurs sur un objet en mouvement (décision de Valentin, 3 décembre). Les éléments du tutoriel (annonce déformée, coups sur le toit) sont repris dans la cinématique.
+>
+> Remplacé le 5 décembre : « monter dans *le* wagon », le compte à rebours qui démarrait dès le premier joueur monté et le départ « quand tous les joueurs du serveur sont à bord » (voir les étapes 1 et 2 ci-dessus).
+
+### Hall et serveurs de partie (décidé le 5 décembre) — Validé, à construire avant le premier test public
+**Cible** : un **grand hall + un serveur réservé par partie**, sur le modèle de DOORS (le lobby envoie chaque groupe d'ascenseur dans son propre serveur ; mécanisme décrit sur le [DevForum Roblox](https://devforum.roblox.com/t/how-do-i-lock-servers-like-rooms-does/3799264), source communautaire, pas une description officielle du jeu).
+- **Deux lieux** : le **Hall** (apparition, couloir de 10 s maximum, quai, **train d'équipe** de 6 places et **train solo** d'une place ; ~20 à 30 joueurs) et la **Partie** (pont, wagons, monstre ; 6 joueurs maximum). Tailles de serveur à régler au moment de la construction.
+- **Le noir du tunnel devient le moment du changement de serveur** : le groupe du train est envoyé dans un serveur réservé ([`TeleportService:ReserveServer`](https://create.roblox.com/docs/reference/engine/classes/TeleportService#ReserveServer), documentation Roblox) au lieu d'être téléporté sur le pont du même serveur (§3).
+- **En fin de partie**, retour au hall ; le train du hall revient à quai pour le groupe suivant.
+- **D'ici là** (première partie jouable, test entre amis) : un seul train par serveur, sans hall ; le joueur apparaît sur le quai ; un joueur arrivé pendant une partie attend le train suivant. Le solo se teste avec un réglage de test (1 joueur suffit pour partir).
 
 ---
 
 ## 3. La cinématique d'intro (idée de Valentin) — Validé
 
 ### Ce que voient les joueurs (non jouable)
-1. **Les joueurs s'assoient** sur les bancs du wagon A (placés automatiquement).
+1. **Les joueurs s'assoient** sur les bancs du **wagon B**, le seul où l'on monte (placés automatiquement ; décidé le 5 décembre, auparavant le wagon A).
 2. **Les portes se ferment.**
 3. **Le train part** : la gare s'éloigne derrière les fenêtres.
-4. **Les joueurs discutent** pendant le trajet : petites animations des avatars (tête qui tourne, gestes) ; le **chat reste ouvert**, et les messages s'affichent en bulles au-dessus des avatars assis. Pendant ce temps : **annonce déformée**, puis **coups qui se déplacent sur le toit, du wagon B vers le wagon A** (on entend le monstre avant de le voir).
+4. **Les joueurs discutent** pendant le trajet : petites animations des avatars (tête qui tourne, gestes) ; le **chat reste ouvert**, et les messages s'affichent en bulles au-dessus des avatars assis. Pendant ce temps : **annonce déformée**, puis **coups qui se déplacent sur le toit, du wagon B vers le wagon A** (on entend le monstre avant de le voir). *Sens des coups à revoir* : les joueurs étant maintenant dans le wagon B, des coups qui partent du B s'éloignent d'eux (question ouverte, §11).
 5. **Le train entre dans le tunnel** : la lumière se coupe.
 6. **À la sortie, sur le pont**, le train **se secoue brusquement** (BOUM).
 7. **De grandes pattes noires prennent possession du train**, visibles par les fenêtres. L'attelage cède, les **sirènes** se déclenchent, les wagons A et B ralentissent et **s'arrêtent, écartés de 100 studs**.
@@ -51,7 +61,7 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 ### Ce qui se passe dans le moteur (`CLAUDE.md` §8)
 - **Le monde est construit en entier** : la gare LAST STOP, l'entrée du tunnel et le pont sont **trois vrais endroits** de la carte.
 - **Pendant le trajet**, le train reste immobile au quai ; les joueurs sont assis et ne contrôlent rien. Le décor qui défile (copie visuelle du quai qui s'éloigne, arbres, poteaux, brume, puis l'entrée du tunnel) est **joué côté joueur**, comme un décor de cinéma derrière une voiture immobile.
-- **Dans le noir du tunnel**, le serveur **téléporte d'un coup le train et tous les joueurs sur le pont**, et pose les wagons A et B à 100 studs l'un de l'autre. Le pont est **chargé chez les joueurs avant** la téléportation (moins d'une demi-seconde pour un modèle de cette taille, d'après les mesures de la Phase 0).
+- **Dans le noir du tunnel**, le serveur **téléporte d'un coup le train et tous les joueurs sur le pont**, et pose les wagons A et B à 100 studs l'un de l'autre. Le pont est **chargé chez les joueurs avant** la téléportation (moins d'une demi-seconde pour un modèle de cette taille, d'après les mesures de la Phase 0). **Version cible** (§2, « Hall et serveurs de partie ») : ce moment devient le **passage du serveur du hall au serveur de la partie**.
 - **Avantages** : un monde qu'on comprend d'un coup d'œil dans Studio, plus simple à déboguer, et de nouveaux lieux faciles à ajouter (tranchée, BRUME-SUR-RAIL, extérieur) : il suffit de téléporter le train ailleurs.
 - À valider par une proposition technique et un test à plusieurs joueurs (conversation « Systèmes de jeu » et « Cinématiques »).
 
@@ -60,8 +70,9 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 ## 4. Le terrain : le pont — Validé
 
 - Les deux wagons sont immobilisés **au milieu d'un viaduc**, au-dessus d'un ravin plongé dans la brume.
-- **Wagon A, à l'avant** (celui où les joueurs démarrent) : poste de commande — frein, électricité, radio, indices.
-- **Wagon B, à l'arrière**, **du côté où arrive le train** : contient ce qu'il faut pour s'en sortir (§6). Aller chercher les pièces, c'est marcher vers le danger.
+- **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices. **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
+- **Wagon B, à l'arrière**, **du côté où arrive le train** : **celui où les joueurs démarrent** (on y monte au quai, la partie commence dedans ; décidé le 5 décembre, auparavant le wagon A). Contient ce qu'il faut pour s'en sortir (§6).
+- **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début) ou à compenser (voir §11, lampes).
 - **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
 - **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
 
@@ -114,7 +125,7 @@ Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop 
 ### Montée en puissance pendant une partie
 | Moment | Comportement |
 |---|---|
-| Cinématique (trajet) | Coups sur le toit, du wagon B vers le wagon A (on l'entend sans le voir) |
+| Cinématique (trajet) | Coups sur le toit, du wagon B vers le wagon A (on l'entend sans le voir ; sens à revoir, §11) |
 | Début | Prend possession du train (cinématique), puis observe surtout |
 | Milieu | Regarde plus souvent par les fenêtres, balayages plus fréquents |
 | Fin du compte à rebours | Balayages plus rapides, frappe plus vite |
@@ -208,6 +219,7 @@ Trois étages :
 
 ### Nombre de joueurs
 Jeu pensé pour **2 à 6 joueurs** (maximum 6), **jouable en solo** comme DOORS (minimum 1 joueur). **Équilibrage initial pour 2 à 4**, puis réglage solo et 6 après tests.
+**Solo et départ** (5 décembre) : le **train d'équipe** ne lance son compte à rebours qu'à partir de **2 joueurs à bord** (§2) ; le solo passe par un **train solo** séparé dans le hall. Tant que le hall n'existe pas, le solo se teste avec un réglage de test.
 La difficulté est fixée par le nombre de joueurs **au départ** de la partie :
 
 | Joueurs au départ | Pannes à réparer | Agressivité du monstre | Fenêtres qui cèdent |
@@ -273,6 +285,9 @@ Un pont, deux wagons, un monstre au comportement simple (saute de toit en toit, 
 Trois mécanismes de mort à construire (à terre, défibrillateur, spectateur) : à prévoir dans le planning.
 Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
+### Avant le premier test public (décidé le 5 décembre)
+- **Hall de gare et un serveur réservé par partie** (§2, « Hall et serveurs de partie »), avec train d'équipe et train solo. Le premier test entre amis peut se faire sans.
+
 ### Ensuite
 - Fragments d'histoire (peu coûteux, donnent envie de rejouer) — tôt.
 - Équilibrage solo et 6 joueurs, aides en solo (volets, fusée, radio).
@@ -282,7 +297,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 ### Plus tard
 - **Boutique avant la partie** (façon DOORS) : lampe améliorée, fusée éclairante, planches supplémentaires… Elle fonctionnera **avec la monnaie gagnée en jeu et avec les Robux**, construites ensemble (décidé le 3 décembre). Nécessite la **sauvegarde de la progression**. La partie Robux relève de la monétisation : **feu vert explicite d'un chef de projet au moment de la construire** (`CLAUDE.md` §4).
 - **Quêtes quotidiennes et monnaie** : en même temps que la boutique.
-- **Plusieurs trains par serveur** (comme les ascenseurs du hall de DOORS).
+- ~~**Plusieurs trains par serveur**~~ : remplacé le 5 décembre par le hall et un serveur réservé par partie (ci-dessus).
 - **Score et progression** (n'ont d'intérêt qu'avec une sauvegarde : monnaie, équipement, cosmétiques, classement).
 - **Bonus « ré-attelage »** (ramener le wagon B et l'atteler) — techniquement lourd avec un train fixe.
 - Annulation du départ par vote (si les tests montrent le besoin).
@@ -294,10 +309,12 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 ## 11. Questions ouvertes
 
-1. Faisabilité technique de la cinématique : décor qui défile, téléportation du train et des joueurs vers le pont dans le noir du tunnel, transition directe de la caméra vers le jeu (§3). À valider par les conversations « Systèmes de jeu » et « Cinématiques ».
+1. Faisabilité technique de la cinématique : décor qui défile, téléportation du train et des joueurs vers le pont dans le noir du tunnel, transition directe de la caméra vers le jeu (§3). À valider par les conversations « Systèmes de jeu » et « Cinématiques ». Avec la cible du 5 décembre, la téléportation devient un **changement de serveur** (hall → partie) : sa durée et son rendu dans le noir du tunnel sont à vérifier.
 2. **Histoire** : qui est le monstre, pourquoi « LAST STOP », que racontent les fragments d'histoire ? En réflexion (Valentin et Abderrahim). Non bloquant avant la phase 9.
 3. **Nom du monstre** (nom de travail : « le Gardien ») : en réflexion. Non bloquant avant la phase 9.
 4. Aides au solo (volets, fusée, radio) : plus tard (§8).
+5. **Départ dans le wagon B, lampes dans le wagon A** (conséquence du 5 décembre) : les joueurs démarrent dans le wagon B, plongé dans le noir, alors que les lampes sont dans le casier du conducteur du wagon A (§6). Garder ainsi (première traversée sans lumière, plus effrayante) ou déplacer les lampes ? À décider.
+6. **Sens des coups sur le toit pendant la cinématique** (§3) : « du wagon B vers le wagon A » s'éloigne maintenant des joueurs. Inverser (du A vers le B, le monstre se rapproche) ? À décider avec la conversation « Cinématiques ».
 
 > Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8) ; découpage en phases (`CLAUDE.md` §12) ; expérience de jeu (§13).
 
@@ -347,14 +364,16 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 ## 13. Expérience de jeu — Validé (3 décembre)
 
 ### Serveurs
-- **Un seul train par serveur**, **6 joueurs maximum**, en première version. Plusieurs trains par serveur : plus tard (§10).
+- **Première partie jouable** (jusqu'au test entre amis) : **un seul train par serveur**, **6 joueurs maximum**.
+- **Cible avant le premier test public** (décidé le 5 décembre, remplace « plusieurs trains par serveur : plus tard ») : **grand hall + un serveur réservé par partie** (§2, « Hall et serveurs de partie ») ; hall ~20 à 30 joueurs, partie 6 joueurs.
 
 ### Apprentissage
 - Le joueur **apprend en jouant**, comme dans DOORS : pas de tutoriel imposé.
 - **Indications optionnelles** (activables ou non par chaque joueur) : la **radio** qui guide (« trouvez ce qui est en panne… »), le **carnet du conducteur**, de courtes **indications à l'écran** près des objets.
 
 ### Interface
-- **Pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche).
+- **Sur le quai** (avant la partie) : le **décompte du départ est affiché en haut de l'écran** avec des chiffres (joueurs à bord, secondes avant le départ ; décidé le 5 décembre, §2). La règle ci-dessous ne vise que la survie.
+- **Pendant la survie, pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche).
 - **Écran de fin** : survivants, temps restant, fragments d'histoire trouvés, badges gagnés. **Pas de score sauvegardé** en première version.
 - **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**.
 
