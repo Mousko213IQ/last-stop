@@ -8,7 +8,7 @@ Conception complète : [`docs/conception.md`](docs/conception.md).
 
 - **Ambiance** : sombre, immersive, inquiétante, mais toujours lisible.
 - **Plateformes** : PC et mobile (les performances comptent à chaque décision).
-- **Langue du jeu** : français.
+- **Langue du jeu** : anglais (traduction automatique de Roblox pour les autres langues) ; documents du projet en français.
 - **Langage** : Luau, développé dans Roblox Studio.
 
 ## État du projet
