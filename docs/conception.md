@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu »). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -41,6 +41,11 @@ Aucun jeu de train Roblox connu ne repose sur **une créature géante qui enjamb
 - **Le noir du tunnel devient le moment du changement de serveur** : le groupe du train est envoyé dans un serveur réservé ([`TeleportService:ReserveServer`](https://create.roblox.com/docs/reference/engine/classes/TeleportService#ReserveServer), documentation Roblox) au lieu d'être téléporté sur le pont du même serveur (§3).
 - **En fin de partie**, retour au hall ; le train du hall revient à quai pour le groupe suivant.
 - **D'ici là** (première partie jouable, test entre amis) : un seul train par serveur, sans hall ; le joueur apparaît sur le quai ; un joueur arrivé pendant une partie attend le train suivant. Le solo se teste avec un réglage de test (1 joueur suffit pour partir).
+
+### Limites du quai (décidé le 4 décembre) — Validé
+Comme les halls de DOORS ou de Pressure, la zone d'attente est **petite et fermée par le décor**, pas par des murs invisibles. **Option A** : le quai seul, avec un mur ou une grille derrière, des barrières aux deux bouts, des heurtoirs sur la voie au-delà du train (côté voie, le train fait mur), un **sol limité qui se perd dans la brume** à la place de la `Baseplate` actuelle (2 048 × 2 048 studs, cause du bug), des murs invisibles en dernier recours et un **retour automatique sur le quai** pour qui tombe ou s'éloigne. Le hall et son couloir (ci-dessus) s'y raccorderont plus tard.
+> Écartés : un hall de gare tout de suite (plus à construire et à fermer), la carte ouverte avec retour automatique seul (mur invisible déguisé, décor vide).
+> À traiter plus tard : un joueur arrivé pendant une partie attend jusqu'à 15 min sur le quai (spectateur de la partie en cours ?).
 
 ---
 
@@ -316,6 +321,9 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 5. **Départ dans le wagon B, lampes dans le wagon A** (conséquence du 5 décembre) : les joueurs démarrent dans le wagon B, plongé dans le noir, alors que les lampes sont dans le casier du conducteur du wagon A (§6). Garder ainsi (première traversée sans lumière, plus effrayante) ou déplacer les lampes ? À décider.
 6. **Sens des coups sur le toit pendant la cinématique** (§3) : « du wagon B vers le wagon A » s'éloigne maintenant des joueurs. Inverser (du A vers le B, le monstre se rapproche) ? À décider avec la conversation « Cinématiques ».
 
+7. **Noms des gares** (PUITS-NOIR, LES CENDRES, BRUME-SUR-RAIL…) maintenant que le jeu est en anglais (§13) : les garder en français comme des noms propres, ou les traduire ? Non bloquant avant la phase 9.
+8. **Taille des avatars** : la fixer à ~5 studs (réglages d'avatar de Roblox, « Custom Scale ») ? Avantages : le train paraît plus grand pour les grands avatars, et les zones de jeu (regard du monstre par les fenêtres, encadrement des portes) sont les mêmes pour tous. Inconvénient : les joueurs perdent la taille de leur avatar ; un développeur signale des tailles incohérentes avec ce système ([DevForum](https://devforum.roblox.com/t/avatars-are-inconsistently-scaled-after-the-release-of-the-new-avatar-settings-system/3868099)). Proposé, à tester en jeu.
+
 > Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8) ; découpage en phases (`CLAUDE.md` §12) ; expérience de jeu (§13).
 
 ---
@@ -328,7 +336,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 - **Couleurs** : **bleu nuit et gris acier** (le monde, comme le train actuel) ; **jaune sodium** (lampadaires, bandes du train) ; **rouge** (alarmes, danger) ; **blanc pur réservé au monstre** (yeux) : seule chose vraiment blanche du jeu, repérable instantanément.
 - **Lumière** : sombre mais toujours lisible (on voit où aller et ce qui est dangereux) ; la brume donne la profondeur.
 - **Monstre** : noir mat qui absorbe la lumière, mouvements saccadés, silhouette reconnaissable de loin (voir §5).
-- **Interface** : minimaliste, police inspirée de la signalétique ferroviaire, en français.
+- **Interface** : minimaliste, police inspirée de la signalétique ferroviaire, **en anglais** (décidé le 5 décembre, voir §13).
 - **Son** : industriel (grincements de métal, vent dans le ravin), silences pesants entre les alertes.
 - Les joueurs peuvent baisser la **qualité graphique** dans les réglages Roblox (distance d'affichage, ombres, effets), mais cela ne simplifie pas les modèles eux-mêmes : les budgets ci-dessous restent nécessaires.
 
@@ -339,7 +347,9 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 - **Assets provisoires** : les phases 1 à 5 utilisent des formes simples (blocs, silhouette du monstre). Les assets définitifs les remplacent ensuite **sans bloquer le développement**, à condition de respecter les dimensions du jeu.
 
 ### Dimensions à respecter
-- Wagon : **64 × 16 studs** ; plancher à 3,5 studs ; écart entre les wagons sur le pont : **100 studs**.
+- Wagon : **64 × 16 studs** ; plancher à 3,5 studs ; écart entre les wagons sur le pont : **100 studs**. Échelle conservée le 5 décembre (« le train fait métro, pas assez large ») : on **élargit l'allée** au lieu du wagon.
+- **Allée intérieure : au moins 10 studs**, **sans barres verticales** (décidé le 5 décembre ; elles réduisaient l'allée à 7,6 studs alors qu'un avatar peut faire 4,6 studs de large, et elles font « métro »). Mains courantes au-dessus des bancs conservées.
+- Repères d'échelle : un avatar standard mesure environ 5 studs de haut (les grands avatars ~6,7) ; Roblox compte 1 stud ≈ 28 cm. Le style « métro » vient surtout des proportions (wagon 4 fois plus long que large) et des doubles portes coulissantes : piste pour l'habillage (phase 9) : codes du **train de nuit** (portes aux extrémités, couloir latéral, compartiments, toit arrondi).
 - **Monstre** : doit **enjamber un wagon** et **frapper sur toute la voie entre les deux wagons** ; il doit avoir un **squelette (rig)** pour être animé.
 
 ### Budget de taille (fluidité sur mobile, réglable)
@@ -376,6 +386,12 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 - **Pendant la survie, pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche).
 - **Écran de fin** : survivants, temps restant, fragments d'histoire trouvés, badges gagnés. **Pas de score sauvegardé** en première version.
 - **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**.
+
+### Langue (décidé le 5 décembre)
+- **Tout le texte du jeu est en anglais**, pour viser l'international : affichages à l'écran, panneaux, sous-titres, annonces, avertissements. Le titre « LAST STOP » l'était déjà.
+- **Langue source : l'anglais**, avec la **traduction automatique de Roblox** pour les autres langues, dont le français (Proposé : qualité à vérifier).
+- Environ **98 textes** dans la carte et l'interface (compté le 5 décembre), plus ceux qu'écrivent les scripts : panneaux → « Décor et ambiance », affichages et annonces → « Systèmes de jeu ».
+- Les exemples de textes en français dans ce document (sous-titres, radio) sont des intentions, à écrire en anglais dans le jeu.
 
 ### Communication entre joueurs
 - **Chat vocal de proximité** de Roblox activé pour les joueurs qui y ont droit (conditions d'âge et d'éligibilité à vérifier dans la documentation Roblox). Plus tard, le monstre pourra **entendre les voix**.

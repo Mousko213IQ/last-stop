@@ -133,7 +133,7 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 - Collisions et gameplay : **toujours cohérents avec l'état serveur**.
 - **Toutes les valeurs d'équilibrage sont configurables** dans des modules partagés (compte à rebours, agressivité du monstre, nombre de pannes, délais de réanimation…), jamais codées en dur.
 - Accessibilité : pas de flash agressif (voyants ≤ 2,5 Hz), respect de `GuiService.ReducedMotionEnabled` (pulsation douce à la place du clignotement), secousses de caméra légères et désactivables (y compris celles du monstre).
-- Langue : tout le texte joueur en **français** (sous-titres, HUD, avertissements).
+- Langue (décidé le 5 décembre, pour l'international ; remplace « tout en français ») : **tout le texte joueur est en anglais** (HUD, panneaux, sous-titres, annonces, avertissements). La **langue source du jeu est l'anglais** ; la **traduction automatique de Roblox** affiche les autres langues, dont le français (Proposé : qualité à vérifier dans les réglages de traduction). Les échanges avec les chefs de projet, les documents et les messages de commit **restent en français**. Noms des gares : question ouverte (`docs/conception.md` §11).
 
 ### Conventions d'attributs et de tags (voir `TrainConfig`)
 - Tags : `TrainLight`, `StationLight`, `FlickerLight`, `TrainDoor`, `DoorOccupant` (modèle PNJ ou de test pris en compte dans l'encadrement des portes).
@@ -156,7 +156,8 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 ### Monde (V0.1.1 — validée)
 - `Workspace.Map` : **857 parts**, 22 lumières.
   - `Train` (modèle indépendant de la station, pivot `TrainRoot` en (0 ; 3,5 ; 0), 541 parts) : `Wagon_1`, `Wagon_2`, `Soufflet`. Le train est orienté le long de X, quai côté **+Z (PosZ)**. Dans le nouveau concept : `Wagon_1` = **wagon A** (poste de commande, portes fermées et verrouillées au quai), `Wagon_2` (x > 0) = **wagon B** (pièces, **le seul où l'on monte au quai**) — confirmé le 5 décembre par la validation du plan de la phase 1 de la V0.3 (Valentin).
-  - `Station` (LAST STOP) : quai de 160×24, auvent, lampes, signalétique, objets abandonnés.
+  - **Intérieur des wagons** (mesuré le 5 décembre) : 15 studs de large, 10,5 studs sous plafond ; allée de 10 studs entre les bancs, **réduite à 7,6 studs par 12 barres verticales par wagon**. Décidé le 5 décembre (Valentin) : **élargir l'allée** en retirant ces barres (garder les mains courantes au-dessus des bancs) et en affinant les bancs si besoin, **sans déplacer les sièges utilisés par le déroulé de la partie** ; l'échelle des wagons (64 × 16) est conservée. Exception autorisée à « préserver intégralement les wagons » (§4) : sauvegarde avant, puis nouvelle signature de référence de la carte.
+  - `Station` (LAST STOP) : quai de 160×24, auvent, lampes, signalétique, objets abandonnés. Décidé le 4 décembre : le quai sera **fermé par le décor** (`docs/conception.md` §2).
   - `Environnement` : arbres proches et lointains, signal, brume basse.
 - À la racine de `Workspace`, hors `Map` : une `Baseplate` et une `Part` (observées le 2 décembre). Restes de tests probables : **ne pas supprimer sans accord**.
 - Un seul `SpawnLocation`, dans le wagon 1 (`Interieur`), en (−47 ; 0).
@@ -168,7 +169,6 @@ Plus tard : `rbx-instrument-analytics` (mesurer où les joueurs abandonnent), `r
 ```
 ServerScriptService
 ├─ ServerMain                (Script : assemble les services)
-├─ DoorTestConsole           (Script TEMPORAIRE de test, voir §11)
 └─ Services
    ├─ ServiceRegistry        (accès aux instances actives)
    ├─ StationService         (station courante/suivante ; PrepareNext / CancelPrepared)
@@ -193,7 +193,7 @@ StarterPlayer.StarterPlayerScripts
 |---|---|---|
 | 0 | Sauvegarde + tests comparatifs de déplacement | **Validée** |
 | 1 | Fondations : machine à états, état répliqué, services | **Validée** |
-| 2 | Système de portes (animations, anti-écrasement, sécurité du départ) | Implémentée et testée ; **validation manuelle en attente** |
+| 2 | Système de portes (animations, anti-écrasement, sécurité du départ) | **Validée** le 5 décembre « par l'usage » (Valentin), sans `DoorTestConsole` |
 | 3 | Embarquement, compte à rebours, rapatriement, HUD | À faire |
 | 4 | Décor qui défile, caméra, éclairage de transition | À faire |
 | 5 | Audio (couches sonores, sous-titres) | À faire |
@@ -240,7 +240,7 @@ Dans le nouveau concept, cette machine sert à **l'embarquement et au départ** 
 | Arriving | 3 | Portes encore fermées |
 | DoorsOpening | 2,5 | Station courante = destination ; portes du nouveau côté quai s'ouvrent |
 
-Trajet nominal : **65 s** hors temps à quai. **Toutes les durées sont configurables** dans `JourneyDefinitions` (multiplicateur global `TimeScale` pour les tests accélérés).
+Trajet nominal : **65 s** hors temps à quai. **Toutes les durées sont configurables** dans `JourneyDefinitions` (multiplicateur global `TimeScale` pour les tests accélérés). **`TimeScale` multiplie les durées** : 0,25 = 4 fois plus rapide, 4 = 4 fois plus lent (vérifié dans `JourneyService` le 5 décembre). La partie a son propre `TimeScale`, même sens, dans `MatchDefinitions`.
 
 Règles de la machine à états :
 - Toute transition non listée est refusée sans modifier l'état. Abandons autorisés : `Countdown → Docked`, `DoorWarning → Docked`. `DoorsClosing → Docked` n'est possible **que** pour la raison `DoorFault`.
@@ -261,7 +261,7 @@ Règles de la machine à états :
   - Jamais de téléportation sur les voies, jamais de poussée violente ni de mort.
   - Gère plusieurs joueurs dans le passage, déconnexion et réapparition pendant la fermeture.
 - **Sécurité du départ** (`AreSecured`) : les 8 portes fermées, verrouillées, collisions actives, vantaux en position, personne dans l'encadrement.
-- **Signaux** : voyants clignotants avant et pendant la fermeture ; HUD en français (fermeture imminente, « Dégagez le passage », compte à rebours de replacement, panne). Événements prêts pour l'audio : `DoorWarningStart`, `DoorClosingStart`, `DoorSealed`, `DoorBlocked`, `DoorRetry`, `DoorRelocationWarning`, `DoorRelocated`, `DoorOpeningStart`, `DoorOpened`, `DoorFault`.
+- **Signaux** : voyants clignotants avant et pendant la fermeture ; HUD (en anglais depuis le 5 décembre, §5 ; fermeture imminente, « Dégagez le passage », compte à rebours de replacement, panne). Événements prêts pour l'audio : `DoorWarningStart`, `DoorClosingStart`, `DoorSealed`, `DoorBlocked`, `DoorRetry`, `DoorRelocationWarning`, `DoorRelocated`, `DoorOpeningStart`, `DoorOpened`, `DoorFault`.
 - **Configuration** (`JourneyDefinitions.Doors`) : `CloseDuration` 2,2 s, `OpenDuration` 2,2 s, `RetryDelay` 1,5 s, `MaxAttemptsBeforeRelocation` 3, `MaxAttemptsTotal` 5, `RelocationWarning` 2 s, zone d'encadrement (5,0 × 8,4 × 1,6 studs).
 - **Nouveau concept** : sur le pont, les portes servent aux traversées entre les wagons A et B. Leurs règles d'ouverture pendant la survie restent **à définir** (proposition technique à faire).
 
@@ -274,15 +274,15 @@ Règles de la machine à états :
 - **Entrées** : `Humanoid:MoveTo` côté serveur fonctionne pour tester les collisions. Pour un vrai clic souris sur un objet 3D, verrouiller la caméra (Scriptable, boucle `RenderStepped`) puis utiliser les coordonnées `WorldToScreenPoint`.
 - **Captures** : l'outil de capture a sa propre caméra (`camera_position` / `look_at_position`). Les captures juste après l'arrêt du Play peuvent être noires : refaire.
 - **Liaison** : les appels peuvent expirer si la liaison avec Studio se coupe brièvement. Les relancer seulement s'ils sont sans danger (lecture seule).
-- **Console de test des portes (temporaire)** : `ServerScriptService.DoorTestConsole`. Console 3D de boutons `ClickDetector` sur le quai (x = −27) et panneau d'état ; **aucun RemoteEvent**. Commandes : 0 réinitialiser, 1 fermer PosZ, 2 rouvrir PosZ, 3 vérifier NegZ, 4 simuler l'arrivée à Brume-sur-Rail, 5a/5b se placer devant une porte (collisions), 6a/6b anti-écrasement. **À retirer (supprimer ou décocher `Enabled`) une fois la Phase 2 validée.**
+- ~~**Console de test des portes**~~ (`DoorTestConsole`) : **abandonnée**. Elle n'a jamais existé dans la version en ligne et n'est pas recréée (décidé les 4 et 5 décembre) : les portes se testent avec `DebugBridge` et en conditions réelles pendant la recette du départ.
 - **Limite connue à surveiller** : une exécution de 6a sur quatre a montré un résultat différent (joueur sorti de l'encadrement avant la fermeture) ; non reproduite. À signaler si elle se reproduit.
 
 ---
 
 ## 12. Prochaines étapes
 
-### Phase 2 — à clôturer
-Un chef de projet teste lui-même la console, puis valide (ou demande des corrections). Retirer ensuite `DoorTestConsole`.
+### Phase 2 — clôturée
+Validée le 5 décembre « par l'usage » (Valentin) : les portes sont éprouvées pendant la recette du départ de la phase 1 de la V0.3. `DoorTestConsole` n'est pas recréée (§11).
 
 ### Phase 3 — embarquement et départ (à préciser avec les chefs de projet)
 - Compte à rebours visible (HUD), garde `CanDepart` basée sur les joueurs à bord, `RequireAboardToStart`.
@@ -295,7 +295,7 @@ Un chef de projet teste lui-même la console, puis valide (ou demande des correc
 
 ### Phases 4, 5 et 7 (rappel)
 - **4** : décor qui défile (≤ 250 parts mobiles), accélération/freinage, secousse de caméra discrète et désactivable, éclairage de transition. Nouveau concept : le décor défile **pendant la cinématique** et mène jusqu'au tunnel, puis téléportation vers le pont (§8, décision 3).
-- **5** : audio en couches (fermeture de portes, démarrage, roulement, grincements occasionnels, freinage, sirènes, coups sur le toit) avec **vérification du chargement réel** de chaque son ; sous-titres français. Privilégier la bibliothèque Pro Sound Effects ; écarter les sons tiers à la provenance douteuse ; composer par couches ce qui manque.
+- **5** : audio en couches (fermeture de portes, démarrage, roulement, grincements occasionnels, freinage, sirènes, coups sur le toit) avec **vérification du chargement réel** de chaque son ; sous-titres (en anglais, §5). Privilégier la bibliothèque Pro Sound Effects ; écarter les sons tiers à la provenance douteuse ; composer par couches ce qui manque.
 - **7** : QA complète, **test multijoueur réel** (2 à 3 clients lancés via Test → Clients and Servers), comparaison train Atomic vs Persistent, mesures sur mobile quand c'est possible, bilan.
 
 ### V0.3 « Première partie jouable » — plan validé le 3 décembre (Valentin)
@@ -400,3 +400,13 @@ Décision prise le 3 décembre 2026 (Valentin) : l'assistant **conseille avant c
 Décision prise le 3 décembre 2026 (Valentin) : **une seule version du monde** (la place en ligne en Team Create, jamais de `.rbxl` local comme base de travail), vérification par l'assistant au début de chaque session, et suivi de « qui travaille sur quoi » dans `docs/en-cours.md` (§14).
 
 Décisions prises le 5 décembre 2026 (Valentin, conversation « Systèmes de jeu », reportées par « Direction du projet » ; remplacent sur ces points celles du 3 décembre) : **on ne monte que dans le wagon B** (portes du A fermées et verrouillées au quai, le A ne s'ouvre que sur le pont), **la partie commence dans le wagon B** ; **entrer dans le B = prêt**, départ **5 s** après « plein » (6/6 ou tous les joueurs présents), sinon **compte à rebours de 20 s à partir de 2 joueurs à bord** ; **train solo** séparé dans le hall ; **décompte chiffré en haut de l'écran sur le quai** (la règle « pas de chiffres » ne vise que la survie) ; **hall de gare** où l'on apparaît, **couloir de 10 s de marche maximum** jusqu'au quai ; **grand hall + un serveur réservé par partie** avant le premier test public (remplace « un train par serveur » et « plusieurs trains par serveur : plus tard ») ; `Wagon_2` = wagon B confirmé. Détail : `docs/conception.md` §2, §3, §4, §8, §10, §11 et §13 ; plan : `docs/superpowers/plans/2026-12-05-v03-phase1-quai-deroule.md`.
+
+Décisions prises les 4 et 5 décembre 2026 (Valentin, conversation « Direction du projet ») :
+- **Bug 2, quai sans limites** : option A, **quai fermé par le décor** (mur ou grille derrière le quai, barrières aux deux bouts, heurtoirs sur la voie au-delà du train, sol limité qui se perd dans la brume à la place de la `Baseplate`, murs invisibles en dernier recours, retour automatique sur le quai). La suppression de la `Baseplate` est autorisée dans ce cadre, après vérification que rien n'en dépend. Conversation « Décor et ambiance ».
+- **Bug 3, texte « ISSUE CONDAMNÉE »** : augmenter la résolution plutôt que n'afficher le texte que de près. Corrigé le 4 décembre par « Tests et corrections » (la cause était un z-fighting).
+- **Bug 4, panneaux au-dessus du passage entre les wagons** : afficher « WAGON 1 » et « WAGON 2 », sans flèches (en anglais : voir §5).
+- **`DoorTestConsole`** : non recréée (§11).
+- **`TimeScale`** : sens précisé (§9).
+- **Textes du jeu en anglais** (§5).
+- **Largeur du train** : élargir l'allée, pas le wagon (§7). À revoir avant la phase 3 si ce n'est pas suffisant.
+- **Taille des avatars** : proposé de la fixer à ~5 studs (réglages d'avatar de Roblox, « Custom Scale ») ; **non décidé**, à tester.
