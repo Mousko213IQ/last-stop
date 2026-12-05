@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -78,6 +78,7 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 - **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices. **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
 - **Wagon B, à l'arrière**, **du côté où arrive le train** : **celui où les joueurs démarrent** (on y monte au quai, la partie commence dedans ; décidé le 5 décembre, auparavant le wagon A). Contient ce qu'il faut pour s'en sortir (§6).
 - **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début). Décidé le 5 décembre : les lampes restent dans le wagon A ; la première traversée se fait sans lampe, dans la pénombre des veilleuses de secours (§6, Lampes).
+- **Portes sur le pont** (décidé le 5 décembre, première version) : **ouvertes et fixes** pendant la survie, des deux côtés des deux wagons. Leurs règles face au monstre se décideront avec la phase 4.
 - **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
 - **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
 
@@ -156,14 +157,20 @@ Secousses du wagon, bras passé par les fenêtres cassées, fenêtres qui cèden
 3. **Réparer dans le wagon A** : chaque réparation fait du bruit et attire le monstre ; les autres couvrent (fenêtres, lumière).
 4. **Séquence finale** : desserrer le frein → le wagon repart, le monstre s'accroche, le wagon quitte le pont → **victoire**.
 
+**Victoire d'équipe** (décidé le 5 décembre, Valentin, « c'est un jeu d'équipe ») : si **au moins un joueur est dans le wagon A** à la fin du compte à rebours du départ, **toute l'équipe gagne**, y compris les joueurs restés sur le pont. Sinon, c'est la collision. Le serveur note pour chaque joueur s'il était **à bord** ou **sur le pont** : cela sert aux **badges** (ex. « tout le monde à bord », un succès réservé à ceux qui étaient à bord).
+
 ### Les pannes (Validé)
 Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dans le wagon B → une réparation dans le wagon A**. Au moins une traversée par panne.
 
 | Panne | Indice (wagon A) | À trouver (wagon B) | Réparation (wagon A) | Ce qui la rend intéressante |
 |---|---|---|---|---|
-| **1. Fusibles grillés** | Le tableau électrique montre les emplacements morts et leur couleur | Les fusibles de la bonne couleur, dans une boîte qui contient aussi des fusibles inutiles | Insérer chaque fusible (maintien court) ; la lumière revient dans le wagon A | Il faut **bien lire l'indice** : un mauvais fusible ne marche pas, il faut retraverser |
+| **1. Fusibles grillés** | Le tableau électrique montre les emplacements morts et leur couleur | Les fusibles de la bonne couleur, dans une boîte qui contient aussi des fusibles inutiles | Insérer chaque fusible (maintien court) ; la lumière revient dans le wagon A (en attendant, le A est en **éclairage de secours**, faible et rouge-orangé, toujours plus clair que le B) | Il faut **bien lire l'indice** : un mauvais fusible ne marche pas, il faut retraverser |
 | **2. Batterie de secours vide** | Voyant « batterie » sur le tableau de bord | La batterie, posée au sol | La brancher puis tourner la dynamo (maintien long, bruyant) | La batterie est **lourde** : porteur lent, mains prises, lampe inutilisable. Les autres **l'escortent** |
 | **3. Frein bloqué** | Le carnet du conducteur donne le code d'un casier | La manivelle du frein, dans un **casier à code** | Tourner la manivelle (maintien long, très bruyant) | Il faut **communiquer** : un joueur lit le code dans le wagon A, un autre le tape dans le wagon B |
+
+**Fusibles** (décidé le 5 décembre) : **2 emplacements morts** par défaut, 4 couleurs, chaque couleur a aussi **un symbole** (●▲■◆) pour les joueurs daltoniens ; la boîte du B contient les 2 bons fusibles et **3 leurres**. Un fusible compte comme un objet porté ; un mauvais fusible est refusé et reste en main.
+
+**Casiers à code** (décidé le 5 décembre) : **clavier à 10 touches** (utilisable au doigt sur mobile), **code à 3 chiffres** ; le code saisi s'efface après 3 chiffres faux, sans blocage.
 
 **Variété à chaque partie** : 1, 2 ou 3 pannes tirées selon le nombre de joueurs (§8) ; couleurs des fusibles et code du casier tirés au hasard ; objets placés sur des emplacements aléatoires du wagon B ; ordre des réparations libre.
 
@@ -171,7 +178,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **2 à 3 casiers à code** : l'un contient la manivelle, les autres un fragment d'histoire ou rien.
 - **Une boîte de fusibles de rechange** (bonnes couleurs mélangées à de mauvaises).
 - **La batterie de secours.**
-- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser).
+- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser). Première version (décidé le 5 décembre) : **4 planches**, toutes dans le B, une planche = un objet porté ; on condamne n'importe quelle fenêtre latérale **des deux wagons** (maintien court) ; une planche posée ne s'enlève pas (le monstre pourra l'arracher, phase 4).
 - **Fragments d'histoire** : notes de passagers, affiches, badge du conducteur.
 - **Plongé dans le noir** (plus de courant) ; on y entend mieux le monstre sur le toit. **Veilleuses de secours** faibles (décidé le 5 décembre) : le wagon n'est **jamais dans le noir complet**, on distingue les formes, les casiers et l'allée, mais pas les détails (codes, couleurs des fusibles) sans lampe.
 
@@ -188,16 +195,18 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 
 ### Anti-troll du départ (Validé)
 1. **Maintenir le frein 3 s** pour confirmer. Si le joueur relâche avant la fin, le maintien **revient à zéro** (principe du « maintenir pour confirmer » : on vérifie l'intention, pas l'effort).
-2. **Annonce dans les deux wagons** + **compte à rebours de 15 à 20 s** visible de tous (traversée la plus longue + marge), pour que les joueurs du wagon B puissent revenir. Valeur réglable.
+2. **Annonce dans les deux wagons** + **compte à rebours de 15 à 20 s** visible de tous (traversée la plus longue + marge), pour que les joueurs du wagon B puissent revenir. Valeur réglable. Décidé le 5 décembre : **18 s, chiffrées en haut de l'écran** (elles doivent pouvoir être lues depuis le wagon B ; la règle « pas de chiffres » ne vise que le train qui arrive, §13).
 3. **Pas d'annulation** une fois le compte à rebours lancé (première version) : sinon un troll peut annuler en boucle jusqu'à l'arrivée du train. Si les tests montrent un besoin, on ajoutera une annulation par vote.
 
 ### Réparations (Validé)
 La progression d'une réparation est **conservée** quand le joueur lâche (il peut fuir le monstre puis revenir finir).
 
+**Réparer à plusieurs, selon le poste** (décidé le 5 décembre, Valentin) : les deux réparations longues, **la dynamo et la manivelle du frein**, acceptent **jusqu'à 2 joueurs** (environ **×1,7** à deux : chaque réparateur perd 15 % d'efficacité, comme les générateurs de Dead by Daylight). Les gestes courts ou précis se font **seul** : fusibles (un emplacement par joueur, donc deux joueurs peuvent en poser deux en même temps), branchement de la batterie, planches et **frein final** (anti-troll). Pourquoi : réparer à deux va plus vite mais laisse moins de monde pour couvrir les fenêtres.
+
 ### Défaites
 - Le train arrive avant le départ → **collision** (cinématique).
 - Tous les joueurs sont morts **ou à terre en même temps** (plus personne ne peut relever).
-- Un joueur absent du wagon A au départ est laissé sur le pont et **ne gagne pas**, même si l'équipe réussit.
+- ~~Un joueur absent du wagon A au départ est laissé sur le pont et ne gagne pas~~ : **remplacé le 5 décembre par la victoire d'équipe** (voir « Victoire principale » ci-dessus). Personne dans le wagon A au départ → collision.
 
 ### Note technique (Abderrahim)
 La séquence finale n'a **pas besoin de faire réellement rouler le wagon** : le serveur vérifie qui est à bord, puis une cinématique joue le départ. Cohérent avec la décision « train fixe » (`CLAUDE.md` §8) et évite le problème des joueurs non entraînés par un modèle qui bouge (mesuré en Phase 0).
@@ -384,9 +393,9 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 
 ### Interface
 - **Sur le quai** (avant la partie) : le **décompte du départ est affiché en haut de l'écran** avec des chiffres (joueurs à bord, secondes avant le départ ; décidé le 5 décembre, §2). La règle ci-dessous ne vise que la survie.
-- **Pendant la survie, pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche).
+- **Pendant la survie, pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche). Première version (décidé le 5 décembre) : **11 min** pour tous les paliers ; **horloge à aiguille** dans le A (secteur rouge = arrivée) ; **radio** en sous-titres à 5 min, 2 min, 1 min et 30 s ; **klaxon** en sous-titre, de plus en plus fréquent ; **phare du train** qui grandit au bout de la voie, dans la brume. Seule exception chiffrée : le départ après le frein (18 s, §6).
 - **Écran de fin** : survivants, temps restant, fragments d'histoire trouvés, badges gagnés. **Pas de score sauvegardé** en première version.
-- **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**.
+- **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**. Sur PC : **G** pour lâcher, **F** pour la lampe. La **course** arrive avec le monstre (phase 4).
 
 ### Langue (décidé le 5 décembre)
 - **Tout le texte du jeu est en anglais**, pour viser l'international : affichages à l'écran, panneaux, sous-titres, annonces, avertissements. Le titre « LAST STOP » l'était déjà.
