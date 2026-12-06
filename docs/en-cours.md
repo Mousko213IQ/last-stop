@@ -6,7 +6,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
-| V0.3 phase 5 — Partie : la mort (à terre et relevé, défibrillateur, spectateur, relevé auto en solo, défaite si tous à terre, recalcul de l'agressivité) | Valentin | Systèmes de jeu | 6 déc. 2026 | Plan en préparation (lecture seule de Studio), en attente de validation |
+| V0.3 phase 5 — Partie : la mort (à terre et relevé, défibrillateur, spectateur, relevé auto en solo, défaite si tous à terre, recalcul de l'agressivité) | Valentin | Systèmes de jeu | 6 déc. 2026 | Plan rédigé (`docs/superpowers/plans/2026-12-06-v03-phase5-mort.md`, décisions R1 à R12), **en attente de validation** ; Studio non modifié |
 
 > **V0.3 phase 1 (quai et déroulé de la partie) validée par Valentin le 5 déc. 2026**, ajout « seul sur le serveur = train solo » compris (réglage `MatchDefinitions.Settings.SoloWhenAlone`). Reportée dans `docs/conception.md` et `CLAUDE.md` (PR n° 16, 5 déc.), avec la phase 2 (pont) validée et la décision sur les lampes (wagon A, départ du B sans lampe, veilleuses de secours dans le B).
 
