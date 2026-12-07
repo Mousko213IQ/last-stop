@@ -59,11 +59,11 @@ Prérequis : plugin **`roblox-dev`** (installé pour Valentin ; **à installer c
 ## 4. Sécurité et validation
 
 - **Ne jamais publier**, créer des achats, toucher à la monétisation ni supprimer d'élément important sans autorisation explicite d'un chef.
-- **Sauvegarde avant toute opération majeure** dans `ServerStorage.Backups` ; les sauvegardes existantes ne sont **jamais supprimées** : `V0_1`, `V0_1_1` (V0.1.1 validée : carte, scripts, Lighting), `V0_2_Phase1`, `V0_2_Phase2`, `V0_3_Wagons`, et celles créées depuis (listées dans `docs/en-cours.md`).
+- **Sauvegarde avant toute opération majeure** dans `ServerStorage.Backups` ; les sauvegardes existantes ne sont **jamais supprimées** : `V0_1`, `V0_1_1` (V0.1.1 validée : carte, scripts, Lighting), `V0_2_Phase1`, `V0_2_Phase2`, `V0_3_Phase1_avant`, `V0_3_Wagons`, `V0_3_Phase3_avant`, `V0_3_Phase4_avant`, `V0_3_Phase5_avant` (relevées dans Studio le 7 décembre), et celles créées depuis (listées dans `docs/en-cours.md`).
 - **Préserver intégralement** les éléments validés (wagons, station, portes physiques). Contrôle par signature de la carte (**833 parts**, 22 lumières depuis le 5 décembre) ; écarts connus dans `docs/en-cours.md`.
 - **Aucun asset externe non vérifié**, aucun modèle contenant des scripts ; sons seulement si leur chargement réel est vérifié.
 - **Ne jamais affirmer qu'un test est réussi sans l'avoir fait.** Un test solo n'est **jamais** une validation multijoueur.
-- **Le serveur est l'autorité** (voyage, portes, collisions, monstre, réparations, victoire, événements). Aucun RemoteEvent / RemoteFunction qui permette de contourner un verrouillage ; **chaque RemoteEvent est validé par un chef**. Autorisé : `PlayerAction` (`Drop`, `ToggleLamp`, contrôlé par le serveur ; validé le 5 décembre).
+- **Le serveur est l'autorité** (voyage, portes, collisions, monstre, réparations, victoire, événements). Aucun RemoteEvent / RemoteFunction qui permette de contourner un verrouillage ; **chaque RemoteEvent est validé par un chef**. Autorisé : `PlayerAction` (`Drop`, `ToggleLamp`, contrôlé par le serveur ; validé le 5 décembre ; `Sprint` ajouté par la phase 4, décision M3 validée par Valentin le 5 décembre : le serveur fixe la vitesse et mesure le bruit de course). C'est la **seule** RemoteEvent du jeu (créée au démarrage par `CarryService`).
 - **Ctrl+S et publication** : les deux chefs. Les assistants : Ctrl+S après une phase validée ; publication **seulement sur demande explicite**.
 
 ## 5. Règles techniques
