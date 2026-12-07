@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées sans être tranchées). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -78,17 +78,19 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 - **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices. **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
 - **Wagon B, à l'arrière**, **du côté où arrive le train** : **celui où les joueurs démarrent** (on y monte au quai, la partie commence dedans ; décidé le 5 décembre, auparavant le wagon A). Contient ce qu'il faut pour s'en sortir (§6).
 - **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début). Décidé le 5 décembre : les lampes restent dans le wagon A ; la première traversée se fait sans lampe, dans la pénombre des veilleuses de secours (§6, Lampes).
-- **Portes sur le pont** (décidé le 5 décembre, première version) : **ouvertes et fixes** pendant la survie, des deux côtés des deux wagons. Leurs règles face au monstre se décideront avec la phase 4.
+- **Portes sur le pont** (décidé le 5 décembre, première version) : **ouvertes et fixes** pendant la survie, des deux côtés des deux wagons. Face au monstre (phase 4, M10, choix par défaut) : **inchangées**, il ne regarde que par les **10 fenêtres latérales** de chaque wagon ; un joueur dans l'encadrement d'une porte compte comme **dehors** (visible au balayage).
 - **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
 - **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
 
 | Situation | Vitesse | Traversée |
 |---|---|---|
-| En courant (course légère à ajouter) | 20 studs/s | **5 s** |
+| En courant (construit en phase 4, M3 : **Maj gauche** sur PC, bouton **« Run »** sur mobile ; refusé avec la batterie ; bruyant) | 20 studs/s | **5 s** |
 | En marchant (vitesse par défaut Roblox) | 16 studs/s | ~6 s |
 | En portant la batterie | ~10 studs/s | **~10 s** |
 
-  À cela s'ajoute l'attente entre deux balayages du monstre. Conséquences : un pont assez long, et un monstre capable de frapper sur toute la voie (bras très longs, ou position à cheval au milieu) : à régler à la construction.
+  À cela s'ajoute l'attente entre deux balayages du monstre. Conséquences : un pont assez long, et un monstre capable de frapper sur toute la voie (bras très longs, ou position à cheval au milieu) : à régler à la construction. Construit en phase 4 : frappe portée à **130 studs** depuis le corps (toute la voie).
+- **Abris sur le pont** (phase 4, M11, choix par défaut) : les débris actuels entre les wagons font 1 à 2 studs de haut, un avatar ~5. Décision : **demander au « Décor » 4 à 6 abris de 5 à 6 studs** (caisses empilées, bloc de béton, morceau de pilier) ; les **pattes du monstre sont visuelles** en V1 et **ne protègent pas**.
+  > ⚠️ **Écart relevé le 7 décembre** (lecture de Studio) : aucun abri de 5 à 6 studs n'a été trouvé dans la version en ligne (recherche par nom dans `Workspace.Pont` et `Workspace.Provisoire` ; le mot « Abri » n'apparaît que dans les tests). Entre les wagons, seuls les débris de 1 à 2 studs coupent la ligne de vue du balayage. À confier au « Décor » avant le test réel ★.
 - **Aucune chute possible dans le ravin** : garde-corps, **pattes du monstre posées sur les côtés** et **débris** ferment les bords. Le danger d'une traversée vient uniquement du regard du monstre.
 - Aux extrémités, la voie se perd dans une brume épaisse : **filet de sécurité annoncé** (« ne quittez pas la zone éclairée »).
 - **Murs invisibles uniquement** comme dernier filet technique aux bords de la carte (anti-exploit), jamais comme limite principale.
@@ -128,6 +130,34 @@ Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop 
 - **Planches limitées** : environ **3 ou 4 planches pour 8 fenêtres par wagon** (réglable). Les joueurs choisissent quelles fenêtres protéger.
 - Une **lampe allumée** qui bouge derrière une fenêtre attire son regard (§6).
 
+### Première version construite (phase 4 de la V0.3) — Validé
+Plan : `docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`. **M1 à M4 validées par Valentin le 5 décembre** ; **M5 à M12** : recommandations du plan **appliquées par défaut** (aucun chef ne s'y est opposé, mais elles n'ont pas fait l'objet d'une validation explicite). Phase construite et **validée par Valentin le 6 décembre**.
+
+**Architecture** (comme *Alien: Isolation*) : un **directeur** serveur (jauge de menace, cycle **montée → pic → répit** comme *Left 4 Dead*, agressivité selon le palier et le temps restant) qui **choisit l'action suivante, jamais une cible** ; le **monstre** ne repère un joueur que par ses **deux sens** (faisceau + ligne de vue, bruit). Le répit (25 s) est garanti : ni regard, ni balayage, ni frappe, seulement des pas et des faux signaux.
+
+| # | Décision | Statut |
+|---|---|---|
+| M1 | Frappe sans mort : « sonné » provisoire 3 s, objet lâché, 8 s d'immunité. **Remplacé par la phase 5** (« à terre », §7) | Validé (5 déc.), remplacé |
+| M2 | **Le monstre frappe à l'intérieur, par la fenêtre où il regarde** : joueur repéré en bougeant dans le faisceau → grognement, faisceau rouge, **délai d'esquive** (2,2 s / 1,8 s / 1,4 s selon le palier) → le bras passe par la vitre (sans la casser en V1) et frappe si le joueur est **encore dans le faisceau et en ligne de vue**. Parades : sortir du cône, se coller à la paroi entre deux fenêtres, avoir condamné la fenêtre | Validé (5 déc.) |
+| M3 | **Course** : 3ᵉ action `Sprint` de `PlayerAction` (`CLAUDE.md` §4). Le serveur fixe la vitesse (refusée avec la batterie, en survie seulement, fréquence limitée) et **mesure** la vitesse réelle : au-delà de **18 studs/s**, bruit de rayon **25 studs**, triche ou non | Validé (5 déc.) |
+| M4 | **Signaux** : sous-titres directionnels + faisceau + légère secousse de caméra ; chaque signal émet un événement prêt pour l'audio (`MonsterJumpLand`, `MonsterSteps`, `MonsterSweepStart`, `MonsterGrowl`…). **Vrais sons dans une courte étape « Décor » avant le test réel ★** (bibliothèque Roblox, chargement vérifié) | Validé (5 déc.) ; **étape sons pas encore faite** |
+| M5 | **Pas d'arrachage des planches en V1** (avec 4 planches pour 20 fenêtres, condamner ne bloque jamais le monstre) ; à revoir au test ★ | Par défaut |
+| M6 | **Une lampe allumée attire** : derrière une fenêtre du wagon surveillé, elle rend cette fenêtre **prioritaire** pour le prochain regard ; le repérage reste « bouger dans le faisceau » | Par défaut |
+| M7 | Coup de pouce **léger** du directeur : lors d'un saut, 60 % de chances de choisir le wagon le plus peuplé ; toujours annoncé par le BOUM | Par défaut |
+| M8 | **Chaque panne réparée raccourcit ses pauses de 8 %** (*Pressure*) | Par défaut |
+| M9 | **Pic forcé pendant les 18 s du départ** : balayages du pont rapprochés | Par défaut |
+| M10 | Portes ouvertes du pont inchangées face au monstre (§4) | Par défaut |
+| M11 | Abris de 5 à 6 studs demandés au « Décor » ; pattes visuelles qui ne protègent pas (§4) | Par défaut ; **abris absents** (§4) |
+| M12 | Visage de la silhouette provisoire : **yeux-phares** (deux disques blancs d'où part le faisceau) | Par défaut, **provisoire** (le modèle final reste à faire, phase 9) |
+
+**Règles de repérage** (valeurs dans `MonsterDefinitions`, réglables sans décision) : regard par une fenêtre = balayage puis fixation ; **grâce de 0,35 s**, puis repéré si le personnage s'est déplacé de plus de **1,5 stud en 0,6 s** (seul le déplacement compte, **pas la caméra** : jouable sur mobile et tolérant à la latence) ; cône de 14°, portée 45 studs. Balayage du pont : cône de 10°, portée 130 studs, repéré si **visible** hors d'un wagon, même immobile. Le bruit **tourne le monstre vers un wagon ou un côté**, il ne désigne pas un joueur. **Première traversée calme** (§6) : aucune action dangereuse tant qu'aucun joueur n'est entré dans le wagon A + 8 s (45 s au plus). Faux signaux : 15 % des actions en montée, 35 % en répit.
+
+> ⚠️ **Contradictions avec le texte existant, à trancher par un chef** (signalées le 7 décembre, non tranchées) :
+> 1. **Nombre de fenêtres** : « 3 ou 4 planches pour **8 fenêtres** par wagon » (ci-dessus) contre **10 fenêtres latérales par wagon** dans le jeu construit (20 en tout, M10 ; « planches sur 20 fenêtres », phase 3). Le texte est à corriger, ou le décor à revoir.
+> 2. **Bras par la fenêtre** : M2 (validé) fait passer le bras par la vitre en V1, alors que « bras passé par les fenêtres cassées » figure dans « Plus tard » ci-dessous. M2 étant validé, la ligne « Plus tard » devrait sans doute ne garder que les **fenêtres qui cassent** ; à confirmer.
+> 3. **Planches arrachées** : §6 (« Le wagon B ») dit que le monstre pourra arracher une planche « phase 4 » ; M5 (par défaut) ne le fait pas en V1, et « Plus tard » ci-dessous le range parmi les ajouts futurs. À confirmer : arrachage reporté après le test ★ ?
+> 4. **Lampe** : le texte dit qu'une lampe allumée **qui bouge** attire le regard ; M6 (par défaut) rend prioritaire la fenêtre derrière laquelle une lampe est **allumée**, qu'elle bouge ou non. Écart mineur, à confirmer.
+
 ### Montée en puissance pendant une partie
 | Moment | Comportement |
 |---|---|
@@ -137,8 +167,10 @@ Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop 
 | Fin du compte à rebours | Balayages plus rapides, frappe plus vite |
 | Séquence finale | S'accroche au wagon qui part, dernière attaque (cinématique de fin) |
 
+Construit en phase 4 (valeurs de `MonsterDefinitions`) : pauses entre deux actions **14-20 s / 9-14 s / 6-10 s** selon le palier (1 / 2-3 / 4-6 joueurs) ; pauses ×0,85 après la moitié du compte à rebours, ×0,7 et délai d'esquive −0,2 s dans les **2 dernières minutes** ; chaque panne réparée raccourcit les pauses de 8 % (M8) ; pic forcé pendant les 18 s du départ (M9). Palier recalculé au prochain choix d'action (§8, étendu aux morts par R9, §7).
+
 ### Accessibilité
-- **Sous-titres qui indiquent la direction** de chaque son du monstre (ex. « ⟵ pas sur le toit », « BOUM ⟶ »).
+- **Sous-titres qui indiquent la direction** de chaque son du monstre (ex. « ⟵ pas sur le toit », « BOUM ⟶ »). **Construits en phase 4** (M4), en attendant les vrais sons.
 - **Vibration sur mobile** pour les chocs et les secousses.
 
 ### Petites entités de pression (idée de Valentin) — Proposé, à détailler
@@ -158,6 +190,7 @@ Secousses du wagon, bras passé par les fenêtres cassées, fenêtres qui cèden
 4. **Séquence finale** : desserrer le frein → le wagon repart, le monstre s'accroche, le wagon quitte le pont → **victoire**.
 
 **Victoire d'équipe** (décidé le 5 décembre, Valentin, « c'est un jeu d'équipe ») : si **au moins un joueur est dans le wagon A** à la fin du compte à rebours du départ, **toute l'équipe gagne**, y compris les joueurs restés sur le pont. Sinon, c'est la collision. Le serveur note pour chaque joueur s'il était **à bord** ou **sur le pont** : cela sert aux **badges** (ex. « tout le monde à bord », un succès réservé à ceux qui étaient à bord).
+**Qui compte comme « dans le wagon A »** (phase 5, R8, validé le 6 décembre) : un joueur **à terre** dans le A compte (le wagon part avec lui) ; un joueur **mort** ne compte pas. Une issue par joueur `Dead` s'ajoute à « à bord » et « sur le pont » (badges).
 
 ### Les pannes (Validé)
 Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dans le wagon B → une réparation dans le wagon A**. Au moins une traversée par panne.
@@ -178,7 +211,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **2 à 3 casiers à code** : l'un contient la manivelle, les autres un fragment d'histoire ou rien.
 - **Une boîte de fusibles de rechange** (bonnes couleurs mélangées à de mauvaises).
 - **La batterie de secours.**
-- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser). Première version (décidé le 5 décembre) : **4 planches**, toutes dans le B, une planche = un objet porté ; on condamne n'importe quelle fenêtre latérale **des deux wagons** (maintien court) ; une planche posée ne s'enlève pas (le monstre pourra l'arracher, phase 4).
+- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser). Première version (décidé le 5 décembre) : **4 planches**, toutes dans le B, une planche = un objet porté ; on condamne n'importe quelle fenêtre latérale **des deux wagons** (maintien court) ; une planche posée ne s'enlève pas (le monstre pourra l'arracher, phase 4 ; ⚠️ **non fait en phase 4** : M5, voir §5, contradiction n° 3). Planches agrandies à la taille de la vitre le 6 décembre (demande de Valentin).
 - **Fragments d'histoire** : notes de passagers, affiches, badge du conducteur.
 - **Plongé dans le noir** (plus de courant) ; on y entend mieux le monstre sur le toit. **Veilleuses de secours** faibles (décidé le 5 décembre) : le wagon n'est **jamais dans le noir complet**, on distingue les formes, les casiers et l'allée, mais pas les détails (codes, couleurs des fusibles) sans lampe.
 
@@ -205,7 +238,7 @@ La progression d'une réparation est **conservée** quand le joueur lâche (il p
 
 ### Défaites
 - Le train arrive avant le départ → **collision** (cinématique).
-- Tous les joueurs sont morts **ou à terre en même temps** (plus personne ne peut relever).
+- Tous les joueurs sont morts **ou à terre en même temps** (plus personne ne peut relever). Précisé par la phase 5 (R7, validé le 6 décembre) : défaite **immédiate** dès que tous les joueurs **encore dans la partie** sont à terre ou morts, sauf si un relevé automatique solo est en attente ; écran de fin « Everyone is down. » ; une seule fin par partie (la première décidée l'emporte). Validé aussi par Valentin le 6 décembre : cette défaite s'applique **même pendant le décompte de 18 s du départ** (frein relâché) ; elle l'emporte donc sur R8 : un joueur à terre dans le wagon A ne sauve pas l'équipe si, à un moment du décompte, tous les joueurs restants sont à terre ou morts.
 - ~~Un joueur absent du wagon A au départ est laissé sur le pont et ne gagne pas~~ : **remplacé le 5 décembre par la victoire d'équipe** (voir « Victoire principale » ci-dessus). Personne dans le wagon A au départ → collision.
 
 ### Note technique (Abderrahim)
@@ -226,6 +259,30 @@ Trois étages :
 
 **Solo** : personne ne peut relever le joueur, donc **un relevé automatique** au bout de 10 s, **une fois par partie**.
 
+### Règles de la première version (phase 5 de la V0.3) — Validé
+Plan : `docs/superpowers/plans/2026-12-06-v03-phase5-mort.md`. **R1 à R12 validées par Valentin le 6 décembre** (« Oui, tout valider », telles que recommandées) ; phase construite et **validée par Valentin le 6 décembre**. Elle remplace le « sonné » provisoire de la phase 4 (M1, §5).
+
+| # | Règle |
+|---|---|
+| R1 | **À terre = immobile, couché, sur place** : le serveur ancre et couche le corps (pas de triche de déplacement), le corps ne bloque pas l'allée. Le joueur lâche son objet, **garde sa lampe** (il peut l'éteindre pour se cacher) et peut écrire dans le chat. Écarté : ramper (DbD, Evade) |
+| R2 | **Relevé** : maintien de **4 s** sur l'invite « Help up », **un seul sauveteur** à la fois ; les 30 s sont **en pause** pendant le maintien ; lâcher, s'éloigner ou être mis à terre **perd la progression** (*Left 4 Dead*) ; relevé **silencieux** (n'attire pas le monstre) |
+| R3 | **Immunité** : 10 s après une mise à terre, 3 s après un relevé ou une réanimation. Ensuite, un joueur à terre peut être repéré (au balayage s'il est dehors) et un 2ᵉ coup le tue |
+| R4 | **Défibrillateur réutilisable** : un seul objet pour l'équipe, chaque joueur réanimé **une fois** ; maintien de **3 s** sur l'invite « Revive », défibrillateur en main (il y reste ensuite). Le réanimé se relève sur place, **compteur de chutes inchangé**, 3 s d'immunité. Un maintien commencé avant la mi-partie va à son terme |
+| R5 | **Mort** : le corps reste couché sur place (cible du défibrillateur), sa lampe s'éteint. **Spectateur** d'un coéquipier vivant, ◀ ▶ pour changer ; message selon qu'une réanimation est encore possible ou non (en anglais) ; retour au quai avec tout le monde |
+| R6 | **« Solo » = le seul joueur encore dans la partie** au moment de la chute (parti seul, ou resté seul après des **départs** du serveur), pas quand les autres sont **morts** (ils restent dans la partie comme spectateurs). Relevé automatique 10 s, une fois, **compte comme une chute** |
+| R7 | **Défaite immédiate** quand tous les joueurs encore dans la partie sont à terre ou morts (§6, « Défaites ») |
+| R8 | Un joueur à terre dans le wagon A compte pour la victoire, un mort non (§6) |
+| R9 | **Agressivité recalculée sur les joueurs vivants** (à terre compris, morts exclus), pas seulement sur les départs du serveur (§8) |
+| R10 | **Repères à l'écran** : chutes restantes en haut à gauche (la dernière en rouge = dernière chance) ; à terre : écran assombri, barre de 30 s ; coéquipiers à terre et corps réanimables signalés **à travers les murs** |
+| R11 | Bouton **« Réinitialiser » de Roblox désactivé** pendant la partie ; un personnage qui réapparaît quand même est remis dans son état et à sa place |
+| R12 | En fin de partie, les minuteries s'arrêtent ; au retour au quai, **tout le monde est debout** |
+
+**Défaite à la 2ᵉ chute en solo** (validée par Valentin le 6 décembre, conséquence de R6 et R7) : le relevé automatique ne sert qu'une fois ; à la 2ᵉ chute, personne ne peut relever le joueur seul, donc **défaite immédiate**, sans attendre les 30 s. En solo, un joueur a donc **2 chutes** par partie, contre 3 en équipe.
+
+Valeurs (`LifeDefinitions`, réglables) : 30 s à terre, 2 relevés (3ᵉ chute = mort), relevé 4 s, défibrillateur 3 s jusqu'à la moitié du compte à rebours, relevé solo 10 s une fois, immunités 10 s / 3 s.
+
+> ⚠️ **Points à confirmer** (signalés le 7 décembre, non tranchés) : aucune contradiction franche avec le texte ci-dessus. Deux précisions changent le sens perçu de règles déjà écrites : (1) **le solo ne laisse que 2 chutes** (le texte ci-dessus pouvait laisser croire que le relevé automatique s'ajoutait aux 2 relevés) ; (2) **R9 étend le recalcul de l'agressivité aux morts**, alors que §8 ne parle que des joueurs qui quittent la partie (§8 est complété en ce sens).
+
 > Écartés : barre de vie (demanderait des soins et des dégâts par attaque) ; porter le corps d'un joueur à terre jusqu'à un wagon (remplacé par le défibrillateur à transporter, plus simple à programmer) ; réserve de vies commune à l'équipe.
 
 ---
@@ -243,7 +300,7 @@ La difficulté est fixée par le nombre de joueurs **au départ** de la partie :
 | 2-3 | 2 | moyenne | normalement |
 | 4-6 | 3 | élevée | vite |
 
-**Joueurs qui quittent en cours de partie** : les **pannes restent** (déjà tirées et en cours), mais **l'agressivité du monstre est recalculée** selon le nombre de joueurs restants (pour éviter une défaite quasi certaine et sans faute de l'équipe).
+**Joueurs qui quittent en cours de partie** : les **pannes restent** (déjà tirées et en cours), mais **l'agressivité du monstre est recalculée** selon le nombre de joueurs restants (pour éviter une défaite quasi certaine et sans faute de l'équipe). **Étendu par la phase 5** (R9, validé le 6 décembre) : le recalcul compte les **joueurs vivants** (à terre compris, **morts exclus**), pour qu'une équipe déjà affaiblie n'affronte pas le palier du départ.
 
 **Compte à rebours du train** : un **temps de base unique (~11 min)**, **réglable séparément pour chaque palier** (1, 2-3, 4-6 joueurs). Le tableau ci-dessus garde une charge de travail proche par joueur ; les valeurs seront ajustées après les tests.
 
@@ -281,6 +338,12 @@ Issu de l'analyse des jeux à succès (DOORS, 99 Nights in the Forest, Dead Rail
 - **R.E.P.O.** : physique des objets (lourds, fragiles) qui transforme la panique en chaos comique ; **chat vocal de proximité** ; pic à **266 908 joueurs simultanés** ([YourStory](https://yourstory.com/2025/03/everyones-playing-repo-addictive-indie)).
 - **Rétention des jeux d'horreur Roblox** : rejouabilité, peur et jeu entre amis ([DevForum](https://devforum.roblox.com/t/how-do-horror-games-succeed/3375294)) ; DOORS fait revenir avec **badges et succès** ([DevForum](https://devforum.roblox.com/t/struggling-to-grow-my-horror-game/3067454)) ; la peur baisse une fois les schémas des monstres mémorisés ([RoWatcher](https://rowatcher.com/news/which-roblox-games-keep-players-hooked-the-longest)) ; les quêtes quotidiennes seraient le levier le plus efficace si elles tiennent en une session de 15 à 45 min ([RoWatcher](https://rowatcher.com/news/roblox-retention-by-genre-which-games-keep-players-longest), source moins solide).
 
+### Leçons des phases 4 et 5 (5 et 6 décembre)
+- **Pressure** (rencontre *Searchlights*) montre qu'une boucle « réparer sous un faisceau qui accélère à chaque réparation » tient sur Roblox ([Urbanshade Wiki](https://urbanshade.org/Searchlights), wiki de fans, chiffres à confirmer en jeu).
+- Une détection « ne plus bouger » doit **tolérer la latence** : photo de la position + courte grâce + seuil de déplacement, plutôt que « vitesse > 0 = repéré » ; ne pas compter la caméra (injouable sur mobile) ([DevForum](https://devforum.roblox.com/t/squid-game-red-light-green-light-game/1492673), source communautaire).
+- Un **« dernier avertissement » visible** (*Left 4 Dead* : après 2 mises à terre, la 3ᵉ tue) rend la dernière chute juste ([Prima Games](https://primagames.com/eguides/left-4-dead-2-eguide/essentials/movement-and-combat/health-and-life)).
+- **Un mort qui regarde reste engagé** (DOORS : spectateur d'un joueur restant) au lieu de quitter la partie ([Gamer Tweak](https://gamertweak.com/revive-doors-roblox), source de fans).
+
 ### À éviter
 - Jumpscares sans mécanique derrière (tendance en déclin).
 - Morts sans signal annonciateur.
@@ -299,6 +362,7 @@ Issu de l'analyse des jeux à succès (DOORS, 99 Nights in the Forest, Dead Rail
 Un pont, deux wagons, un monstre au comportement simple (saute de toit en toit, regarde par les fenêtres, attaque les joueurs dehors), **3 pannes possibles**, casiers à code, compte à rebours du train, anti-troll du départ, cinématiques d'intro et de fin, à terre / défibrillateur / spectateur, relevé automatique en solo, recalcul de l'agressivité quand des joueurs partent. **Pas de score, pas de ré-attelage, pas d'aides solo supplémentaires.**
 Trois mécanismes de mort à construire (à terre, défibrillateur, spectateur) : à prévoir dans le planning.
 Objectif : savoir si le jeu fait peur et donne envie de rejouer.
+**État au 7 décembre** : quai, pont, réparations, monstre et mort construits et validés (phases 1 à 5 de la V0.3), en formes simples ; cinématiques d'intro et de fin encore provisoires (fondu au noir). **Avant le test réel ★**, deux compléments décidés en phase 4 restent à faire par le « Décor » : les **vrais sons du monstre** (M4) et les **abris du pont** (M11, §4).
 
 ### Avant le premier test public (décidé le 5 décembre)
 - **Hall de gare et un serveur réservé par partie** (§2, « Hall et serveurs de partie »), avec train d'équipe et train solo. Le premier test entre amis peut se faire sans.
@@ -395,7 +459,7 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 - **Sur le quai** (avant la partie) : le **décompte du départ est affiché en haut de l'écran** avec des chiffres (joueurs à bord, secondes avant le départ ; décidé le 5 décembre, §2). La règle ci-dessous ne vise que la survie.
 - **Pendant la survie, pas de compte à rebours chiffré** à l'écran : des **repères dans le décor** (une **horloge** dans le wagon A, des **annonces radio** du type « 5 minutes », le **klaxon du train** qui se rapproche). Première version (décidé le 5 décembre) : **11 min** pour tous les paliers ; **horloge à aiguille** dans le A (secteur rouge = arrivée) ; **radio** en sous-titres à 5 min, 2 min, 1 min et 30 s ; **klaxon** en sous-titre, de plus en plus fréquent ; **phare du train** qui grandit au bout de la voie, dans la brume. Seule exception chiffrée : le départ après le frein (18 s, §6).
 - **Écran de fin** : survivants, temps restant, fragments d'histoire trouvés, badges gagnés. **Pas de score sauvegardé** en première version.
-- **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**. Sur PC : **G** pour lâcher, **F** pour la lampe. La **course** arrive avec le monstre (phase 4).
+- **Commandes mobiles** : boutons **interagir**, **porter / lâcher**, **lampe**, **courir**. Sur PC : **G** pour lâcher, **F** pour la lampe, **Maj gauche** pour courir (course construite en phase 4, bouton mobile **« Run »**). Spectateur (phase 5) : **◀ ▶** (flèches gauche et droite sur PC, boutons tactiles) pour changer de coéquipier suivi.
 
 ### Langue (décidé le 5 décembre)
 - **Tout le texte du jeu est en anglais**, pour viser l'international : affichages à l'écran, panneaux, sous-titres, annonces, avertissements. Le titre « LAST STOP » l'était déjà.

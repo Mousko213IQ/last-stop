@@ -11,7 +11,7 @@
   - `Station` (LAST STOP) : quai de 160×24, auvent, lampes, signalétique, objets abandonnés. Décidé le 4 décembre : le quai sera **fermé par le décor** (`docs/conception.md` §2).
   - `Environnement` : arbres proches et lointains, signal, brume basse.
 - À la racine de `Workspace`, hors `Map` : une `Baseplate` et une `Part` (observées le 2 décembre). Restes de tests probables : **ne pas supprimer sans accord**.
-- Un seul `SpawnLocation`, dans le wagon 1 (`Interieur`), en (−47 ; 0).
+- Un seul `SpawnLocation`, dans le wagon 1 (`Interieur`), en (−47 ; 0) : **désactivé** depuis la phase 1 de la V0.3 (apparition sur le quai par `Workspace.Provisoire.SpawnQuai`).
 - Portes : 8 modèles `Porte_W{1|2}_X{±…}_{PosZ|NegZ}` (2 vantaux chacun). **PosZ = côté quai (ouvertes par défaut), NegZ = côté nature (fermées et verrouillées à LAST STOP).**
 - Éclairage nocturne : `OutdoorAmbient` pour l'extérieur, `Ambient` bas pour l'intérieur ; ciel étoilé conservé ; DepthOfField et SunRays désactivés (mobile).
 - Streaming : `StreamingEnabled` conservé. `Train` en **Persistent**, `Station` en **Atomic**. Ne pas rendre d'autres modèles Persistent sans nécessité (comparer plus tard Train Atomic vs Persistent en test de performance).
@@ -20,32 +20,64 @@
 ```
 ServerScriptService
 ├─ ServerMain                (Script : assemble les services)
+├─ UnitTestRunner            (Script désactivé : l'activer puis Play pour lancer les tests de ServerStorage.UnitTest)
 └─ Services
    ├─ ServiceRegistry        (accès aux instances actives)
    ├─ StationService         (station courante/suivante ; PrepareNext / CancelPrepared)
    ├─ JourneyService         (machine à états serveur du voyage)
    ├─ DoorService            (autorité serveur sur les portes)
    ├─ DebugBridge            (pont de test, Studio uniquement)
-   ├─ PassengerService       (V0.3 : autorité serveur sur « qui est à bord » du wagon B)
-   └─ MatchService           (V0.3 : machine serveur de la partie, Quai → Intro → Survie → Fin → Retour)
-└─ UnitTestRunner            (Script désactivé : l'activer puis Play pour lancer les tests de ServerStorage.UnitTest)
+   ├─ PassengerService       (V0.3 ph. 1 : autorité serveur sur « qui est à bord » du wagon B)
+   ├─ MatchService           (V0.3 ph. 1 : machine serveur de la partie, Quai → Intro → Survie → Fin → Retour)
+   ├─ BridgeService          (V0.3 ph. 3 : copies des deux wagons du train posées sur le pont)
+   ├─ PropFactory            (V0.3 ph. 3 : objets de la partie en formes simples)
+   ├─ RepairService          (V0.3 ph. 3 : pannes, indices, réparations, comptes à rebours, victoire)
+   ├─ CarryService           (V0.3 ph. 3 : objets portés, lampes ; crée la RemoteEvent PlayerAction : Drop, ToggleLamp, Sprint)
+   ├─ MonsterDirector        (V0.3 ph. 4 : directeur du monstre, logique pure, hasard injecté)
+   ├─ MonsterService         (V0.3 ph. 4 : le monstre, autorité serveur)
+   └─ LifeService            (V0.3 ph. 5 : à terre, relevé, défibrillateur, mort, spectateur, défaite)
 ReplicatedStorage.Shared
 ├─ TrainConfig               (constantes, tags, attributs, streaming)
 ├─ Signal                    (utilitaire d'événements)
-├─ JourneyDefinitions        (phases, durées, transitions, route, portes)
+├─ JourneyDefinitions        (phases, durées, transitions, route, portes ; AutoStart = true depuis la V0.3 ph. 1)
 ├─ JourneyState              (lecteur de l'état répliqué)
 ├─ DoorSync                  (contrat de synchro des portes)
 ├─ DoorVisuals               (animation visuelle côté client)
-├─ BoardingRules             (V0.3 : règles pures du départ, testables)
-└─ MatchDefinitions          (V0.3 : réglages du quai et de la partie, dont SoloWhenAlone)
+├─ BoardingRules             (V0.3 ph. 1 : règles pures du départ, testables)
+├─ MatchDefinitions          (V0.3 ph. 1 : réglages du quai et de la partie, dont SoloWhenAlone)
+├─ RepairRules               (V0.3 ph. 3 : règles pures de la réparation)
+├─ RepairDefinitions         (V0.3 ph. 3 : réglages de la réparation)
+├─ RepairDisplay             (V0.3 ph. 3 : calculs purs de l'affichage)
+├─ InstanceWatch             (V0.3 ph. 3 : suivre un enfant nommé qui apparaît et disparaît, streaming)
+├─ MonsterDefinitions        (V0.3 ph. 4 : réglages du monstre)
+├─ MonsterRules              (V0.3 ph. 4 : logique pure du monstre)
+├─ MonsterPose               (V0.3 ph. 4 : pose calculée depuis l'attribut JSON « Monster », partagée serveur/client)
+├─ MonsterCues               (V0.3 ph. 4 : logique pure des signaux côté client)
+├─ MonsterRig                (V0.3 ph. 4 : squelette pur de la silhouette provisoire)
+├─ LifeDefinitions           (V0.3 ph. 5 : réglages de la mort)
+├─ LifeRules                 (V0.3 ph. 5 : règles pures de la mort)
+└─ LifeDisplay               (V0.3 ph. 5 : calculs purs de l'affichage de la mort)
 StarterPlayer.StarterPlayerScripts
 ├─ LightFlickerClient        (vacillement 100 % client, LightMode)
 ├─ JourneyClient             (état du voyage, attribut JourneyReady)
 ├─ DoorClient                (animation des portes + HUD d'avertissement)
-└─ MatchClient               (V0.3 : affichage seul — décompte du quai, fondus)
-Workspace.Provisoire         (V0.3 : SpawnQuai, PontProvisoire, ArriveePont ; à remplacer par le vrai pont)
+├─ MatchClient               (V0.3 ph. 1 : affichage seul — décompte du quai, fondus)
+├─ RepairClient              (V0.3 ph. 3 : affichage seul de la réparation, boutons mobiles, course)
+├─ Subtitles                 (V0.3 ph. 4 : ModuleScript, sous-titres partagés par RepairClient et MonsterClient)
+├─ MonsterClient             (V0.3 ph. 4 : affichage seul du monstre)
+└─ LifeClient                (V0.3 ph. 5 : affichage seul de la mort, spectateur)
+ServerStorage
+├─ UnitTest                  (RunUnitTest, MonsterTestWorld, LifeTestWorld, Cases : 30 fichiers *_Test ; 33 scripts)
+└─ Backups                   (9 sauvegardes, voir ci-dessous)
+Workspace
+├─ Map                       (833 parts, 22 lumières)
+├─ Pont                      (V0.3 ph. 2 : 270 parts, Atomic)
+├─ Provisoire                (SpawnQuai, PontProvisoire, ArriveePont ; 7 parts)
+└─ Baseplate, Part           (restes de tests, problème connu n° 2)
 ```
-Arborescence relevée dans Studio le 5 décembre, après la phase 1 de la V0.3.
+Arborescence relevée dans Studio (version en ligne, lecture seule) le **7 décembre**, après la phase 5 de la V0.3. Aucune RemoteEvent n'existe en mode Édition : `PlayerAction` est créée au démarrage par `CarryService`. Rien dans `StarterGui` ni `ReplicatedFirst` (interfaces créées par les clients).
+
+**Sauvegardes** (`ServerStorage.Backups`, relevées le 7 décembre) : `V0_1`, `V0_1_1` (carte, scripts, Lighting), `V0_2_Phase1`, `V0_2_Phase2`, `V0_3_Phase1_avant` (scripts), `V0_3_Wagons` (intérieur des deux wagons), `V0_3_Phase3_avant` (27 scripts), `V0_3_Phase4_avant` (46 scripts), `V0_3_Phase5_avant` (66 scripts).
 
 ### Avancement de la V0.2 « Le premier voyage du train »
 | Phase | Contenu | État |
@@ -59,7 +91,7 @@ Arborescence relevée dans Studio le 5 décembre, après la phase 1 de la V0.3.
 | 6 | ~~Événement mystérieux + station B + arrivée~~ | **À redéfinir** avec le nouveau concept (voir §12) |
 | 7 | QA, test multijoueur réel, bilan | À faire |
 
-**`AutoStart = false`** (`JourneyDefinitions.Settings`). Le voyage ne démarre pas automatiquement tant que portes, embarquement et sécurité ne sont pas tous opérationnels. Les cycles de test se lancent manuellement.
+~~**`AutoStart = false`**~~ : **`AutoStart = true`** depuis la phase 1 de la V0.3 (`JourneyDefinitions.Settings`, relevé le 7 décembre) : portes, embarquement et sécurité sont opérationnels, le départ attend les joueurs à bord.
 
 ---
 
@@ -166,9 +198,9 @@ Principe : **une partie jouable le plus tôt possible avec des formes simples**,
 | 0 | Clôturer la V0.2 | Valider les portes (Phase 2), retirer `DoorTestConsole`, sauvegarde. **Validée le 5 décembre** (par l'usage, console abandonnée) | Tests |
 | 1 | Quai et déroulé de la partie | **Validée le 5 décembre** (Valentin). Montée **dans le wagon B seulement** (portes du A verrouillées), décompte en haut de l'écran (« 2/6 à bord · Départ dans 12 s »), départ 5 s après « plein », compte à rebours anti-blocage de 20 s à partir de 2 joueurs, états de la partie (quai, intro, survie, fin, retour) ; point d'apparition provisoire sur le quai ; **intro provisoire** : fondu au noir + téléportation sur le pont. Plan : `docs/superpowers/plans/2026-12-05-v03-phase1-quai-deroule.md` | Systèmes |
 | 2 | Pont en formes simples | **Validée le 5 décembre** (Valentin). `Workspace.Pont` (270 parts, tablier de 30 studs), repères `EmplacementWagonA/B` et `ArriveePont`. Pas encore testé en jeu : marche et saut contre les garde-corps | Décor |
-| 3 | Boucle de réparation, sans monstre | **Plan validé le 5 décembre** (Valentin), construction en cours. 3 pannes, indices, casiers à code, un objet porté à la fois, lampes, planches, frein anti-troll, compte à rebours du train, victoire et collision. Plan : `docs/superpowers/plans/2026-12-05-v03-phase3-reparation.md` | Systèmes |
-| 4 | Le monstre (V1) | Directeur, sauts de toit en toit, faisceau par les fenêtres, balayage du pont, ouïe, frappe, faux signaux (silhouette provisoire) | Systèmes |
-| 5 | La mort | À terre et relevé (2 fois), défibrillateur, spectateur, relevé auto en solo, défaite si tous à terre, recalcul de l'agressivité | Systèmes |
+| 3 | Boucle de réparation, sans monstre | **Validée le 5 décembre** (Valentin). 3 pannes, indices, casiers à code, un objet porté à la fois, lampes, planches, frein anti-troll, compte à rebours du train, victoire et collision. Plan : `docs/superpowers/plans/2026-12-05-v03-phase3-reparation.md` | Systèmes |
+| 4 | Le monstre (V1) | **Validée le 6 décembre** (Valentin). Plan : `docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`. Directeur, sauts de toit en toit, faisceau par les fenêtres, balayage du pont, ouïe, frappe, faux signaux (silhouette provisoire) | Systèmes |
+| 5 | La mort | **Validée le 6 décembre** (Valentin). Plan : `docs/superpowers/plans/2026-12-06-v03-phase5-mort.md`. À terre et relevé (2 fois), défibrillateur, spectateur, relevé auto en solo, défaite si tous à terre, recalcul de l'agressivité | Systèmes |
 | ★ | Premier test réel | Partie complète à 2 ou 3 joueurs : est-ce que ça fait peur, est-ce qu'on a envie de rejouer ? Ajustements | Tests + chefs |
 | 6 | Cinématique d'intro | Départ, décor qui défile, tunnel, téléportation, pattes, détachement, passage direct au jeu, version courte | Cinématiques |
 | 7 | Fin de partie | Cinématique de victoire ou de collision, résultats, retour au quai, nouveau train | Cinématiques |
