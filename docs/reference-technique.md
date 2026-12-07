@@ -5,7 +5,7 @@
 ## 7. État du projet
 
 ### Monde (V0.1.1 — validée)
-- `Workspace.Map` : **833 parts**, 22 lumières (857 jusqu'au retrait des 24 barres le 5 décembre).
+- `Workspace.Map` : **878 parts**, 22 lumières depuis le 8 décembre (857 jusqu'au retrait des 24 barres le 5 décembre ; 833 jusqu'au quai fermé le 7 décembre, 877 ; 878 après la fermeture du dessous des wagons).
   - `Train` (modèle indépendant de la station, pivot `TrainRoot` en (0 ; 3,5 ; 0), 541 parts) : `Wagon_1`, `Wagon_2`, `Soufflet`. Le train est orienté le long de X, quai côté **+Z (PosZ)**. Dans le nouveau concept : `Wagon_1` = **wagon A** (poste de commande, portes fermées et verrouillées au quai), `Wagon_2` (x > 0) = **wagon B** (pièces, **le seul où l'on monte au quai**) — confirmé le 5 décembre par la validation du plan de la phase 1 de la V0.3 (Valentin).
   - **Intérieur des wagons** (mesuré le 5 décembre) : 15 studs de large, 10,5 studs sous plafond ; allée de 10 studs entre les bancs, réduite à 7,6 studs par 12 barres verticales par wagon. Décidé le 5 décembre (Valentin) : **élargir l'allée** en retirant ces barres (garder les mains courantes au-dessus des bancs) et en affinant les bancs si besoin, **sans déplacer les sièges utilisés par le déroulé de la partie** ; l'échelle des wagons (64 × 16) est conservée. Exception autorisée à « préserver intégralement les wagons » (§4) : sauvegarde avant, puis nouvelle signature de référence de la carte. **Fait le 5 décembre** (« Décor et ambiance ») : 24 barres retirées, mains courantes et sièges inchangés, sauvegarde `ServerStorage.Backups.V0_3_Wagons`.
   - `Station` (LAST STOP) : quai de 160×24, auvent, lampes, signalétique, objets abandonnés. Décidé le 4 décembre : le quai sera **fermé par le décor** (`docs/conception.md` §2).
@@ -70,7 +70,7 @@ ServerStorage
 ├─ UnitTest                  (RunUnitTest, MonsterTestWorld, LifeTestWorld, Cases : 30 fichiers *_Test ; 33 scripts)
 └─ Backups                   (9 sauvegardes, voir ci-dessous)
 Workspace
-├─ Map                       (833 parts, 22 lumières)
+├─ Map                       (878 parts, 22 lumières)
 ├─ Pont                      (V0.3 ph. 2 : 270 parts, Atomic)
 ├─ Provisoire                (SpawnQuai, PontProvisoire, ArriveePont ; 7 parts)
 └─ Baseplate, Part           (restes de tests, problème connu n° 2)

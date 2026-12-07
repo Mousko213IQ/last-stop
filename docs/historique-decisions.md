@@ -59,3 +59,8 @@ Décisions prises le 7 décembre 2026 (Valentin et Abderrahim, conversation « D
 - **M5 à M12 validées explicitement** (elles avaient été appliquées par défaut pendant la construction de la phase 4).
 - **Avant le test réel ★** : abris sur le pont (M11) et sons du monstre (M4), conversation « Décor et ambiance » (inscrit dans `docs/en-cours.md`).
 - Corrections de documentation autorisées : `CLAUDE.md` §3 (`roblox-dev` installé chez Abderrahim), §14 (clone d'Abderrahim sous Windows), en-tête (historique depuis le 2 décembre) ; en-têtes des plans des phases 1 et 3 (construites et validées).
+
+## 8 décembre 2026 (Valentin, « Direction du projet »)
+
+- **Portée du balayage** (bug 4 du tour de tests avant ★) : faisceau affiché et portée de repérage **allongés ensemble** à 130 studs, comme le prévoyait la conception (§5, règles de repérage). Règle : ce qu'on voit tue, ce qu'on ne voit pas ne tue pas. À construire dans « Systèmes de jeu » après les sons d'Abderrahim.
+- Signature de la carte : **878 parts**, 22 lumières (quai fermé le 7 décembre, dessous des wagons fermé le 8).
