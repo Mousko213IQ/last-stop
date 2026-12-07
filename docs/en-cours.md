@@ -6,6 +6,7 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
+| Assets objets (phase 9) : modèles Blender (defibrillator, battery, lamp, fuse ×4, brake-crank, code-locker, plank), fichiers dans `assets/objects/` sur la branche `assets-objets-phase9`. **Aucune intégration au jeu** (ni PropFactory ni carte) ; import Studio par Abderrahim, rangement dans `ReplicatedStorage/Assets/objects/` seulement | Abderrahim | Décor et ambiance | 7 déc. 2026 | En cours |
 
 > **V0.3 phase 1 (quai et déroulé de la partie) validée par Valentin le 5 déc. 2026**, ajout « seul sur le serveur = train solo » compris (réglage `MatchDefinitions.Settings.SoloWhenAlone`). Reportée dans `docs/conception.md` et `CLAUDE.md` (PR n° 16, 5 déc.), avec la phase 2 (pont) validée et la décision sur les lampes (wagon A, départ du B sans lampe, veilleuses de secours dans le B).
 
