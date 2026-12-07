@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées sans être tranchées). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées puis tranchées par Valentin et Abderrahim le 7 décembre, M5 à M12 validées explicitement). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -78,7 +78,7 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 - **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices. **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
 - **Wagon B, à l'arrière**, **du côté où arrive le train** : **celui où les joueurs démarrent** (on y monte au quai, la partie commence dedans ; décidé le 5 décembre, auparavant le wagon A). Contient ce qu'il faut pour s'en sortir (§6).
 - **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début). Décidé le 5 décembre : les lampes restent dans le wagon A ; la première traversée se fait sans lampe, dans la pénombre des veilleuses de secours (§6, Lampes).
-- **Portes sur le pont** (décidé le 5 décembre, première version) : **ouvertes et fixes** pendant la survie, des deux côtés des deux wagons. Face au monstre (phase 4, M10, choix par défaut) : **inchangées**, il ne regarde que par les **10 fenêtres latérales** de chaque wagon ; un joueur dans l'encadrement d'une porte compte comme **dehors** (visible au balayage).
+- **Portes sur le pont** (décidé le 5 décembre, première version) : **ouvertes et fixes** pendant la survie, des deux côtés des deux wagons. Face au monstre (phase 4, M10, validé le 7 décembre) : **inchangées**, il ne regarde que par les **10 fenêtres latérales** de chaque wagon ; un joueur dans l'encadrement d'une porte compte comme **dehors** (visible au balayage).
 - **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
 - **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
 
@@ -89,7 +89,7 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 | En portant la batterie | ~10 studs/s | **~10 s** |
 
   À cela s'ajoute l'attente entre deux balayages du monstre. Conséquences : un pont assez long, et un monstre capable de frapper sur toute la voie (bras très longs, ou position à cheval au milieu) : à régler à la construction. Construit en phase 4 : frappe portée à **130 studs** depuis le corps (toute la voie).
-- **Abris sur le pont** (phase 4, M11, choix par défaut) : les débris actuels entre les wagons font 1 à 2 studs de haut, un avatar ~5. Décision : **demander au « Décor » 4 à 6 abris de 5 à 6 studs** (caisses empilées, bloc de béton, morceau de pilier) ; les **pattes du monstre sont visuelles** en V1 et **ne protègent pas**.
+- **Abris sur le pont** (phase 4, M11, validé le 7 décembre) : les débris actuels entre les wagons font 1 à 2 studs de haut, un avatar ~5. Décision : **demander au « Décor » 4 à 6 abris de 5 à 6 studs** (caisses empilées, bloc de béton, morceau de pilier) ; les **pattes du monstre sont visuelles** en V1 et **ne protègent pas**.
   > ⚠️ **Écart relevé le 7 décembre** (lecture de Studio) : aucun abri de 5 à 6 studs n'a été trouvé dans la version en ligne (recherche par nom dans `Workspace.Pont` et `Workspace.Provisoire` ; le mot « Abri » n'apparaît que dans les tests). Entre les wagons, seuls les débris de 1 à 2 studs coupent la ligne de vue du balayage. À confier au « Décor » avant le test réel ★.
 - **Aucune chute possible dans le ravin** : garde-corps, **pattes du monstre posées sur les côtés** et **débris** ferment les bords. Le danger d'une traversée vient uniquement du regard du monstre.
 - Aux extrémités, la voie se perd dans une brume épaisse : **filet de sécurité annoncé** (« ne quittez pas la zone éclairée »).
@@ -127,11 +127,11 @@ Silhouette : immense, noire, longs membres, tête ronde aux yeux blancs. **Trop 
 | **Frappe** (joueur repéré) | Grognement, puis le bras arrive | Être hors de portée ; le coup **met à terre** (§7) |
 
 - **Il reste sur les toits** dans la première version et frappe avec ses longs bras, qui doivent atteindre toute la voie entre les deux wagons (100 studs ; §4).
-- **Planches limitées** : environ **3 ou 4 planches pour 8 fenêtres par wagon** (réglable). Les joueurs choisissent quelles fenêtres protéger.
-- Une **lampe allumée** qui bouge derrière une fenêtre attire son regard (§6).
+- **Planches limitées** : **4 planches pour 10 fenêtres latérales par wagon** (20 en tout ; réglable ; nombre de fenêtres corrigé le 7 décembre, auparavant « 8 », et nombre de planches fixé à 4 le 5 décembre, §6). Les joueurs choisissent quelles fenêtres protéger.
+- Une **lampe allumée** derrière une fenêtre attire son regard, qu'elle bouge ou non (M6, retenu le 7 décembre ; §6).
 
 ### Première version construite (phase 4 de la V0.3) — Validé
-Plan : `docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`. **M1 à M4 validées par Valentin le 5 décembre** ; **M5 à M12** : recommandations du plan **appliquées par défaut** (aucun chef ne s'y est opposé, mais elles n'ont pas fait l'objet d'une validation explicite). Phase construite et **validée par Valentin le 6 décembre**.
+Plan : `docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`. **M1 à M4 validées par Valentin le 5 décembre** ; **M5 à M12 validées explicitement par Valentin et Abderrahim le 7 décembre** (appliquées par défaut pendant la construction). Phase construite et **validée par Valentin le 6 décembre**.
 
 **Architecture** (comme *Alien: Isolation*) : un **directeur** serveur (jauge de menace, cycle **montée → pic → répit** comme *Left 4 Dead*, agressivité selon le palier et le temps restant) qui **choisit l'action suivante, jamais une cible** ; le **monstre** ne repère un joueur que par ses **deux sens** (faisceau + ligne de vue, bruit). Le répit (25 s) est garanti : ni regard, ni balayage, ni frappe, seulement des pas et des faux signaux.
 
@@ -141,22 +141,18 @@ Plan : `docs/superpowers/plans/2026-12-05-v03-phase4-monstre.md`. **M1 à M4 val
 | M2 | **Le monstre frappe à l'intérieur, par la fenêtre où il regarde** : joueur repéré en bougeant dans le faisceau → grognement, faisceau rouge, **délai d'esquive** (2,2 s / 1,8 s / 1,4 s selon le palier) → le bras passe par la vitre (sans la casser en V1) et frappe si le joueur est **encore dans le faisceau et en ligne de vue**. Parades : sortir du cône, se coller à la paroi entre deux fenêtres, avoir condamné la fenêtre | Validé (5 déc.) |
 | M3 | **Course** : 3ᵉ action `Sprint` de `PlayerAction` (`CLAUDE.md` §4). Le serveur fixe la vitesse (refusée avec la batterie, en survie seulement, fréquence limitée) et **mesure** la vitesse réelle : au-delà de **18 studs/s**, bruit de rayon **25 studs**, triche ou non | Validé (5 déc.) |
 | M4 | **Signaux** : sous-titres directionnels + faisceau + légère secousse de caméra ; chaque signal émet un événement prêt pour l'audio (`MonsterJumpLand`, `MonsterSteps`, `MonsterSweepStart`, `MonsterGrowl`…). **Vrais sons dans une courte étape « Décor » avant le test réel ★** (bibliothèque Roblox, chargement vérifié) | Validé (5 déc.) ; **étape sons pas encore faite** |
-| M5 | **Pas d'arrachage des planches en V1** (avec 4 planches pour 20 fenêtres, condamner ne bloque jamais le monstre) ; à revoir au test ★ | Par défaut |
-| M6 | **Une lampe allumée attire** : derrière une fenêtre du wagon surveillé, elle rend cette fenêtre **prioritaire** pour le prochain regard ; le repérage reste « bouger dans le faisceau » | Par défaut |
-| M7 | Coup de pouce **léger** du directeur : lors d'un saut, 60 % de chances de choisir le wagon le plus peuplé ; toujours annoncé par le BOUM | Par défaut |
-| M8 | **Chaque panne réparée raccourcit ses pauses de 8 %** (*Pressure*) | Par défaut |
-| M9 | **Pic forcé pendant les 18 s du départ** : balayages du pont rapprochés | Par défaut |
-| M10 | Portes ouvertes du pont inchangées face au monstre (§4) | Par défaut |
-| M11 | Abris de 5 à 6 studs demandés au « Décor » ; pattes visuelles qui ne protègent pas (§4) | Par défaut ; **abris absents** (§4) |
-| M12 | Visage de la silhouette provisoire : **yeux-phares** (deux disques blancs d'où part le faisceau) | Par défaut, **provisoire** (le modèle final reste à faire, phase 9) |
+| M5 | **Pas d'arrachage des planches en V1** (avec 4 planches pour 20 fenêtres, condamner ne bloque jamais le monstre) ; à revoir au test ★ | Validé (7 déc.) |
+| M6 | **Une lampe allumée attire** : derrière une fenêtre du wagon surveillé, elle rend cette fenêtre **prioritaire** pour le prochain regard ; le repérage reste « bouger dans le faisceau » | Validé (7 déc.) |
+| M7 | Coup de pouce **léger** du directeur : lors d'un saut, 60 % de chances de choisir le wagon le plus peuplé ; toujours annoncé par le BOUM | Validé (7 déc.) |
+| M8 | **Chaque panne réparée raccourcit ses pauses de 8 %** (*Pressure*) | Validé (7 déc.) |
+| M9 | **Pic forcé pendant les 18 s du départ** : balayages du pont rapprochés | Validé (7 déc.) |
+| M10 | Portes ouvertes du pont inchangées face au monstre (§4) | Validé (7 déc.) |
+| M11 | Abris de 5 à 6 studs demandés au « Décor » ; pattes visuelles qui ne protègent pas (§4) | Validé (7 déc.) ; **abris absents** (§4) |
+| M12 | Visage de la silhouette provisoire : **yeux-phares** (deux disques blancs d'où part le faisceau) | Validé (7 déc.), **provisoire** (le modèle final reste à faire, phase 9) |
 
 **Règles de repérage** (valeurs dans `MonsterDefinitions`, réglables sans décision) : regard par une fenêtre = balayage puis fixation ; **grâce de 0,35 s**, puis repéré si le personnage s'est déplacé de plus de **1,5 stud en 0,6 s** (seul le déplacement compte, **pas la caméra** : jouable sur mobile et tolérant à la latence) ; cône de 14°, portée 45 studs. Balayage du pont : cône de 10°, portée 130 studs, repéré si **visible** hors d'un wagon, même immobile. Le bruit **tourne le monstre vers un wagon ou un côté**, il ne désigne pas un joueur. **Première traversée calme** (§6) : aucune action dangereuse tant qu'aucun joueur n'est entré dans le wagon A + 8 s (45 s au plus). Faux signaux : 15 % des actions en montée, 35 % en répit.
 
-> ⚠️ **Contradictions avec le texte existant, à trancher par un chef** (signalées le 7 décembre, non tranchées) :
-> 1. **Nombre de fenêtres** : « 3 ou 4 planches pour **8 fenêtres** par wagon » (ci-dessus) contre **10 fenêtres latérales par wagon** dans le jeu construit (20 en tout, M10 ; « planches sur 20 fenêtres », phase 3). Le texte est à corriger, ou le décor à revoir.
-> 2. **Bras par la fenêtre** : M2 (validé) fait passer le bras par la vitre en V1, alors que « bras passé par les fenêtres cassées » figure dans « Plus tard » ci-dessous. M2 étant validé, la ligne « Plus tard » devrait sans doute ne garder que les **fenêtres qui cassent** ; à confirmer.
-> 3. **Planches arrachées** : §6 (« Le wagon B ») dit que le monstre pourra arracher une planche « phase 4 » ; M5 (par défaut) ne le fait pas en V1, et « Plus tard » ci-dessous le range parmi les ajouts futurs. À confirmer : arrachage reporté après le test ★ ?
-> 4. **Lampe** : le texte dit qu'une lampe allumée **qui bouge** attire le regard ; M6 (par défaut) rend prioritaire la fenêtre derrière laquelle une lampe est **allumée**, qu'elle bouge ou non. Écart mineur, à confirmer.
+> **Contradictions relevées le 7 décembre, tranchées le même jour** (Valentin et Abderrahim) : (1) **10 fenêtres latérales par wagon** (texte corrigé) ; (2) M2 validé : le bras passe par la fenêtre dès la V1, retiré de « Plus tard » ; (3) M5 : **pas d'arrachage des planches en V1**, à revoir au test ★ (§6 corrigé) ; (4) M6 retenu : une lampe **allumée** attire le monstre, qu'elle bouge ou non (§6 corrigé) ; (5) M5 à M12 validées explicitement.
 
 ### Montée en puissance pendant une partie
 | Moment | Comportement |
@@ -177,7 +173,7 @@ Construit en phase 4 (valeurs de `MonsterDefinitions`) : pauses entre deux actio
 Des créatures secondaires **inoffensives ou presque** (ex. des **rats**) qui mettent la pression, comme Screech dans DOORS (le « psst » qui surgit dans les pièces sombres). Règles à définir (où, quand, signal, parade, dégâts éventuels) en restant fidèle au principe « un signal, une parade ».
 
 ### Plus tard
-Secousses du wagon, bras passé par les fenêtres cassées, fenêtres qui cèdent, planches arrachées, **descente sur le pont pour poursuivre un joueur** (le wagon qu'il quitte est alors sans surveillance).
+Secousses du wagon, fenêtres qui cèdent, planches arrachées (M5 : à revoir au test ★), **descente sur le pont pour poursuivre un joueur** (le wagon qu'il quitte est alors sans surveillance).
 
 ---
 
@@ -211,7 +207,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **2 à 3 casiers à code** : l'un contient la manivelle, les autres un fragment d'histoire ou rien.
 - **Une boîte de fusibles de rechange** (bonnes couleurs mélangées à de mauvaises).
 - **La batterie de secours.**
-- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser). Première version (décidé le 5 décembre) : **4 planches**, toutes dans le B, une planche = un objet porté ; on condamne n'importe quelle fenêtre latérale **des deux wagons** (maintien court) ; une planche posée ne s'enlève pas (le monstre pourra l'arracher, phase 4 ; ⚠️ **non fait en phase 4** : M5, voir §5, contradiction n° 3). Planches agrandies à la taille de la vitre le 6 décembre (demande de Valentin).
+- **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser). Première version (décidé le 5 décembre) : **4 planches**, toutes dans le B, une planche = un objet porté ; on condamne n'importe quelle fenêtre latérale **des deux wagons** (maintien court) ; une planche posée ne s'enlève pas ; **le monstre ne l'arrache pas en première version** (M5, validé le 7 décembre ; à revoir au test ★). Planches agrandies à la taille de la vitre le 6 décembre (demande de Valentin).
 - **Fragments d'histoire** : notes de passagers, affiches, badge du conducteur.
 - **Plongé dans le noir** (plus de courant) ; on y entend mieux le monstre sur le toit. **Veilleuses de secours** faibles (décidé le 5 décembre) : le wagon n'est **jamais dans le noir complet**, on distingue les formes, les casiers et l'allée, mais pas les détails (codes, couleurs des fusibles) sans lampe.
 
@@ -222,7 +218,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 ### Lampes (Validé)
 - **Première version** : un **casier du conducteur** dans le wagon A contient **autant de lampes que de joueurs**.
 - La lampe se **fixe à l'épaule** (mains libres) ; elle est **inutilisable pendant le transport de la batterie** (deux mains).
-- **Allumer sa lampe rend visible** : un faisceau qui bouge derrière une fenêtre attire le regard du monstre. Choix permanent entre voir (wagon B dans le noir) et rester discret.
+- **Allumer sa lampe rend visible** : une lampe allumée derrière une fenêtre attire le regard du monstre, qu'elle bouge ou non (M6, retenu le 7 décembre : la fenêtre devient prioritaire pour son prochain regard). Choix permanent entre voir (wagon B dans le noir) et rester discret.
 - **Départ sans lampe** (décidé le 5 décembre, Valentin) : la partie commence dans le wagon B, **sans lampe**. La **première traversée** va du B sombre vers le A éclairé, que l'on voit par les fenêtres : un but évident, qui sert aussi de tutoriel. Le directeur du monstre reste **calme** pendant cette première traversée. Les lampes restent dans le casier du conducteur du wagon A.
 - **Plus tard** : boutique avant la partie, façon DOORS (voir §10).
 

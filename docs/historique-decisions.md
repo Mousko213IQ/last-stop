@@ -50,3 +50,12 @@ Décisions prises le 6 décembre 2026 (Valentin, conversation « Systèmes de je
 - **Validées à la recette** : défaite immédiate à la **2ᵉ chute en solo** ; défaite **même pendant le décompte de départ** si tous sont à terre.
 - Phase 5 construite et **validée par Valentin le 6 décembre** ; planches agrandies à la taille de la vitre le même jour (demande de Valentin). Détail : `docs/conception.md` §6, §7, §8 ; plan : `docs/superpowers/plans/2026-12-06-v03-phase5-mort.md`.
 - **Contradictions relevées au report** (non tranchées, `docs/conception.md` §5) : 8 ou 10 fenêtres par wagon ; « bras par la fenêtre » rangé en « Plus tard » alors que M2 le fait ; arrachage des planches annoncé pour la phase 4 ; lampe « qui bouge » ou simplement allumée. **Écart** : abris du pont (M11) absents de la version en ligne.
+
+Décisions prises le 7 décembre 2026 (Valentin et Abderrahim, conversation « Direction du projet », session d'Abderrahim) : contradictions relevées au report des phases 4 et 5, tranchées.
+- **10 fenêtres latérales par wagon** (20 en tout) : le texte « 8 fenêtres par wagon » de `docs/conception.md` §5 est corrigé.
+- **M2 confirmé** : le bras du monstre passe par la fenêtre dès la V1 ; « bras passé par les fenêtres cassées » est retiré de « Plus tard » (§5).
+- **M5** : **pas d'arrachage des planches en V1**, à revoir au test réel ★ ; §6 corrigé (il annonçait l'arrachage pour la phase 4).
+- **M6 retenu** : une lampe **allumée** derrière une fenêtre attire le monstre, qu'elle bouge ou non (§5 et §6 corrigés).
+- **M5 à M12 validées explicitement** (elles avaient été appliquées par défaut pendant la construction de la phase 4).
+- **Avant le test réel ★** : abris sur le pont (M11) et sons du monstre (M4), conversation « Décor et ambiance » (inscrit dans `docs/en-cours.md`).
+- Corrections de documentation autorisées : `CLAUDE.md` §3 (`roblox-dev` installé chez Abderrahim), §14 (clone d'Abderrahim sous Windows), en-tête (historique depuis le 2 décembre) ; en-têtes des plans des phases 1 et 3 (construites et validées).

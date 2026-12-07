@@ -3,7 +3,7 @@
 > Version allégée du 6 décembre 2026 (v4 : 55 Ko, chargée à chaque échange). **Aucune règle supprimée** : le détail est déplacé.
 > - **`docs/conception.md`** : le jeu (concept, déroulé, monstre, victoire, équilibrage). Lire **les sections utiles à la tâche**.
 > - **`docs/reference-technique.md`** : anciennes §7 à §12 (état du monde, scripts, architecture, voyage, portes, pièges des outils, plan V0.3), **numéros conservés** (« `CLAUDE.md` §8 » = §8 de ce fichier). **À lire avant de travailler dans Studio.**
-> - **`docs/historique-decisions.md`** : qui a décidé quoi et quand (2 au 5 décembre).
+> - **`docs/historique-decisions.md`** : qui a décidé quoi et quand (depuis le 2 décembre).
 > - **`docs/en-cours.md`** : qui travaille sur quoi, avancement des phases, problèmes connus (**état du projet à jour**).
 
 ## 1. Rôles
@@ -51,7 +51,7 @@ Avant de commencer une tâche, l'assistant dit en une ligne si elle se fait **ic
 **Économie de contexte** : lire seulement les sections utiles des documents ; ne pas relire un fichier déjà lu ; préférer des recherches ciblées (`grep`, `script_grep`) aux lectures complètes ; une conversation par tâche.
 
 ### Skills
-Prérequis : plugin **`roblox-dev`** (installé pour Valentin ; **à installer côté Abderrahim**). S'il manque, le signaler et proposer de l'ajouter (installation par le collaborateur).
+Prérequis : plugin **`roblox-dev`** (installé pour Valentin et pour Abderrahim, vérifié le 7 décembre). S'il manque, le signaler et proposer de l'ajouter (installation par le collaborateur).
 - **Skills Roblox Studio** (serveur MCP) : `list_roblox_skills` en début de tâche Roblox, puis `get_roblox_skill`. Ne jamais se fier à sa mémoire pour une API Roblox.
 - Par conversation : **Direction** `rbx-docs-search`, `superpowers:brainstorming`. **Systèmes** `rbx-docs-search`, `rbx-unit-test`, `rbx-configs-experimentation` ; `roblox-dev:roblox-architecture`, `roblox-security`, `new-system`, `luau-strict-typing` ; `writing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`. **Décor** `rbx-scene-analysis`, `rbx-perf-profiling`, `rbx-device-simulator-lua` ; `roblox-performance`, `roblox-ui` ; `writing-plans`, `verification-before-completion`. **Cinématiques** `rbx-network-simulator` ; `roblox-ui`, `roblox-security`. **Tests** `rbx-debug`, `rbx-unit-test`, `rbx-perf-profiling`, `rbx-network-simulator`, `rbx-device-simulator-lua` ; `roblox-testing`, `review` ; `systematic-debugging`, `verification-before-completion`.
 - Monétisation ou publication (`rbx-open-cloud-usage`) : **seulement avec l'autorisation explicite d'un chef**.
@@ -98,7 +98,7 @@ Français, tutoiement, ton direct, clair et structuré. Pas d'explication techni
 
 ## 14. Dépôt GitHub et collaboration
 
-- **Dépôt privé** `Mousko213IQ/last-stop` : `CLAUDE.md`, `docs/` (`conception.md`, `reference-technique.md`, `historique-decisions.md`, `en-cours.md`, `prompts-conversations.md`, plans dans `superpowers/plans/`), `assets/`, `README.md`. Clones : Abderrahim `Documents\LAST STOP\last-stop` (WSL) ; Valentin via GitHub Desktop, `E:\Jeux Roblox\`.
+- **Dépôt privé** `Mousko213IQ/last-stop` : `CLAUDE.md`, `docs/` (`conception.md`, `reference-technique.md`, `historique-decisions.md`, `en-cours.md`, `prompts-conversations.md`, plans dans `superpowers/plans/`), `assets/`, `README.md`. Clones : Abderrahim `C:\Users\A\Documents\LAST STOP\last-stop` (Windows, Claude Code lancé depuis ce dossier) ; Valentin via GitHub Desktop, `E:\Jeux Roblox\`.
 - **Team Create** pour la carte et les scripts en direct (le `.rbxl` n'est **jamais** dans Git) ; **GitHub** pour l'historique et la documentation. Rojo : plus tard, après choix d'une seule source de vérité pour les scripts.
 
 ### Règles Git

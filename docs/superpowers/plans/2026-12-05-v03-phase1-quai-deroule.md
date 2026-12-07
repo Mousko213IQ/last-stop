@@ -1,7 +1,7 @@
 # V0.3 Phase 1 — Quai et déroulé de la partie : plan d'implémentation
 
 > **Pour les agents** : exécuter avec `superpowers:executing-plans`, une tâche à la fois, cases `- [ ]`.
-> **Statut : plan validé dans ses choix par Valentin (5 décembre 2026), rien n'est construit.** La construction attend la **validation de la phase 0** (portes). Conversation « Systèmes de jeu ».
+> **Statut : CONSTRUIT ET VALIDÉ.** Plan validé dans ses choix par Valentin le 5 décembre 2026 ; phase construite et **validée par Valentin le 5 décembre** (47/47 tests à la validation). Conversation « Systèmes de jeu ». Le reste de ce document décrit le plan tel qu'il a été écrit avant la construction.
 
 **Objectif** : une boucle de partie complète et rejouable, en formes provisoires : quai (compteur dans le wagon B) → départ (compte à rebours anti-blocage) → intro provisoire (fondu au noir + téléportation) → survie (vide pour l'instant) → fin → retour au quai → train suivant.
 
