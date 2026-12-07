@@ -1,7 +1,7 @@
 # V0.3 Phase 3 — Boucle de réparation (sans monstre) : plan d'implémentation
 
 > **Pour les agents** : exécuter avec `superpowers:executing-plans` (ou `subagent-driven-development`), une tâche à la fois, cases `- [ ]`.
-> **Statut : VALIDÉ. Toutes les décisions (D1 à D14) validées par Valentin le 5 décembre 2026. Rien n'est construit dans Studio.** Conversation « Systèmes de jeu », 5 décembre 2026.
+> **Statut : VALIDÉ. Toutes les décisions (D1 à D14) validées par Valentin le 5 décembre 2026. Phase construite et validée par Valentin le 5 décembre 2026** (163/163 tests à la validation, Ctrl+S version 44). Le reste de ce document décrit le plan tel qu'il a été écrit avant la construction. Conversation « Systèmes de jeu », 5 décembre 2026.
 
 **Objectif** : sur le pont, une partie complète et rejouable en formes simples : pannes tirées au hasard → indices dans le wagon A → objets dans le wagon B (casiers à code, fusibles, batterie, planches) → réparations dans le A → frein (anti-troll) → victoire des joueurs à bord du A, ou collision si le train arrive avant.
 

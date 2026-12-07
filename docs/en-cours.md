@@ -11,6 +11,15 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 > **Phase 0 validée par Valentin le 5 déc. 2026 « par l'usage »** : la phase 2 (portes) est validée sans `DoorTestConsole` ; les portes sont éprouvées en conditions réelles pendant la recette de la phase 1 (départ, anti-écrasement au départ).
 
+## À faire avant le test réel ★
+
+Décidé le 7 décembre 2026 (Valentin et Abderrahim, « Direction du projet »). Avant de commencer, inscrire la tâche dans le tableau « En cours ».
+
+| Tâche | Décision | Conversation |
+|---|---|---|
+| **Abris sur le pont** : 4 à 6 abris de 5 à 6 studs entre les deux wagons (caisses empilées, bloc de béton, morceau de pilier). Aucun n'existe dans la version en ligne (relevé du 7 déc.) ; seuls des débris de 1 à 2 studs coupent le balayage | M11 (`docs/conception.md` §4) | Décor et ambiance |
+| **Sons du monstre** : BOUM du saut, pas sur le toit, grondement du balayage, grognement de la frappe, branchés sur les événements existants (`MonsterJumpLand`, `MonsterSteps`, `MonsterSweepStart`, `MonsterGrowl`…) ; sons de la bibliothèque Roblox, chargement réel vérifié | M4 (`docs/conception.md` §5) | Décor et ambiance |
+
 ## Problèmes connus à traiter
 
 | # | Problème | Signalé par | Conversation prévue |
