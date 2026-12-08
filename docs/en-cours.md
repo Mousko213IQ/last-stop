@@ -27,6 +27,18 @@ Décidé le 7 décembre 2026 (Valentin et Abderrahim, « Direction du projet »)
 | ~~**Abris sur le pont**~~ : **fait le 7 déc.** (voir « Terminé ») | M11 (`docs/conception.md` §4) | Décor et ambiance |
 | **Sons du monstre** : BOUM du saut, pas sur le toit, grondement du balayage, grognement de la frappe, branchés sur les événements existants (`MonsterJumpLand`, `MonsterSteps`, `MonsterSweepStart`, `MonsterGrowl`…) ; sons de la bibliothèque Roblox, chargement réel vérifié | M4 (`docs/conception.md` §5) | Décor et ambiance |
 
+**Ajouté le 8 décembre 2026** (demandes de Valentin, validées par Abderrahim, « Direction du projet » ; détail `docs/conception.md` §4, §6, §12). **Après la fin du protocole de test en cours**, dans cet ordre ; une seule conversation à la fois sur le train :
+
+| # | Tâche | Décision | Conversation |
+|---|---|---|---|
+| 1-2a | **Wagons élargis à 24 studs (côté nature) et intérieur « grandes lignes »** (sièges 2 + 2 en blocs simples, dossiers ≤ 4,2 studs, tablettes, porte-bagages, allée de 10 studs), **pont à 40 studs** ; modèle de siège arraché. Sauvegarde `Backups.V0_3_Elargissement_avant`, nouvelle signature de la carte ; liste des nouvelles coordonnées remise à « Systèmes de jeu » | §4, §12 « Train grandes lignes » | Décor et ambiance (Opus, élevé) |
+| 1-2b | **Recalage du jeu sur les nouveaux wagons** : sièges arrachés sur le pont (`BridgeService`), copies recentrées, emplacements de replacement des portes, postes de réparation et emplacements des objets, perches du monstre, zone « à bord », murs invisibles sous les wagons, places assises de l'intro, tests (allée libre, postes et fenêtres accessibles) | §12 « Train grandes lignes » | Systèmes de jeu (Opus, élevé) |
+| 3 | **Cabine du conducteur** à l'avant du wagon A, d'après la photo, avec le gros levier (modèle, pièces nommées pour « Systèmes ») | §12 « Cabine du conducteur » | Décor et ambiance (Opus, moyen) |
+| 4 | **Levier à reconstruire** (option L2) : remplace la panne « Frein bloqué », 2 ou 3 pièces dans le wagon B, réarmement, tirer 3 s | §6 « Levier du conducteur », §8 | Systèmes de jeu (Opus, élevé) |
+| 5 | **Objets plus lisibles et casiers avec zoom de la caméra** (option K1), contour sur l'objet le plus proche ; fiches des assets Blender mises à jour | §6 « Casiers à code », §12 « Lisibilité des objets » | Systèmes de jeu (Opus, moyen) ; Décor pour les assets |
+
+**Plus tard** (noté, pas à construire) : jeu traduit dans la langue de chaque joueur (page Localization du Creator Hub à vérifier par un chef ; clés pour les 52 textes construits avec des valeurs), animation du joueur qui tire le levier, sièges arrachés pendant la partie, habillage « cohérence train » (`docs/conception.md` §12).
+
 ## Problèmes connus à traiter
 
 | # | Problème | Signalé par | Conversation prévue |
