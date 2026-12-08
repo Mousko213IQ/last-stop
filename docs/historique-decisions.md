@@ -76,3 +76,13 @@ Propositions appuyées sur les jeux de référence (sources dans `docs/conceptio
 - **Pour plus tard** : jeu traduit dans la langue de chaque joueur (état vérifié dans Studio, page Localization du Creator Hub à contrôler par un chef) ; animation du joueur qui tire le levier ; liste « cohérence train » rangée dans `docs/conception.md` §12, classée avant ★ / cinématiques / son / habillage.
 - **Ordre** : finir le protocole de test en cours, puis 1 et 2 (largeur, intérieur, pont), puis 3 et 4 (cabine, levier), puis 5 (objets, casiers). Une ligne par chantier dans `docs/en-cours.md`.
 - Photos de référence rangées dans `assets/references/` (`coach-interior-reference.webp`, `driver-cab-reference.webp`).
+
+## 8 décembre 2026 (Abderrahim, « Décor et ambiance », chantier 1-2a)
+
+Plan `docs/superpowers/plans/2026-12-08-v03-1-2a-elargissement.md` validé par Abderrahim avec les recommandations (« Oui, recommandations »), puis construction validée (« Oui, Ctrl+S et PR », version 100) :
+- **D1** : 3 rangées au centre de chaque wagon avec une **baie libre de 6,5 studs** devant la fenêtre du milieu ; **wagon B 14 paires (28 places), wagon A 10 paires (20 places)**, le bout avant du A restant libre pour la cabine.
+- **D2** : passage entre les wagons recentré sur le nouvel axe ; **`Obturateur_Passage` déplacé avec le soufflet** (la consigne disait « inchangé », mais il n'est pas sur la face quai).
+- **D3** : **heurtoirs** (`Map.Station.Limites`) décalés de 4 studs avec les rails.
+- **D4** : siège arraché rangé dans **`ReplicatedStorage.Assets.environment.seat-torn`**.
+- **D5** : sangles et manchons retirés avec les mains courantes.
+- Exception à « préserver intégralement les wagons » appliquée : sauvegarde `Backups.V0_3_Elargissement_avant`, **nouvelle signature de la carte : 840 parts, 22 lumières** (train 480) ; pont 294 parts inchangé. Coordonnées pour « Systèmes de jeu » (1-2b) : `docs/superpowers/plans/2026-12-08-v03-1-2a-coordonnees.md`. **Signature à reporter dans `CLAUDE.md` §4 et `docs/reference-technique.md` §7 par « Direction du projet ».**
