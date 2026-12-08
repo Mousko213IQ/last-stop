@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées puis tranchées par Valentin et Abderrahim le 7 décembre, M5 à M12 validées explicitement). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées puis tranchées par Valentin et Abderrahim le 7 décembre, M5 à M12 validées explicitement ; 8 décembre, conversation « Direction du projet » : demandes de Valentin validées par Abderrahim : wagons élargis à 24 studs et intérieur « grandes lignes », pont à 40 studs, cabine du conducteur, levier à reconstruire, objets plus lisibles, cohérence « train »). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -75,12 +75,13 @@ Règles : **moins de 60 s** la 1ʳᵉ fois ; **version raccourcie (~20 s) dès l
 ## 4. Le terrain : le pont — Validé
 
 - Les deux wagons sont immobilisés **au milieu d'un viaduc**, au-dessus d'un ravin plongé dans la brume.
-- **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices. **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
+- **Wagon A, à l'avant** : poste de commande — frein, électricité, radio, indices ; depuis le 8 décembre, une **cabine du conducteur** à l'avant, avec le **levier du départ** (§6 et §12). **Fermé jusqu'au pont** : ses portes restent verrouillées au quai, il ne s'ouvre que sur le pont (pour redémarrer le train).
 - **Wagon B, à l'arrière**, **du côté où arrive le train** : **celui où les joueurs démarrent** (on y monte au quai, la partie commence dedans ; décidé le 5 décembre, auparavant le wagon A). Contient ce qu'il faut pour s'en sortir (§6).
 - **Effet sur le principe « aller chercher les pièces, c'est marcher vers le danger »** : il ne vaut plus pour la **première traversée**, qui va du B (sombre, côté du train qui arrive) vers le A (indices, lumière, lampes). Il reste vrai pour **tous les retours vers le B** (chercher les pièces après avoir lu les indices). Conséquence : l'équipe découvre le wagon B **avant de savoir ce qu'elle y cherche** ; à exploiter (repérer les casiers et la batterie dès le début). Décidé le 5 décembre : les lampes restent dans le wagon A ; la première traversée se fait sans lampe, dans la pénombre des veilleuses de secours (§6, Lampes).
 - **Portes sur le pont** (décidé le 5 décembre, première version) : **ouvertes et fixes** pendant la survie, des deux côtés des deux wagons. Face au monstre (phase 4, M10, validé le 7 décembre) : **inchangées**, il ne regarde que par les **10 fenêtres latérales** de chaque wagon ; un joueur dans l'encadrement d'une porte compte comme **dehors** (visible au balayage).
 - **La seule zone extérieure** : les 100 studs de voie entre les deux wagons. Répartition visée : ~80 % du temps à l'intérieur, ~20 % en traversées.
 - **Écart entre les wagons : 100 studs** (réglable ; décidé par Valentin : au moins 5 s de course pour mettre la pression). Un wagon mesure 64 studs : le wagon B est à un peu plus d'une longueur de wagon, **visible depuis le wagon A** (le huis clos est préservé).
+- **Pont élargi** (décidé le 8 décembre, avec l'élargissement des wagons à 24 studs, §12) : **tablier de 30 à 40 studs**, pour garder **8 studs de passage** de chaque côté des wagons ; les **copies des wagons sont recentrées** sur le pont. Mesuré le 8 décembre : tablier de 30 studs, rails à ±3,6, garde-corps à ±14,5, murs invisibles à ±15,5, débris jusqu'à ±11, abris à ±5,7. Le pont garde ses 294 parts (dalles, poutres porteuses, garde-corps, débris, murs invisibles et traverses de piles agrandis ou déplacés) ; **les abris ne bougent pas**.
 
 | Situation | Vitesse | Traversée |
 |---|---|---|
@@ -183,7 +184,7 @@ Secousses du wagon, fenêtres qui cèdent, planches arrachées (M5 : à revoir a
 1. **Comprendre la panne** : tableau de bord, carnet du conducteur et voyants du wagon A indiquent ce qui manque (ex. fusible, batterie de secours, manivelle du frein). **Tiré au hasard à chaque partie** parmi une liste de pannes.
 2. **Récupérer les pièces dans le wagon B** : cachées, ou dans des **casiers à code** dont le code est donné par les indices du wagon A (l'équipe doit communiquer).
 3. **Réparer dans le wagon A** : chaque réparation fait du bruit et attire le monstre ; les autres couvrent (fenêtres, lumière).
-4. **Séquence finale** : desserrer le frein → le wagon repart, le monstre s'accroche, le wagon quitte le pont → **victoire**.
+4. **Séquence finale** : desserrer le frein (depuis le 8 décembre : tirer le levier reconstruit de la cabine) → le wagon repart, le monstre s'accroche, le wagon quitte le pont → **victoire**.
 
 **Victoire d'équipe** (décidé le 5 décembre, Valentin, « c'est un jeu d'équipe ») : si **au moins un joueur est dans le wagon A** à la fin du compte à rebours du départ, **toute l'équipe gagne**, y compris les joueurs restés sur le pont. Sinon, c'est la collision. Le serveur note pour chaque joueur s'il était **à bord** ou **sur le pont** : cela sert aux **badges** (ex. « tout le monde à bord », un succès réservé à ceux qui étaient à bord).
 **Qui compte comme « dans le wagon A »** (phase 5, R8, validé le 6 décembre) : un joueur **à terre** dans le A compte (le wagon part avec lui) ; un joueur **mort** ne compte pas. Une issue par joueur `Dead` s'ajoute à « à bord » et « sur le pont » (badges).
@@ -195,16 +196,32 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 |---|---|---|---|---|
 | **1. Fusibles grillés** | Le tableau électrique montre les emplacements morts et leur couleur | Les fusibles de la bonne couleur, dans une boîte qui contient aussi des fusibles inutiles | Insérer chaque fusible (maintien court) ; la lumière revient dans le wagon A (en attendant, le A est en **éclairage de secours**, faible et rouge-orangé, toujours plus clair que le B) | Il faut **bien lire l'indice** : un mauvais fusible ne marche pas, il faut retraverser |
 | **2. Batterie de secours vide** | Voyant « batterie » sur le tableau de bord | La batterie, posée au sol | La brancher puis tourner la dynamo (maintien long, bruyant) | La batterie est **lourde** : porteur lent, mains prises, lampe inutilisable. Les autres **l'escortent** |
-| **3. Frein bloqué** | Le carnet du conducteur donne le code d'un casier | La manivelle du frein, dans un **casier à code** | Tourner la manivelle (maintien long, très bruyant) | Il faut **communiquer** : un joueur lit le code dans le wagon A, un autre le tape dans le wagon B |
+| ~~**3. Frein bloqué**~~ | ~~Le carnet du conducteur donne le code d'un casier~~ | ~~La manivelle du frein, dans un casier à code~~ | ~~Tourner la manivelle~~ | **Remplacée le 8 décembre** par le **levier du conducteur à reconstruire**, présent à chaque partie (ci-dessous) : la manivelle devient l'une de ses pièces, le casier à code et le maintien long et bruyant sont conservés |
+
+### Levier du conducteur à reconstruire (décidé le 8 décembre, demande de Valentin, validé par Abderrahim) — à construire avant le test ★
+- **Le départ se fait avec un gros levier** dans la **cabine du conducteur** à l'avant du wagon A (§12, « Train grandes lignes »). Il remplace le « frein » final actuel (une tige d'environ 3 studs) : **environ 4 studs de haut, poignée d'environ 1,2 stud**, visible depuis l'allée. Repère : le levier unique du vaisseau de Lethal Company, tiré pour atterrir et repartir ([wiki](https://lethal.miraheze.org/wiki/Ship/en)).
+- **Il est toujours démonté** au début de la partie : il faut **retrouver ses pièces et le reconstruire avant de pouvoir le tirer**. Un objectif fixe, visible dès la première traversée, puis un dernier geste tendu : comme les sorties de Dead by Daylight, à ouvrir après les générateurs (20 s de maintien, [wiki](https://deadbydaylight.fandom.com/wiki/Exit_Gates), [Steam](https://steamcommunity.com/app/381210/discussions/0/1734336452586318290/)), et les pièces cachées à réunir pour s'échapper dans Piggy ([wiki, chapitre Station](https://piggy.fandom.com/wiki/Station_-_Chapter_2)).
+- **Il remplace la panne « Frein bloqué »** (option L2) : la charge de travail reste celle d'avant (1, 2 puis 3 tâches selon le nombre de joueurs). Options écartées : une 4ᵉ panne tirée au hasard (le levier ne serait pas toujours cassé) ; le levier en plus des 3 pannes (trop long pour un train à 11 min).
+- **Pièces**, toutes dans le **wagon B** (la règle « indice dans le A → objet dans le B → réparation dans le A » est conservée), chacune est un **objet porté** :
+  - **2 pièces** en solo et à 2-3 joueurs, **3 pièces** à 4-6 joueurs ;
+  - la **poignée** dans un **casier à code** (on garde la communication de l'ancienne panne : le code est dans le carnet de bord de la cabine) ;
+  - la **bielle** sous un siège ou dans un porte-bagages, place tirée au hasard ;
+  - à 4-6 joueurs, une **goupille** dans un porte-bagages.
+- **Indice** : les **silhouettes des pièces manquantes** sur le levier, et le **carnet de bord** (code du casier).
+- **Reconstruction** : poser chaque pièce (maintien court, seul) ; puis **réarmer** le levier (maintien long et **très bruyant**, jusqu'à 2 joueurs : l'ancienne manivelle, moment de tension avec le monstre) ; enfin **tirer le levier 3 s** (anti-troll, seul), puis le départ chiffré de 18 s.
+- **Pannes tirées** : il n'en reste que deux, **fusibles** et **batterie** (§8). Limite connue : à 4-6 joueurs, les deux sont toujours tirées ; la variété vient alors des emplacements des pièces, jusqu'à l'ajout de nouvelles pannes.
+- **Aucune RemoteEvent ni action nouvelle** : tout passe par les invites existantes, contrôlées par le serveur.
+- Durée de 12 à 15 min et équilibrage solo **à vérifier au test ★**.
 
 **Fusibles** (décidé le 5 décembre) : **2 emplacements morts** par défaut, 4 couleurs, chaque couleur a aussi **un symbole** (●▲■◆) pour les joueurs daltoniens ; la boîte du B contient les 2 bons fusibles et **3 leurres**. Un fusible compte comme un objet porté ; un mauvais fusible est refusé et reste en main.
 
 **Casiers à code** (décidé le 5 décembre) : **clavier à 10 touches** (utilisable au doigt sur mobile), **code à 3 chiffres** ; le code saisi s'efface après 3 chiffres faux, sans blocage.
+**Lisibilité des casiers** (décidé le 8 décembre, option K1) : les touches mesurent aujourd'hui **0,26 stud** (le clavier entier tient dans 1 × 1,3 stud), illisibles sur PC et inutilisables au doigt sur mobile. En interagissant avec le casier, la **caméra zoome sur son clavier** ; touches agrandies à **0,6 stud** (clavier d'environ 2,2 × 2,8), écran du code de 1 × 0,3 à **2 × 0,6**, casier de 1,6 × 5 à **2,2 × 6** (comme le casier du conducteur). Les touches restent des objets 3D contrôlés par le serveur : **aucune action réseau nouvelle**, et les coéquipiers voient le code tapé. Écarté pour l'instant : un clavier de chiffres à l'écran, façon cadenas de la bibliothèque de DOORS (code à 5 chiffres réuni à partir de livres, [wiki](https://doors-game.fandom.com/wiki/The_Library) ; la saisie dans une fenêtre à l'écran n'est pas confirmée par les pages lues, source faible), car il demanderait une action `EnterCode` dans `PlayerAction` (`CLAUDE.md` §4). À reconsidérer si le zoom ne suffit pas au test ★.
 
-**Variété à chaque partie** : 1, 2 ou 3 pannes tirées selon le nombre de joueurs (§8) ; couleurs des fusibles et code du casier tirés au hasard ; objets placés sur des emplacements aléatoires du wagon B ; ordre des réparations libre.
+**Variété à chaque partie** : 1 ou 2 pannes tirées selon le nombre de joueurs, plus le levier à reconstruire (§8, depuis le 8 décembre) ; couleurs des fusibles et code du casier tirés au hasard ; objets placés sur des emplacements aléatoires du wagon B ; ordre des réparations libre.
 
 ### Le wagon B (Validé)
-- **2 à 3 casiers à code** : l'un contient la manivelle, les autres un fragment d'histoire ou rien.
+- **2 à 3 casiers à code** : l'un contient la manivelle, les autres un fragment d'histoire ou rien. Depuis le 8 décembre : l'un contient la **poignée du levier** ; les autres pièces du levier sont **sous les sièges ou dans les porte-bagages**.
 - **Une boîte de fusibles de rechange** (bonnes couleurs mélangées à de mauvaises).
 - **La batterie de secours.**
 - **Planches et plaques** pour condamner les fenêtres (à rapporter dans le wagon A : une raison de plus de traverser). Première version (décidé le 5 décembre) : **4 planches**, toutes dans le B, une planche = un objet porté ; on condamne n'importe quelle fenêtre latérale **des deux wagons** (maintien court) ; une planche posée ne s'enlève pas ; **le monstre ne l'arrache pas en première version** (M5, validé le 7 décembre ; à revoir au test ★). Planches agrandies à la taille de la vitre le 6 décembre (demande de Valentin).
@@ -223,14 +240,14 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **Plus tard** : boutique avant la partie, façon DOORS (voir §10).
 
 ### Anti-troll du départ (Validé)
-1. **Maintenir le frein 3 s** pour confirmer. Si le joueur relâche avant la fin, le maintien **revient à zéro** (principe du « maintenir pour confirmer » : on vérifie l'intention, pas l'effort).
+1. **Maintenir le frein 3 s** pour confirmer (depuis le 8 décembre : **tirer le levier** de la cabine, une fois reconstruit, §6 « Levier du conducteur »). Si le joueur relâche avant la fin, le maintien **revient à zéro** (principe du « maintenir pour confirmer » : on vérifie l'intention, pas l'effort).
 2. **Annonce dans les deux wagons** + **compte à rebours de 15 à 20 s** visible de tous (traversée la plus longue + marge), pour que les joueurs du wagon B puissent revenir. Valeur réglable. Décidé le 5 décembre : **18 s, chiffrées en haut de l'écran** (elles doivent pouvoir être lues depuis le wagon B ; la règle « pas de chiffres » ne vise que le train qui arrive, §13).
 3. **Pas d'annulation** une fois le compte à rebours lancé (première version) : sinon un troll peut annuler en boucle jusqu'à l'arrivée du train. Si les tests montrent un besoin, on ajoutera une annulation par vote.
 
 ### Réparations (Validé)
 La progression d'une réparation est **conservée** quand le joueur lâche (il peut fuir le monstre puis revenir finir).
 
-**Réparer à plusieurs, selon le poste** (décidé le 5 décembre, Valentin) : les deux réparations longues, **la dynamo et la manivelle du frein**, acceptent **jusqu'à 2 joueurs** (environ **×1,7** à deux : chaque réparateur perd 15 % d'efficacité, comme les générateurs de Dead by Daylight). Les gestes courts ou précis se font **seul** : fusibles (un emplacement par joueur, donc deux joueurs peuvent en poser deux en même temps), branchement de la batterie, planches et **frein final** (anti-troll). Pourquoi : réparer à deux va plus vite mais laisse moins de monde pour couvrir les fenêtres.
+**Réparer à plusieurs, selon le poste** (décidé le 5 décembre, Valentin) : les deux réparations longues, **la dynamo et la manivelle du frein** (depuis le 8 décembre : le **réarmement du levier**), acceptent **jusqu'à 2 joueurs** (environ **×1,7** à deux : chaque réparateur perd 15 % d'efficacité, comme les générateurs de Dead by Daylight). Les gestes courts ou précis se font **seul** : fusibles (un emplacement par joueur, donc deux joueurs peuvent en poser deux en même temps), branchement de la batterie, planches et **frein final** (anti-troll). Pourquoi : réparer à deux va plus vite mais laisse moins de monde pour couvrir les fenêtres.
 
 ### Défaites
 - Le train arrive avant le départ → **collision** (cinématique).
@@ -296,6 +313,14 @@ La difficulté est fixée par le nombre de joueurs **au départ** de la partie :
 | 2-3 | 2 | moyenne | normalement |
 | 4-6 | 3 | élevée | vite |
 
+**Depuis le 8 décembre** (levier du conducteur, §6) : la panne « Frein bloqué » est remplacée par le **levier à reconstruire**, présent à chaque partie. La charge de travail ne change pas :
+
+| Joueurs au départ | Tâches |
+|---|---|
+| 1 | le levier seul (2 pièces) |
+| 2-3 | le levier (2 pièces) + 1 panne (fusibles ou batterie) |
+| 4-6 | le levier (3 pièces) + les 2 pannes |
+
 **Joueurs qui quittent en cours de partie** : les **pannes restent** (déjà tirées et en cours), mais **l'agressivité du monstre est recalculée** selon le nombre de joueurs restants (pour éviter une défaite quasi certaine et sans faute de l'équipe). **Étendu par la phase 5** (R9, validé le 6 décembre) : le recalcul compte les **joueurs vivants** (à terre compris, **morts exclus**), pour qu'une équipe déjà affaiblie n'affronte pas le palier du départ.
 
 **Compte à rebours du train** : un **temps de base unique (~11 min)**, **réglable séparément pour chaque palier** (1, 2-3, 4-6 joueurs). Le tableau ci-dessus garde une charge de travail proche par joueur ; les valeurs seront ajustées après les tests.
@@ -359,6 +384,7 @@ Un pont, deux wagons, un monstre au comportement simple (saute de toit en toit, 
 Trois mécanismes de mort à construire (à terre, défibrillateur, spectateur) : à prévoir dans le planning.
 Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 **État au 7 décembre** : quai, pont, réparations, monstre et mort construits et validés (phases 1 à 5 de la V0.3), en formes simples ; cinématiques d'intro et de fin encore provisoires (fondu au noir). **Avant le test réel ★**, deux compléments décidés en phase 4 restent à faire par le « Décor » : les **vrais sons du monstre** (M4) et les **abris du pont** (M11, §4).
+**Ajouté le 8 décembre** (demande de Valentin, validé par Abderrahim), **avant le test réel ★**, dans cet ordre, après la fin du protocole de test en cours : (1 et 2) **wagons élargis à 24 studs et intérieur « grandes lignes »**, **pont à 40 studs** (§4, §12) ; (3) **cabine du conducteur** ; (4) **levier à reconstruire** (§6) ; (5) **objets plus lisibles et casiers avec zoom** (§6, §12). Une ligne par chantier dans `docs/en-cours.md`.
 
 ### Avant le premier test public (décidé le 5 décembre)
 - **Hall de gare et un serveur réservé par partie** (§2, « Hall et serveurs de partie »), avec train d'équipe et train solo. Le premier test entre amis peut se faire sans.
@@ -377,6 +403,9 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 - **Bonus « ré-attelage »** (ramener le wagon B et l'atteler) — techniquement lourd avec un train fixe.
 - Annulation du départ par vote (si les tests montrent le besoin).
 - **Fin alternative par radio** (faire freiner le train qui arrive, le rejoindre à pied).
+- **Jeu traduit dans la langue de chaque joueur** (demande de Valentin, 8 décembre) : voir §13, « Langue », ce qui existe et ce qui manque.
+- **Animation du départ** (demande de Valentin, 8 décembre) : quand un joueur tire le levier (« release brake »), on voit son personnage **tirer vraiment** dessus. Animation jouée chez les joueurs quand le serveur valide le geste ; phase 8 ou 9.
+- **Sièges arrachés pendant la partie** : chaque saut du monstre arrache un siège de plus (§12, « Train grandes lignes ») ; pas en première version.
 - **Extérieur d'Abderrahim** : grand terrain de nuit, station BRUME-SUR-RAIL, entités du dehors, ressources (chapitre ou événement).
 - Mode où un joueur incarne le monstre (asymétrique).
 
@@ -420,9 +449,69 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 - **Assets provisoires** : les phases 1 à 5 utilisent des formes simples (blocs, silhouette du monstre). Les assets définitifs les remplacent ensuite **sans bloquer le développement**, à condition de respecter les dimensions du jeu.
 
 ### Dimensions à respecter
-- Wagon : **64 × 16 studs** ; plancher à 3,5 studs ; écart entre les wagons sur le pont : **100 studs**. Échelle conservée le 5 décembre (« le train fait métro, pas assez large ») : on **élargit l'allée** au lieu du wagon.
-- **Allée intérieure : au moins 10 studs**, **sans barres verticales** (décidé le 5 décembre ; elles réduisaient l'allée à 7,6 studs alors qu'un avatar peut faire 4,6 studs de large, et elles font « métro »). Mains courantes au-dessus des bancs conservées.
-- Repères d'échelle : un avatar standard mesure environ 5 studs de haut (les grands avatars ~6,7) ; Roblox compte 1 stud ≈ 28 cm. Le style « métro » vient surtout des proportions (wagon 4 fois plus long que large) et des doubles portes coulissantes : piste pour l'habillage (phase 9) : codes du **train de nuit** (portes aux extrémités, couloir latéral, compartiments, toit arrondi).
+- Wagon : ~~**64 × 16 studs**~~ **64 × 24 studs depuis le 8 décembre** (voir « Train grandes lignes » ci-dessous) ; plancher à 3,5 studs ; écart entre les wagons sur le pont : **100 studs**. ~~Échelle conservée le 5 décembre (« le train fait métro, pas assez large ») : on élargit l'allée au lieu du wagon.~~ **Remplacé le 8 décembre** : on élargit le wagon.
+- **Allée intérieure : au moins 10 studs**, **sans barres verticales** (décidé le 5 décembre ; elles réduisaient l'allée à 7,6 studs alors qu'un avatar peut faire 4,6 studs de large, et elles font « métro »). ~~Mains courantes au-dessus des bancs conservées.~~ Les bancs et leurs mains courantes disparaissent avec l'intérieur « grandes lignes » (8 décembre).
+- Repères d'échelle : un avatar standard mesure environ 5 studs de haut (les grands avatars ~6,7) ; Roblox compte 1 stud ≈ 28 cm. Le style « métro » vient surtout des proportions (wagon 4 fois plus long que large) et des doubles portes coulissantes. ~~Piste pour l'habillage (phase 9) : codes du train de nuit (portes aux extrémités, couloir latéral, compartiments, toit arrondi).~~ **Remplacé le 8 décembre** par l'intérieur « grandes lignes » à allée centrale.
+
+### Train grandes lignes (décidé le 8 décembre, demande de Valentin, validé par Abderrahim) — à construire avant le test ★
+Références : [`assets/references/coach-interior-reference.webp`](../assets/references/coach-interior-reference.webp) (intérieur) et [`assets/references/driver-cab-reference.webp`](../assets/references/driver-cab-reference.webp) (cabine).
+
+**Mesures avant travaux** (Studio, 8 décembre) : wagon de 64 × 16 studs, 15 studs à l'intérieur, 11 studs du plancher au plafond ; 8 banquettes de 9 studs le long des parois (40 parts par wagon) ; 10 fenêtres de 6 × 5, bas de la vitre à 3,7 studs du plancher ; 2 portes par côté, à 16 studs de chaque bout ; train de la gare : 541 parts (carte : 878).
+
+**Largeur**
+- **Sièges en 2 + 2** de part et d'autre d'une **allée centrale de 10 studs** (la règle du 5 décembre est respectée) : 2 paires de 6,5 studs (accoudoirs compris), soit **24 studs** de large (16 auparavant). Option écartée : 22 studs avec une allée de 8 (le porteur de la batterie bloque à moitié l'allée).
+- **Élargi seulement du côté nature (−Z)** : la face côté quai ne bouge pas, donc le quai, ses limites, le passage fermé entre les wagons et les portes côté quai restent intacts. Les voies de la gare (rails à ±3,5) et le soufflet se décalent avec le train. Côté nature, près du train, seuls une branche d'arbre et un émetteur de brume sont à vérifier (relevé du 8 décembre).
+- **Exception à « préserver intégralement les wagons »** (`CLAUDE.md` §4), comme le 5 décembre : **sauvegarde avant**, puis **nouvelle signature** de la carte.
+
+**Intérieur jouable**
+- Sièges à **dossiers hauts avec appui-tête**, **tablettes**, **porte-bagages** au-dessus des fenêtres, comme sur la photo.
+- **Rangées espacées de 4,5 studs** (environ 2,5 studs pour les jambes : un joueur se glisse entre deux rangées) : environ **10 rangées par wagon**, moins dans le A (cabine).
+- **Rien devant les portes** : 3 studs libres de chaque côté (portes et emplacements de replacement).
+- **Dossiers de 4,2 studs au plus.** Le monstre voit un joueur s'il voit **sa tête ou le centre de son corps** (code relu le 8 décembre ; seuls les personnages, les objets portés et les vitres laissent passer son regard). Un joueur debout a la tête vers 4,5 à 5 studs : des dossiers de cette hauteur ne le cachent presque jamais. **Aucune exception dans le code** ; à vérifier par des tirs de rayons, comme pour les abris.
+- **Au quai, tous les sièges sont intacts** (décor de l'intro, joueurs assis).
+- **Sur le pont, l'atterrissage du monstre a arraché une partie des sièges** (copies des wagons, décidé à chaque partie par le serveur), pour que les sièges ne gênent jamais le jeu :
+  - **toujours arrachés** : autour de chaque poste de réparation, des casiers et des emplacements de la batterie ; devant **au moins une fenêtre sur deux** (sinon impossible de poser les planches : une invite porte à 7 studs, mesuré, et un joueur au milieu de l'allée est à environ 11,5 studs de la vitre) ;
+  - **2 à 4 sièges de plus tirés au hasard** par wagon : le wagon change d'une partie à l'autre ;
+  - **les débris ne bloquent jamais** (sièges couchés, mousses, morceaux de cadre : sans collision, ou bas et franchissables) ; **l'allée de 10 studs reste toujours libre** ;
+  - **les places assises de l'intro restent intactes** (les joueurs y apparaissent après la téléportation) ;
+  - habillage (phase 9) : le **toit enfoncé** au-dessus des sièges arrachés raconte l'atterrissage.
+- **Parts** : d'abord en **blocs simples** (3 parts par paire : assise, dossier, tablette), environ 20 paires par wagon plus les porte-bagages, soit environ 30 parts de plus par wagon que les banquettes ; à peu près autant sur le pont (un siège arraché devient 1 ou 2 débris). **Modèles 3D Blender en phase 9** (une paire en un seul MeshPart, moins de 1 500 triangles), quand le chargement des modèles importés chez tous les collaborateurs sera réglé.
+- **À recaler** : portes côté nature (8 studs plus loin), emplacements de replacement des portes, postes de réparation et emplacements des objets, perches du monstre (toit plus large ; il doit toujours enjamber le wagon), zone qui détecte les joueurs à bord, murs invisibles sous les wagons (quai et pont), places assises de l'intro, tests unitaires qui supposent un wagon de 64 × 16.
+
+**Cabine du conducteur** (avant du wagon A, à la place de la paroi « ISSUE CONDAMNÉE »)
+- D'après la photo : **pupitre** de toute la largeur, **5 à 6 cadrans ronds**, **voyants de couleur**, rangées d'**interrupteurs**, fenêtres sur le côté et **pare-brise** sur la brume et la voie ; cloison avec une **ouverture sans porte**. Le panneau « ATTENTION AU GABARIT » de la photo devient **« MIND THE CLEARANCE »**.
+- Le **gros levier** (§6, « Levier du conducteur ») : on garde la structure de la photo (levier chromé en bas à droite du pupitre), **nettement agrandi** : environ 4 studs, poignée d'environ 1,2 stud, visible depuis l'allée par l'ouverture.
+- La cabine **entoure ce qui est déjà à l'avant du wagon A** : tableau de bord et ses voyants, carnet du conducteur, horloge, frein final et manivelle (entre 28 et 31 studs du centre du wagon).
+- **Le monstre ne regarde pas par le pare-brise** (règle M10 : seulement les 10 fenêtres latérales).
+- Environ 40 parts.
+
+**Lisibilité des objets** (mesuré le 8 décembre)
+
+| Objet | Avant | Décidé |
+|---|---|---|
+| Touches du clavier des casiers | 0,26 stud | 0,6 stud + zoom de la caméra (§6) |
+| Écran du code | 1 × 0,3 | 2 × 0,6 |
+| Fusible | 0,5 × 1,3 | environ 0,8 × 2 |
+| Manivelle et pièces du levier | 0,3 d'épaisseur | 0,6 d'épaisseur au moins |
+| Carnet de bord | 1,4 × 1,0, à plat | ×1,5, debout sur un support |
+| Casier à code | 1,6 × 5 | 2,2 × 6 |
+| Batterie (2 × 1,5 × 1,3), planche (5 × 1) | — | sans changement |
+
+Et un **contour lumineux** (`Highlight`) sur **l'objet utilisable le plus proche seulement** : un seul contour, déplacé par le client. Les fiches des assets Blender (`assets/objects/`) suivent ces dimensions.
+
+### Cohérence « train » (proposé le 8 décembre, demande de Valentin ; classement validé par Abderrahim)
+Pour que chaque mécanique ressemble à un vrai objet de train :
+
+| Élément | Quand |
+|---|---|
+| Cabine et levier ; pièces cachées dans les porte-bagages et sous les sièges ; carnet de bord et fiche de dépannage comme indices ; armoire électrique (habillage du tableau des fusibles) | **Avant le test ★** (vient avec les chantiers du 8 décembre) |
+| Signal qui passe au rouge à l'approche du train (sans chiffres) | Avant le test ★ **seulement s'il est simple à faire**, sinon phase 9 |
+| Toit qui s'enfonce et lumières qui sautent à l'atterrissage du monstre, soufflet déchiré | Cinématique d'intro (phase 6, après le test ★) |
+| Phare du train et rails qui vibrent | Le phare est déjà prévu (§13) ; les rails qui vibrent en phase 8 (son) ou 9 |
+| Robinet de frein avec sifflement d'air, sons ferroviaires | Phase 8 (son) |
+| Caténaires sur le pont (servant aussi d'abris), câbles, vide en dessous | Phase 9 |
+| Interface façon gare (tableau à palettes, horloge, billets compostés) | Phase 9 |
+| Compagnie ferroviaire fictive (nom et logo) | Nom à choisir tôt (vérifier qu'il n'existe pas déjà), logo en phase 9 |
 - **Monstre** : doit **enjamber un wagon** et **frapper sur toute la voie entre les deux wagons** ; il doit avoir un **squelette (rig)** pour être animé.
 
 ### Budget de taille (fluidité sur mobile, réglable)
@@ -465,6 +554,10 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 - **Langue source : l'anglais**, avec la **traduction automatique de Roblox** pour les autres langues, dont le français (Proposé : qualité à vérifier).
 - Environ **98 textes** dans la carte et l'interface (compté le 5 décembre), plus ceux qu'écrivent les scripts : panneaux → « Décor et ambiance », affichages et annonces → « Systèmes de jeu ».
 - Les exemples de textes en français dans ce document (sous-titres, radio) sont des intentions, à écrire en anglais dans le jeu.
+- **Vérifié le 8 décembre** (demande de Valentin : un jeu traduit dans la langue de chaque joueur ; **Plus tard**, §10) :
+  - **Prêt à être capturé** : sur 324 éléments d'interface, seuls 2 n'ont pas `AutoLocalize` (des outils internes de Studio) ; les textes créés par les scripts l'ont aussi par défaut. La capture automatique ne prend que ces textes, et un texte peut mettre plusieurs jours à apparaître ([doc Roblox](https://create.roblox.com/docs/production/localization/automatic-translations)).
+  - **Manque** : aucune table de traduction dans la place et aucun script ne passe par le traducteur de Roblox. Les **52 textes construits avec des valeurs** (`"LOCKER %d"`, `"Holding: %s"`, carnet `"locker %d, code %s"`…) seront mal traduits (une entrée par valeur) : il faudra des **clés avec `Translator:FormatByKey`**, ou l'outil de traduction des textes dynamiques ([doc Roblox](https://create.roblox.com/docs/production/localization/auto-translate-dynamic-content)).
+  - **Non vérifiable par l'assistant** : la page **Localization** du jeu sur le Creator Hub (langue source anglaise, capture automatique, affichage des traductions). **À faire par un chef.**
 
 ### Communication entre joueurs
 - **Chat vocal de proximité** de Roblox activé pour les joueurs qui y ont droit (conditions d'âge et d'éligibilité à vérifier dans la documentation Roblox). Plus tard, le monstre pourra **entendre les voix**.
