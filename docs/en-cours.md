@@ -35,7 +35,7 @@ Décidé le 7 décembre 2026 (Valentin et Abderrahim, « Direction du projet »)
 | 4 | **Levier à reconstruire** (option L2) : remplace la panne « Frein bloqué », 2 ou 3 pièces dans le wagon B, réarmement, tirer 3 s | §6 « Levier du conducteur », §8 | Systèmes de jeu (Opus, élevé) |
 | 5 | **Objets plus lisibles et casiers avec zoom de la caméra** (option K1), contour sur l'objet le plus proche ; fiches des assets Blender mises à jour | §6 « Casiers à code », §12 « Lisibilité des objets » | Systèmes de jeu (Opus, moyen) ; Décor pour les assets |
 
-**Plus tard** (noté, pas à construire) : jeu traduit dans la langue de chaque joueur (page Localization du Creator Hub à vérifier par un chef ; clés pour les 52 textes construits avec des valeurs), animation du joueur qui tire le levier, sièges arrachés pendant la partie, habillage « cohérence train » (`docs/conception.md` §12).
+**Plus tard** (noté, pas à construire) : jeu traduit dans la langue de chaque joueur (page Localization vérifiée le 9 déc. : langue source English, capture activée ; reste les clés pour les 52 textes construits avec des valeurs), animation du joueur qui tire le levier, sièges arrachés pendant la partie, habillage « cohérence train » (`docs/conception.md` §12).
 
 ## Problèmes connus à traiter
 
