@@ -86,3 +86,10 @@ Plan `docs/superpowers/plans/2026-12-08-v03-1-2a-elargissement.md` validé par A
 - **D4** : siège arraché rangé dans **`ReplicatedStorage.Assets.environment.seat-torn`**.
 - **D5** : sangles et manchons retirés avec les mains courantes.
 - Exception à « préserver intégralement les wagons » appliquée : sauvegarde `Backups.V0_3_Elargissement_avant`, **nouvelle signature de la carte : 840 parts, 22 lumières** (train 480) ; pont 294 parts inchangé. Coordonnées pour « Systèmes de jeu » (1-2b) : `docs/superpowers/plans/2026-12-08-v03-1-2a-coordonnees.md`. **Signature à reporter dans `CLAUDE.md` §4 et `docs/reference-technique.md` §7 par « Direction du projet ».**
+
+## 9 décembre 2026 (Abderrahim, « Direction du projet »)
+
+- **Report des décisions de la cinématique d'intro** (validées par Abderrahim le 8 décembre dans « Cinématiques ») dans `docs/conception.md` §3 et §11 : coups sur le toit du wagon A vers le wagon B (question 6 résolue) ; téléportation dans le même serveur pour l'instant, noir du tunnel conçu comme point de coupure pour la phase 9 bis (question 1 en partie résolue) ; monstre qui court vers le wagon A ; version courte quand tous les joueurs du train l'ont vue ; côté serveur par « Systèmes de jeu », côté joueur par « Cinématiques » ; construction après le test réel ★.
+- **Nouvelle décision en attente** (`CLAUDE.md` §14, `docs/conception.md` §11 question 9) : retenir « a vu l'intro » sur un serveur neuf (DataStore recommandé par Abderrahim, ou information du hall), avec la phase 9 bis.
+- **Points à confirmer du 7 décembre** (`docs/conception.md` §7) **confirmés par Abderrahim** : en solo, 2 chutes seulement ; le recalcul de l'agressivité exclut les morts.
+- Référence technique §7 mise à jour d'après Studio (scripts, tests, 16 sauvegardes).

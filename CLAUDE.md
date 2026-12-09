@@ -123,5 +123,6 @@ Français, tutoiement, ton direct, clair et structuré. Pas d'explication techni
 
 ### Décisions en attente
 1. Activation de Rojo et source de vérité des scripts.
-2. Questions ouvertes de `docs/conception.md` §11 (histoire, nom du monstre, sens des coups sur le toit, noms des gares, taille des avatars, faisabilité de la téléportation devenue changement de serveur).
+2. Questions ouvertes de `docs/conception.md` §11 (histoire, nom du monstre, noms des gares, taille des avatars, faisabilité de la téléportation devenue changement de serveur ; le sens des coups sur le toit est tranché depuis le 8 décembre).
 3. Place de la phase 9 bis « Hall et serveurs de partie » dans le plan V0.3.
+4. Avec la phase 9 bis : comment retenir qu'un joueur « a vu l'intro » sur un serveur neuf (sauvegarde DataStore, recommandée par Abderrahim, ou information envoyée par le hall) ; `docs/conception.md` §11, question 9.
