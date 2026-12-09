@@ -28,8 +28,9 @@ ServerScriptService
    ├─ DoorService            (autorité serveur sur les portes)
    ├─ DebugBridge            (pont de test, Studio uniquement)
    ├─ PassengerService       (V0.3 ph. 1 : autorité serveur sur « qui est à bord » du wagon B)
+   ├─ QuayService            (7 déc. : limites du quai, retour automatique sur le quai)
    ├─ MatchService           (V0.3 ph. 1 : machine serveur de la partie, Quai → Intro → Survie → Fin → Retour)
-   ├─ BridgeService          (V0.3 ph. 3 : copies des deux wagons du train posées sur le pont)
+   ├─ BridgeService          (V0.3 ph. 3 : copies des deux wagons du train posées sur le pont ; 9 déc., chantier 1-2b : copies centrées en z = 0, sièges arrachés)
    ├─ PropFactory            (V0.3 ph. 3 : objets de la partie en formes simples)
    ├─ RepairService          (V0.3 ph. 3 : pannes, indices, réparations, comptes à rebours, victoire)
    ├─ CarryService           (V0.3 ph. 3 : objets portés, lampes ; crée la RemoteEvent PlayerAction : Drop, ToggleLamp, Sprint)
@@ -45,6 +46,7 @@ ReplicatedStorage.Shared
 ├─ DoorVisuals               (animation visuelle côté client)
 ├─ BoardingRules             (V0.3 ph. 1 : règles pures du départ, testables)
 ├─ MatchDefinitions          (V0.3 ph. 1 : réglages du quai et de la partie, dont SoloWhenAlone)
+├─ QuayRules                 (7 déc. : règles pures des limites du quai)
 ├─ RepairRules               (V0.3 ph. 3 : règles pures de la réparation)
 ├─ RepairDefinitions         (V0.3 ph. 3 : réglages de la réparation)
 ├─ RepairDisplay             (V0.3 ph. 3 : calculs purs de l'affichage)
@@ -54,6 +56,8 @@ ReplicatedStorage.Shared
 ├─ MonsterPose               (V0.3 ph. 4 : pose calculée depuis l'attribut JSON « Monster », partagée serveur/client)
 ├─ MonsterCues               (V0.3 ph. 4 : logique pure des signaux côté client)
 ├─ MonsterRig                (V0.3 ph. 4 : squelette pur de la silhouette provisoire)
+├─ MonsterSounds             (7 déc., M4 : sons du monstre, lus par MonsterClient)
+├─ SeatTearRules             (9 déc., chantier 1-2b : règles pures des sièges arrachés sur le pont)
 ├─ LifeDefinitions           (V0.3 ph. 5 : réglages de la mort)
 ├─ LifeRules                 (V0.3 ph. 5 : règles pures de la mort)
 └─ LifeDisplay               (V0.3 ph. 5 : calculs purs de l'affichage de la mort)
@@ -67,17 +71,17 @@ StarterPlayer.StarterPlayerScripts
 ├─ MonsterClient             (V0.3 ph. 4 : affichage seul du monstre)
 └─ LifeClient                (V0.3 ph. 5 : affichage seul de la mort, spectateur)
 ServerStorage
-├─ UnitTest                  (RunUnitTest, MonsterTestWorld, LifeTestWorld, Cases : 30 fichiers *_Test ; 33 scripts)
-└─ Backups                   (9 sauvegardes, voir ci-dessous)
+├─ UnitTest                  (RunUnitTest, MonsterTestWorld, LifeTestWorld, Cases : 35 fichiers *_Test, dont Quay_Test, PropFactory_Test, WagonDecor_Test, SeatTearRules_Test, WagonLayout_Test ; 368 tests le 9 déc.)
+└─ Backups                   (16 sauvegardes, voir ci-dessous)
 Workspace
 ├─ Map                       (840 parts, 22 lumières)
-├─ Pont                      (V0.3 ph. 2 : 270 parts, Atomic)
-├─ Provisoire                (SpawnQuai, PontProvisoire, ArriveePont ; 7 parts)
-└─ Baseplate, Part           (restes de tests, problème connu n° 2)
+├─ Pont                      (V0.3 ph. 2 : 294 parts avec les abris, tablier de 40 studs depuis le 8 déc. ; Atomic)
+└─ Provisoire                (SpawnQuai, PontProvisoire, ArriveePont ; 7 parts)
+ReplicatedStorage.Assets     (assets importés ; environment/seat-torn depuis le 8 déc.)
 ```
-Arborescence relevée dans Studio (version en ligne, lecture seule) le **7 décembre**, après la phase 5 de la V0.3. Aucune RemoteEvent n'existe en mode Édition : `PlayerAction` est créée au démarrage par `CarryService`. Rien dans `StarterGui` ni `ReplicatedFirst` (interfaces créées par les clients).
+Arborescence relevée dans Studio (version en ligne, lecture seule) le **9 décembre**, après le chantier 1-2b (construit, pas encore validé ; relevé précédent : 7 décembre). `Baseplate` et `Workspace.Part` ont été supprimées le 7 décembre (copies dans `Backups.V0_3_Quai_avant`). Aucune RemoteEvent n'existe en mode Édition : `PlayerAction` est créée au démarrage par `CarryService`. Rien dans `StarterGui` ni `ReplicatedFirst` (interfaces créées par les clients).
 
-**Sauvegardes** (`ServerStorage.Backups`, relevées le 7 décembre) : `V0_1`, `V0_1_1` (carte, scripts, Lighting), `V0_2_Phase1`, `V0_2_Phase2`, `V0_3_Phase1_avant` (scripts), `V0_3_Wagons` (intérieur des deux wagons), `V0_3_Phase3_avant` (27 scripts), `V0_3_Phase4_avant` (46 scripts), `V0_3_Phase5_avant` (66 scripts).
+**Sauvegardes** (`ServerStorage.Backups`, relevées le 9 décembre, 16) : `V0_1`, `V0_1_1` (carte, scripts, Lighting), `V0_2_Phase1`, `V0_2_Phase2`, `V0_3_Phase1_avant` (scripts), `V0_3_Wagons` (intérieur des deux wagons), `V0_3_Phase3_avant` (27 scripts), `V0_3_Phase4_avant` (46 scripts), `V0_3_Phase5_avant` (66 scripts) ; depuis le 7 décembre : `V0_3_Abris_avant`, `V0_3_Sons_avant`, `V0_3_Quai_avant`, `V0_3_Corrections_avant`, `V0_3_Mineurs_avant`, `V0_3_Elargissement_avant`, `V0_3_Recalage_avant`.
 
 ### Avancement de la V0.2 « Le premier voyage du train »
 | Phase | Contenu | État |
