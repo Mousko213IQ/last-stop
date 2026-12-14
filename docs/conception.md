@@ -217,7 +217,11 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 **Fusibles** (décidé le 5 décembre) : **2 emplacements morts** par défaut, 4 couleurs, chaque couleur a aussi **un symbole** (●▲■◆) pour les joueurs daltoniens ; la boîte du B contient les 2 bons fusibles et **3 leurres**. Un fusible compte comme un objet porté ; un mauvais fusible est refusé et reste en main.
 
 **Casiers à code** (décidé le 5 décembre) : **clavier à 10 touches** (utilisable au doigt sur mobile), **code à 3 chiffres** ; le code saisi s'efface après 3 chiffres faux, sans blocage.
-**Lisibilité des casiers** (décidé le 8 décembre, option K1) : les touches mesurent aujourd'hui **0,26 stud** (le clavier entier tient dans 1 × 1,3 stud), illisibles sur PC et inutilisables au doigt sur mobile. En interagissant avec le casier, la **caméra zoome sur son clavier** ; touches agrandies à **0,6 stud** (clavier d'environ 2,2 × 2,8), écran du code de 1 × 0,3 à **2 × 0,6**, casier de 1,6 × 5 à **2,2 × 6** (comme le casier du conducteur). Les touches restent des objets 3D contrôlés par le serveur : **aucune action réseau nouvelle**, et les coéquipiers voient le code tapé. Écarté pour l'instant : un clavier de chiffres à l'écran, façon cadenas de la bibliothèque de DOORS (code à 5 chiffres réuni à partir de livres, [wiki](https://doors-game.fandom.com/wiki/The_Library) ; la saisie dans une fenêtre à l'écran n'est pas confirmée par les pages lues, source faible), car il demanderait une action `EnterCode` dans `PlayerAction` (`CLAUDE.md` §4). À reconsidérer si le zoom ne suffit pas au test ★.
+**Lisibilité des casiers** (option K1 décidée le 8 décembre, **remplacée le 14 décembre par l'option K2**, demande de Valentin après son test, validée par Abderrahim) : les touches 3D mesurent **0,26 stud** (clavier de 1 × 1,3), illisibles sur PC et inutilisables au doigt sur mobile. **K2 : clavier à l'écran, façon DOORS** (cadenas de la bibliothèque, porte 50, décrit par Valentin qui y a joué ; les pages du wiki ne décrivent pas la saisie, [Locks](https://doors-game.fandom.com/wiki/Locks) : source faible) :
+- en utilisant le casier (invite à 7 studs), une **fenêtre s'ouvre par-dessus le jeu** : **10 grosses touches** utilisables au doigt, **l'écran du code en grand**, une touche pour fermer. Le wagon reste visible derrière : **le joueur reste exposé** pendant qu'il tape (c'est la tension de DOORS) ;
+- la fenêtre se ferme si le joueur s'éloigne à plus de 7 studs, tombe à terre, est frappé, ou quand le casier s'ouvre ;
+- chaque touche envoie **un chiffre** au serveur par une nouvelle action **`EnterCode`** de `PlayerAction` (**validée par Abderrahim le 14 décembre**, `CLAUDE.md` §4). Le serveur vérifie : joueur vivant, à 7 studs au plus du casier, casier fermé, chiffre de 0 à 9, **au plus 4 chiffres par seconde**. Règles inchangées : code à 3 chiffres, effacé après 3 chiffres faux, sans blocage. Essayer les 1 000 codes à cette vitesse prend environ 12 minutes, plus qu'une partie ;
+- les coéquipiers voient les chiffres tapés sur **l'écran 3D du casier** (recopié par le serveur), agrandi de 1 × 0,3 à **2 × 0,6** ; casier agrandi de 1,6 × 5 à **2,2 × 6** (comme le casier du conducteur). Le clavier 3D reste un décor. **Abandonnés** : le zoom de la caméra et les touches 3D de 0,6 stud de K1. Textes en anglais.
 
 **Variété à chaque partie** : 1 ou 2 pannes tirées selon le nombre de joueurs, plus le levier à reconstruire (§8, depuis le 8 décembre) ; couleurs des fusibles et code du casier tirés au hasard ; objets placés sur des emplacements aléatoires du wagon B ; ordre des réparations libre.
 
@@ -385,7 +389,7 @@ Un pont, deux wagons, un monstre au comportement simple (saute de toit en toit, 
 Trois mécanismes de mort à construire (à terre, défibrillateur, spectateur) : à prévoir dans le planning.
 Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 **État au 7 décembre** : quai, pont, réparations, monstre et mort construits et validés (phases 1 à 5 de la V0.3), en formes simples ; cinématiques d'intro et de fin encore provisoires (fondu au noir). **Avant le test réel ★**, deux compléments décidés en phase 4 restent à faire par le « Décor » : les **vrais sons du monstre** (M4) et les **abris du pont** (M11, §4).
-**Ajouté le 8 décembre** (demande de Valentin, validé par Abderrahim), **avant le test réel ★**, dans cet ordre, après la fin du protocole de test en cours : (1 et 2) **wagons élargis à 24 studs et intérieur « grandes lignes »**, **pont à 40 studs** (§4, §12) ; (3) **cabine du conducteur** ; (4) **levier à reconstruire** (§6) ; (5) **objets plus lisibles et casiers avec zoom** (§6, §12). Une ligne par chantier dans `docs/en-cours.md`.
+**Ajouté le 8 décembre** (demande de Valentin, validé par Abderrahim), **avant le test réel ★**, dans cet ordre, après la fin du protocole de test en cours : (1 et 2) **wagons élargis à 24 studs et intérieur « grandes lignes »**, **pont à 40 studs** (§4, §12) ; (3) **cabine du conducteur** ; (4) **levier à reconstruire** (§6) ; (5) **objets plus lisibles et casiers avec clavier à l'écran** (option K2 depuis le 14 décembre ; §6, §12). Une ligne par chantier dans `docs/en-cours.md`.
 
 ### Avant le premier test public (décidé le 5 décembre)
 - **Hall de gare et un serveur réservé par partie** (§2, « Hall et serveurs de partie »), avec train d'équipe et train solo. Le premier test entre amis peut se faire sans.
@@ -491,7 +495,7 @@ Références : [`assets/references/coach-interior-reference.webp`](../assets/ref
 
 | Objet | Avant | Décidé |
 |---|---|---|
-| Touches du clavier des casiers | 0,26 stud | 0,6 stud + zoom de la caméra (§6) |
+| Touches du clavier des casiers | 0,26 stud | clavier à l'écran (option K2, §6) ; le clavier 3D reste un décor |
 | Écran du code | 1 × 0,3 | 2 × 0,6 |
 | Fusible | 0,5 × 1,3 | environ 0,8 × 2 |
 | Manivelle et pièces du levier | 0,3 d'épaisseur | 0,6 d'épaisseur au moins |
