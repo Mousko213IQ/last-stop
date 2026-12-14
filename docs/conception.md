@@ -211,6 +211,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
   - la **bielle** sous un siège ou dans un porte-bagages, place tirée au hasard ;
   - à 4-6 joueurs, une **goupille** dans un porte-bagages.
 - **Indice** : les **silhouettes des pièces manquantes** sur le levier, et le **carnet de bord** (code du casier).
+  - **Pas d'indice de place pour la bielle** (décidé le 14 décembre, option B2 choisie par Abderrahim, après le retour de Valentin : « la bielle est dure à trouver », le carnet ne donnant que le casier de la poignée) : les pièces brillent en ambre (chantier 4) et le contour sur l'objet le plus proche (chantier 5) doivent suffire. **Avec l'option B4** (même jour) : **reflet à la lampe** : les pièces du levier **brillent nettement quand le faisceau d'une lampe les touche** (reflet métallique) et restent discrètes sinon. Chercher la bielle oblige donc à allumer sa lampe, qui attire le regard du monstre (M6) : une recherche risquée, sans indice gratuit. Effet calculé chez chaque joueur (pièce dans le cône de sa lampe), aucune action réseau ; chantier 5. Écartés : la zone de la bielle dans le carnet (B1, solution de repli si la bielle reste introuvable au test ★), sa place exacte (B3).
 - **Reconstruction** : poser chaque pièce (maintien court, seul) ; puis **réarmer** le levier (maintien long et **très bruyant**, jusqu'à 2 joueurs : l'ancienne manivelle, moment de tension avec le monstre) ; enfin **tirer le levier 3 s** (anti-troll, seul), puis le départ chiffré de 18 s.
 - **Pannes tirées** : il n'en reste que deux, **fusibles** et **batterie** (§8). Limite connue : à 4-6 joueurs, les deux sont toujours tirées ; la variété vient alors des emplacements des pièces, jusqu'à l'ajout de nouvelles pannes.
 - **Aucune RemoteEvent ni action nouvelle** : tout passe par les invites existantes, contrôlées par le serveur.
@@ -238,6 +239,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 
 ### Transport des objets (Validé)
 **Un seul objet porté à la fois** (simple à comprendre et à programmer, multiplie les traversées). La lampe n'en fait pas partie (voir ci-dessous).
+**Barre d'objets** (décidé le 14 décembre, demande de Valentin, option I1 choisie par Abderrahim) : en bas de l'écran, **2 cases** : l'**objet tenu** (icône et nom, « G : drop » sur PC) et la **lampe** (allumée ou éteinte, « F » sur PC) ; sur mobile, les boutons existants. **La règle d'un seul objet ne change pas.** Écartés : un vrai inventaire à plusieurs objets, façon DOORS (moins de traversées, donc moins de tension) ; rien du tout. À construire au chantier 7, dans le même style que les repères « à terre » (§7).
 **Lâcher la batterie** : elle ne se casse pas, mais fait un **grand BANG qui attire le monstre** (cohérent avec son ouïe, §5). Inspiré de R.E.P.O., où les objets lourds et fragiles transforment la panique en chaos drôle et tendu.
 
 ### Lampes (Validé)

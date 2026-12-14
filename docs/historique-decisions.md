@@ -111,3 +111,9 @@ Plan `docs/superpowers/plans/2026-12-08-v03-1-2a-elargissement.md` validé par A
 ## 14 décembre 2026 (Abderrahim, « Systèmes de jeu », chantier 4)
 
 - **Chantier 4 (levier du conducteur, option L2) validé** par Abderrahim après la recette solo de Valentin (A1 à A26 réussis, Ctrl+S version 131). Retours corrigés avant validation : objet porté visible en vue à la première personne (`Settings.HoldOffset`), pièces au bord des porte-bagages, bielle posée sur la tranche, pièces du levier en ambre lumineux (`Lever.PieceLook`, couleur des silhouettes). Restent hors chantier : protocoles 2 joueurs, 4 à 6 joueurs et mobile (après le chantier 5), mains sur le levier (chantier 7), wagons du pont 2,2 studs au-dessus des rails (proposé au chantier 6), durée de partie solo de 3 min (à revoir par « Direction »).
+
+## 14 décembre 2026, soir (Abderrahim, « Direction du projet »)
+
+- **Retours de Valentin après le chantier 4 rangés** : bug du regard de l'entité → chantier 5 ; wagons du pont 2,2 studs au-dessus des rails → chantier 6 ; lampe qui éclaire davantage le sol → chantier 5 (valeurs) ; alarme rouge → déjà décidée (G1, chantier 6) ; durée d'une partie → plus tard, sur une vraie partie.
+- **Bielle : pas d'indice de place (option B2), avec un reflet à la lampe (option B4)** : les pièces du levier brillent dans le faisceau d'une lampe, ce qui oblige à l'allumer (et attire le monstre) ; chantier 5 ; repli sur la zone dans le carnet (B1) si elle reste introuvable au test ★ (`docs/conception.md` §6).
+- **Barre d'objets (option I1)** : 2 cases en bas de l'écran (objet tenu, lampe), règle d'un seul objet inchangée ; chantier 7 (`docs/conception.md` §6).
