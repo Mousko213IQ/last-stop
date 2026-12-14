@@ -93,3 +93,12 @@ Plan `docs/superpowers/plans/2026-12-08-v03-1-2a-elargissement.md` validé par A
 - **Nouvelle décision en attente** (`CLAUDE.md` §14, `docs/conception.md` §11 question 9) : retenir « a vu l'intro » sur un serveur neuf (DataStore recommandé par Abderrahim, ou information du hall), avec la phase 9 bis.
 - **Points à confirmer du 7 décembre** (`docs/conception.md` §7) **confirmés par Abderrahim** : en solo, 2 chutes seulement ; le recalcul de l'agressivité exclut les morts.
 - Référence technique §7 mise à jour d'après Studio (scripts, tests, 16 sauvegardes).
+
+## 14 décembre 2026 (Abderrahim, « Direction du projet »)
+
+- **Chantier 1-2b validé** par Abderrahim après sa partie solo à vitesse réelle, avec les **corrections du 14 décembre** (zone « à bord », toit et auvent, monstre posé sur le toit, saut de 1,4 s, regard tourné vers le bruit, transition des poses, volumes des pas et du BOOM). Choix du chantier reportés dans `docs/conception.md` §4, §5 et §12 : au moins 3 fenêtres libres par côté, emprise de 1,5 stud autour des postes, places assises de l'intro, copies centrées sur z = 0, balayage à 130 studs et ses limites.
+- **Sons du monstre (M4) validés** (écoute au casque pendant la même partie).
+- **Sous-titres des bruits désactivés par défaut** (demande de Valentin, construite le 14 décembre, validée par Abderrahim) : ils deviennent une option d'accessibilité (`docs/conception.md` §5).
+- **Reste avant le test ★** : protocole à 2 joueurs et sur mobile, en une fois après le chantier 5.
+- **Chantier 4 (levier) lancé** dans « Systèmes de jeu ».
+- **À décider par « Direction »** (demandes de Valentin après son test du 14 décembre) : passage ouvert entre les deux wagons, lumières tournantes d'alarme, minuteur et vies « à terre » refaits avec battement de cœur, casiers avec chiffres en grand (à concilier avec l'option K1, avant le chantier 5), animation du frein (déjà « plus tard », devient celle du levier).
