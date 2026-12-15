@@ -99,7 +99,7 @@ Français, tutoiement, ton direct, clair et structuré. Pas d'explication techni
 ## 14. Dépôt GitHub et collaboration
 
 - **Dépôt privé** `Mousko213IQ/last-stop` : `CLAUDE.md`, `docs/` (`conception.md`, `reference-technique.md`, `historique-decisions.md`, `en-cours.md`, `prompts-conversations.md`, plans dans `superpowers/plans/`), `assets/`, `README.md`. Clones : Abderrahim `C:\Users\A\Documents\LAST STOP\last-stop` (Windows, Claude Code lancé depuis ce dossier) ; Valentin via GitHub Desktop, `E:\Jeux Roblox\`.
-- **Team Create** pour la carte et les scripts en direct (le `.rbxl` n'est **jamais** dans Git) ; **GitHub** pour l'historique et la documentation. Rojo : plus tard, après choix d'une seule source de vérité pour les scripts.
+- **Team Create** reste la référence pour la carte et les scripts jusqu'au premier test réel ★. GitHub conserve la documentation, les plans et les assets. Le `.rbxl` reste hors de Git. Après ★, réévaluer Rojo selon son utilité pour l'équipe (Abderrahim, 15 décembre 2026).
 
 ### Règles Git
 - **Commit et envoi seulement sur demande** d'un collaborateur.
@@ -122,7 +122,7 @@ Français, tutoiement, ton direct, clair et structuré. Pas d'explication techni
 - Ce fichier et `docs/conception.md` sont la référence commune ; toute décision y est reportée (et datée dans `docs/historique-decisions.md`).
 
 ### Décisions en attente
-1. Activation de Rojo et source de vérité des scripts.
-2. Questions ouvertes de `docs/conception.md` §11 (histoire, nom du monstre, noms des gares, taille des avatars, faisabilité de la téléportation devenue changement de serveur ; le sens des coups sur le toit est tranché depuis le 8 décembre).
+1. Après le test ★, déterminer si Rojo apporterait un gain suffisant pour justifier une migration.
+2. Suivre les questions ouvertes de `docs/conception.md` §11, notamment l'histoire, le nom du monstre et la transition entre serveurs. Valentin pilote la conception visuelle du monstre.
 3. Place de la phase 9 bis « Hall et serveurs de partie » dans le plan V0.3.
-4. Avec la phase 9 bis : comment retenir qu'un joueur « a vu l'intro » sur un serveur neuf (sauvegarde DataStore, recommandée par Abderrahim, ou information envoyée par le hall) ; `docs/conception.md` §11, question 9.
+4. Choisir les noms anglais des gares de Cindervale. La compagnie **GREYSPAN RAIL**, la taille normalisée des avatars et la mémorisation de l'intro sont validées (`docs/conception.md` §1 et §11).
