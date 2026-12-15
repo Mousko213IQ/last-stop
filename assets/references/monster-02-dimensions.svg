@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="980" viewBox="0 0 1320 980">
+<title>LAST STOP — Étude 02, gabarit et trajectoire</title>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#d7e6ed;font-size:19px}.h{font-size:30px;font-weight:bold}.gold{fill:#ffbf59;font-weight:bold}.dim{fill:#9eb9cd;font-size:17px}.wire{stroke:#91afbf;stroke-width:2;fill:none}.point{fill:#ffbf59}.label{font-size:22px;font-weight:bold}</style>
+<rect width="1320" height="980" fill="#0c1826"/>
+<text x="54" y="58" class="h">LAST STOP   /   ÉTUDE 02</text><text x="1260" y="56" text-anchor="end" class="gold">DIMENSIONNEMENT    •    STUDS</text>
+<path stroke="#536779" d="M54 85H1266M54 585H1266M752 110V555"/>
+<text x="54" y="133" class="label">01    Regard à la fenêtre</text>
+<text x="54" y="164" class="dim">Coupe transversale · côté droit · plancher à zéro</text>
+<g transform="translate(330 490) scale(12 -12)">
+<path d="M-20 -5.7H20M0 0V22" stroke="#688196" stroke-width=".12" stroke-dasharray=".45 .4"/>
+<rect x="-12" y="0" width="24" height="11.6" fill="#20354a" stroke="#98b9ce" stroke-width=".14"/>
+<path d="M-12 0H12M-8.5 11.6H8.5" stroke="#d7e6ed" stroke-width=".23"/>
+<path d="M11.5 3.5V8.5" stroke="#5fe4df" stroke-width=".65"/>
+<path d="M7 18.5L19.5 10" stroke="#ffbf59" stroke-width=".14" stroke-dasharray=".4 .36"/>
+<circle cx="7" cy="18.5" r=".42" class="point"/>
+<circle cx="19.5" cy="10" r="2.5" stroke="#a9c5d5" stroke-width=".15" fill="#102336"/>
+<path d="M19.5 10L1.5 3" stroke="#fff" stroke-width=".16"/>
+<circle cx="19.5" cy="10" r=".35" fill="white"/>
+</g>
+<text x="50" y="267" class="gold">Pivot du corps</text><path d="M202 268H404" class="wire"/>
+<text x="487" y="290" class="gold">15,12 en ligne droite</text>
+<text x="609" y="363">Tête Ø 5</text><text x="609" y="389" class="dim">Repère à +10</text>
+<text x="50" y="356">Toit +11,6</text><text x="50" y="494">Plancher 0</text>
+<text x="372" y="391" fill="white">Vitre</text><text x="330" y="519" text-anchor="middle" class="dim">24 de large</text>
+<text x="50" y="550" class="dim">Tablier −5,7</text><text x="512" y="466" class="dim">Trait blanc</text><text x="512" y="489" class="dim">Axe du regard fixe</text>
+<text x="790" y="133" class="label">02    Proportions proposées</text>
+<text x="790" y="189">Tête</text><text x="1260" y="189" text-anchor="end" class="gold">Ø 5</text><text x="790" y="232">Phares</text><text x="1260" y="232" text-anchor="end" class="gold">Ø 1,1  /  entraxe 2,4</text><text x="790" y="275">Cou articulé</text><text x="1260" y="275" text-anchor="end" class="gold">24 en courbe</text><text x="790" y="318">Tronc</text><text x="1260" y="318" text-anchor="end" class="gold">12 × 7</text><text x="790" y="361">Bras jusqu’au poignet</text><text x="1260" y="361" text-anchor="end" class="gold">16 + 14</text><text x="790" y="404">Doigts</text><text x="1260" y="404" text-anchor="end" class="gold">4</text><text x="790" y="447">Patte arrière</text><text x="1260" y="447" text-anchor="end" class="gold">12 + 10 + 6</text><text x="790" y="490">Appui du pied</text><text x="1260" y="490" text-anchor="end" class="gold">2 × 2</text>
+<text x="790" y="547" class="dim">Longueurs à éprouver sur le squelette 3D.</text>
+<text x="54" y="630" class="label">03    Saut du pivot entre les centres des wagons</text>
+<text x="1260" y="630" text-anchor="end" class="gold">1,4 s   /   164,32 studs</text>
+<polyline points="246.00,797.50 254.22,791.56 262.43,785.74 270.65,780.04 278.86,774.46 287.08,769.00 295.30,763.66 303.51,758.44 311.73,753.34 319.94,748.36 328.16,743.50 336.38,738.76 344.59,734.14 352.81,729.64 361.02,725.26 369.24,721.00 377.46,716.86 385.67,712.84 393.89,708.94 402.10,705.16 410.32,701.50 418.54,697.96 426.75,694.54 434.97,691.24 443.18,688.06 451.40,685.00 459.62,682.06 467.83,679.24 476.05,676.54 484.26,673.96 492.48,671.50 500.70,669.16 508.91,666.94 517.13,664.84 525.34,662.86 533.56,661.00 541.78,659.26 549.99,657.64 558.21,656.14 566.42,654.76 574.64,653.50 582.86,652.36 591.07,651.34 599.29,650.44 607.50,649.66 615.72,649.00 623.94,648.46 632.15,648.04 640.37,647.74 648.58,647.56 656.80,647.50 665.02,647.56 673.23,647.74 681.45,648.04 689.66,648.46 697.88,649.00 706.10,649.66 714.31,650.44 722.53,651.34 730.74,652.36 738.96,653.50 747.18,654.76 755.39,656.14 763.61,657.64 771.82,659.26 780.04,661.00 788.26,662.86 796.47,664.84 804.69,666.94 812.90,669.16 821.12,671.50 829.34,673.96 837.55,676.54 845.77,679.24 853.98,682.06 862.20,685.00 870.42,688.06 878.63,691.24 886.85,694.54 895.06,697.96 903.28,701.50 911.50,705.16 919.71,708.94 927.93,712.84 936.14,716.86 944.36,721.00 952.58,725.26 960.79,729.64 969.01,734.14 977.22,738.76 985.44,743.50 993.66,748.36 1001.87,753.34 1010.09,758.44 1018.30,763.66 1026.52,769.00 1034.74,774.46 1042.95,780.04 1051.17,785.74 1059.38,791.56 1067.60,797.50" fill="none" stroke="#ffbf59" stroke-width="4"/>
+<path d="M246 797.5H1067.6 M656.8 647.5V797.5" stroke="#6b8495" stroke-dasharray="6 6" fill="none"/>
+<text x="675" y="742">+30</text>
+<circle cx="246" cy="797.5" r="6" class="point"/><circle cx="656.8" cy="647.5" r="6" class="point"/><circle cx="1067.6" cy="797.5" r="6" class="point"/>
+<rect x="85.19999999999999" y="832" width="321.6" height="58" fill="#20354a" stroke="#91afbf"/><text x="246" y="869" text-anchor="middle">Wagon B</text><rect x="906.8" y="832" width="321.6" height="58" fill="#20354a" stroke="#91afbf"/><text x="1067.6" y="869" text-anchor="middle">Wagon A</text>
+<path d="M406.8 860H906.8" class="wire"/><text x="656.8" y="849" text-anchor="middle">100 entre les enveloppes</text>
+<text x="54" y="947" class="dim">15.12.2026    /    Schémas à deux échelles · géométrie simplifiée · trajectoire théorique du script, hors interpolation visuelle</text></svg>
