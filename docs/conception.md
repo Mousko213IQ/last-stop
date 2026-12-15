@@ -10,6 +10,8 @@
 
 Une équipe monte dans un train de nuit. Au milieu d'un pont, deux wagons se détachent et s'immobilisent. Une créature géante se pose dessus, trop grande pour entrer. Un autre train arrive sur la même voie : les joueurs ont une dizaine de minutes pour remettre leur wagon en marche et quitter le pont.
 
+**Univers ferroviaire** (validé par Abderrahim le 15 décembre 2026). La compagnie **GREYSPAN RAIL** dessert la région de **Cindervale**. Les gares portent des noms anglais liés à l'univers du jeu. Les anciens noms français sont des repères de travail. Les autres noms de lieux, les horaires et le slogan restent à définir.
+
 **Statut : Validé** (pont, deux wagons, monstre « gardien du wagon », victoire en 4 étapes).
 
 ### Ce qui nous distingue
@@ -61,7 +63,7 @@ Comme les halls de DOORS ou de Pressure, la zone d'attente est **petite et ferm�
 7. **De grandes pattes noires prennent possession du train**, visibles par les fenêtres. L'attelage cède, les **sirènes** se déclenchent, les wagons A et B ralentissent et **s'arrêtent, écartés de 100 studs** ; puis **le monstre court sur les toits vers le wagon A** (ajouté le 8 décembre).
 8. **Passage au jeu** : la caméra de la cinématique **glisse en ~1 s jusqu'à la vue de chaque joueur**, qui reprend la main sans coupure. **Solution de repli** : un court fondu au noir si la transition directe pose problème.
 
-Règles : **moins de 60 s** la 1ʳᵉ fois (découpage validé le 8 décembre : **59 s**, plan `docs/superpowers/plans/2026-12-08-v03-phase6-intro.md`) ; **version raccourcie (~20 s)** ~~dès la 2ᵉ partie sur le même serveur~~ **quand tous les joueurs du train l'ont déjà vue** (précisé le 8 décembre : s'il y a un nouveau, la version longue se joue pour tous ; option : « Skip » seulement si tous votent ; un joueur qui quitte le serveur puis revient garde « intro vue », en mémoire du serveur) ; aucun flash agressif ; secousses légères et désactivables (`CLAUDE.md` §5) ; sous-titres pour l'annonce et les sons du monstre.
+Règles : **moins de 60 s** la 1ʳᵉ fois (découpage validé le 8 décembre : **59 s**, plan `docs/superpowers/plans/2026-12-08-v03-phase6-intro.md`) ; **version raccourcie (~20 s)** ~~dès la 2ᵉ partie sur le même serveur~~ **quand tous les joueurs du train l'ont déjà vue** (précisé le 8 décembre : s'il y a un nouveau, la version longue se joue pour tous ; option : « Skip » seulement si tous votent ; la mémorisation entre sessions est définie au §11, point 9) ; aucun flash agressif ; secousses légères et désactivables (`CLAUDE.md` §5) ; sous-titres pour l'annonce et les sons du monstre.
 
 ### Ce qui se passe dans le moteur (`CLAUDE.md` §8)
 - **Le monde est construit en entier** : la gare LAST STOP, l'entrée du tunnel et le pont sont **trois vrais endroits** de la carte.
@@ -431,10 +433,10 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 4. Aides au solo (volets, fusée, radio) : plus tard (§8).
 5. ~~**Départ dans le wagon B, lampes dans le wagon A**~~ : **résolu le 5 décembre** (Valentin) : les lampes restent dans le wagon A, départ du B sans lampe, veilleuses de secours dans le B (§6).
 6. ~~**Sens des coups sur le toit pendant la cinématique**~~ : **résolu le 8 décembre** (Abderrahim, « Cinématiques ») : du wagon A vers le wagon B, le monstre se rapproche des joueurs (§3).
-9. **Retenir « a vu l'intro » quand chaque partie tourne sur un serveur neuf** (phase 9 bis) : une sauvegarde (DataStore), qui servira aussi à la progression (recommandation d'Abderrahim), ou l'information envoyée par le hall (`TeleportData`, falsifiable mais sans enjeu). À trancher avec la phase 9 bis (`CLAUDE.md` §14).
+7. **Noms des gares** (langue validée le 15 décembre). Choisir les noms anglais en accord avec Cindervale avant la signalétique finale.
 
-7. **Noms des gares** (PUITS-NOIR, LES CENDRES, BRUME-SUR-RAIL…) maintenant que le jeu est en anglais (§13) : les garder en français comme des noms propres, ou les traduire ? Non bloquant avant la phase 9.
-8. **Taille des avatars** : la fixer à ~5 studs (réglages d'avatar de Roblox, « Custom Scale ») ? Avantages : le train paraît plus grand pour les grands avatars, et les zones de jeu (regard du monstre par les fenêtres, encadrement des portes) sont les mêmes pour tous. Inconvénient : les joueurs perdent la taille de leur avatar ; un développeur signale des tailles incohérentes avec ce système ([DevForum](https://devforum.roblox.com/t/avatars-are-inconsistently-scaled-after-the-release-of-the-new-avatar-settings-system/3868099)). Proposé, à tester en jeu.
+8. **Taille des avatars** (option B validée le 15 décembre). Viser une taille commune d'environ 5 studs. Vérifier en jeu la compatibilité des apparences, le passage des portes, les abris et la visibilité par les fenêtres.
+9. **Introduction déjà vue** (option C validée le 15 décembre, à intégrer avec la phase 9 bis). Le serveur conserve dans un DataStore le fait que chaque joueur a terminé l'introduction. Le hall transmet le contexte du groupe au serveur de partie via `TeleportData`. Seule la sauvegarde persistante fait foi pour la progression. La version courte (~20 s) est réservée aux groupes dont tous les membres ont déjà vu l'introduction. Sinon, le groupe voit la version complète de 59 s.
 
 > Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8) ; découpage en phases (`CLAUDE.md` §12) ; expérience de jeu (§13).
 
@@ -524,7 +526,7 @@ Pour que chaque mécanique ressemble à un vrai objet de train :
 | Robinet de frein avec sifflement d'air, sons ferroviaires | Phase 8 (son) |
 | Caténaires sur le pont (servant aussi d'abris), câbles, vide en dessous | Phase 9 |
 | Interface façon gare (tableau à palettes, horloge, billets compostés) | Phase 9 |
-| Compagnie ferroviaire fictive (nom et logo) | Nom à choisir tôt (vérifier qu'il n'existe pas déjà), logo en phase 9 |
+| Compagnie ferroviaire fictive | **GREYSPAN RAIL** (région de Cindervale). Logo à concevoir en phase 9. |
 - **Monstre** : doit **enjamber un wagon** et **frapper sur toute la voie entre les deux wagons** ; il doit avoir un **squelette (rig)** pour être animé.
 
 ### Budget de taille (fluidité sur mobile, réglable)

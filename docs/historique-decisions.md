@@ -117,3 +117,13 @@ Plan `docs/superpowers/plans/2026-12-08-v03-1-2a-elargissement.md` validé par A
 - **Retours de Valentin après le chantier 4 rangés** : bug du regard de l'entité → chantier 5 ; wagons du pont 2,2 studs au-dessus des rails → chantier 6 ; lampe qui éclaire davantage le sol → chantier 5 (valeurs) ; alarme rouge → déjà décidée (G1, chantier 6) ; durée d'une partie → plus tard, sur une vraie partie.
 - **Bielle : pas d'indice de place (option B2), avec un reflet à la lampe (option B4)** : les pièces du levier brillent dans le faisceau d'une lampe, ce qui oblige à l'allumer (et attire le monstre) ; chantier 5 ; repli sur la zone dans le carnet (B1) si elle reste introuvable au test ★ (`docs/conception.md` §6).
 - **Barre d'objets (option I1)** : 2 cases en bas de l'écran (objet tenu, lampe), règle d'un seul objet inchangée ; chantier 7 (`docs/conception.md` §6).
+
+## 15 décembre 2026 — Direction du projet
+
+Décisions d'Abderrahim, avec les détails dans `docs/conception.md` §1, §3, §11 et §12 et `CLAUDE.md` §14.
+
+- **Univers**. GREYSPAN RAIL est la compagnie ferroviaire et Cindervale la région. Les noms des gares seront en anglais et liés à l'univers du jeu. Les noms individuels restent à choisir.
+- **Avatars**. Option B retenue, taille normalisée autour de 5 studs. La vérification en jeu reste à faire.
+- **Introduction**. Option C retenue pour la phase 9 bis. DataStore mémorise le visionnage par joueur et TeleportData transmet le contexte du groupe. La version courte exige que tous les joueurs aient déjà vu l'introduction.
+- **Scripts**. Studio en Team Create reste la référence jusqu'au premier test réel ★. L'équipe réévaluera ensuite l'intérêt de Rojo.
+- **Répartition**. Valentin prend en charge l'apparence du monstre. La prochaine discussion avec Abderrahim portera sur la validation et les ajustements du plan 5A à 5F. Le chantier 5 reste en attente.
