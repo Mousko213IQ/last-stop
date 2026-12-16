@@ -1,5 +1,27 @@
 # LAST STOP — monstre 02
 
+## V4.9 — Deux variantes avant la prise
+
+Deux maquettes muettes de 6 s, sans cible. Les prises de la V4.8 restent inchangées. Ces essais n’ajoutent aucune action dans Studio.
+
+- [Balayage interrompu](v4/balayage-interrompu.mp4) · [Blender](v4/balayage-interrompu.blend). La tête s’incline pendant le freinage. Entre les images 74 et 117, le regard reste fixé au milieu des rails. Le cou se redresse avant la reprise dans le même sens. Rester derrière l’abri jusqu’au passage du faisceau. Le cône est un repère de maquette. En jeu, limiter la lumière comme la détection aux obstacles visibles.
+- [Inspection oblique](v4/inspection-oblique.mp4) · [Blender](v4/inspection-oblique.blend). La tête pivote vers l’épaule avant de se décaler sur le côté. Le monstre regarde derrière le bord de la vitre puis se retire. Cette version utilise l’inclinaison comme signal, sans griffe supplémentaire. Tester uniquement aux fenêtres où un abri reste sûr sur toute la trajectoire.
+
+### Choix des variantes à tester
+
+[Simulation indépendante](simulation-variantes.py) à lancer avec `python simulation-variantes.py`. Elle reçoit une inspection prévue et sa progression dans la partie. Elle ne reçoit aucune position de joueur. Aucune variante pendant le premier quart. Sur le pont, autoriser l’arrêt dès 25 % si un abri a été vérifié. À la vitre, autoriser le contre-regard dès 50 % et l’inspection oblique dès 75 % si l’abri a été vérifié.
+
+Essai initial à 35 % des inspections éligibles, avec au moins une inspection normale entre deux variantes. Quand les deux variantes de vitre sont possibles, éviter la dernière variante utilisée. Les répits et fenêtres condamnées annulent l’inspection. Le départ conserve sa séquence habituelle. Les seuils restent à régler après les tests à plusieurs.
+
+Les 1 000 séquences de 40 événements synthétiques contrôlent ces garde-fous. Elles ne mesurent ni le taux de survie ni la difficulté réelle. Pour reproduire les rendus et vérifier les films, utiliser Blender 5.3 depuis ce dossier. Omettre `-- --optix` sans GPU compatible.
+
+```sh
+blender -b v4/monster-02-captures-black.blend --python-exit-code 1 -P comportements.py -- --optix
+blender -b v4/monster-02-weight.blend --python-exit-code 1 -P comportements.py -- --optix
+blender -b v4/balayage-interrompu.blend --python-exit-code 1 -P check-comportements.py
+blender -b v4/inspection-oblique.blend --python-exit-code 1 -P check-comportements.py
+```
+
 ## Essai sonore du scan
 
 [Vue depuis le wagon, 6 secondes](v4/scan.mp4) · [Battements seuls](v4/coeur-scan.wav) · [Mix avec le souffle du wagon](v4/scan-mix.wav)
