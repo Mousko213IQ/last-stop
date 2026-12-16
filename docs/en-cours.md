@@ -67,6 +67,8 @@ Les essais en Play solo, avec avatars pilotés et sur iPhone 13 simulé sont con
 
 ## Monstre 02 — passation de Valentin du 17 décembre 2026
 
+**Première version retenue par Valentin le 17 décembre.** La [V4.9](../assets/entities/monster-02/README.md) réunit les trois prises, le contre-regard, le balayage interrompu et l’inspection oblique. Garder ce périmètre jusqu’au bilan des tests avec Abderrahim. Les probabilités et les seuils de la simulation restent à ajuster en jeu.
+
 **Pour les tests avec Abderrahim.** [Mesures des wagons et du monstre](monstre-02-dimensions.md) · [Bilan, stocks de planches et variantes à tester](revue-2026-12-17.md) · [Sept fiches illustrées](last-stop-fiches.pdf) · [Essai cachettes et pannes](essai-cachettes-et-pannes.md). Garder la version actuelle comme référence. Les variantes sont des propositions, sans modification de Studio.
 
 **Maquettes Blender.** [Films, sources et contrôles](../assets/entities/monster-02/README.md). Trois prises retenues par Valentin, à la fenêtre, à la main sur le pont et à distance par fil noir. Lancer vers le milieu du pont, mise à terre et possibilité de réanimation. Vérifier la zone de chute dans la place réelle.

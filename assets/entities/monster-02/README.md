@@ -1,5 +1,9 @@
 # LAST STOP — monstre 02
 
+**Version de référence pour les premiers essais · V4.9**
+
+Validée par Valentin le 17 décembre 2026. Conserver les trois prises de la V4.8, le contre-regard et les deux variantes ci-dessous. L’intégration dans Studio et l’équilibrage restent à vérifier.
+
 ## V4.9 — Deux variantes avant la prise
 
 Deux maquettes muettes de 6 s, sans cible. Les prises de la V4.8 restent inchangées. Ces essais n’ajoutent aucune action dans Studio.
