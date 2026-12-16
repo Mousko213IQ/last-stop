@@ -127,3 +127,7 @@ Décisions d'Abderrahim, avec les détails dans `docs/conception.md` §1, §3, �
 - **Introduction**. Option C retenue pour la phase 9 bis. DataStore mémorise le visionnage par joueur et TeleportData transmet le contexte du groupe. La version courte exige que tous les joueurs aient déjà vu l'introduction.
 - **Scripts**. Studio en Team Create reste la référence jusqu'au premier test réel ★. L'équipe réévaluera ensuite l'intérêt de Rojo.
 - **Répartition**. Valentin prend en charge l'apparence du monstre. La prochaine discussion avec Abderrahim portera sur la validation et les ajustements du plan 5A à 5F. Le chantier 5 reste en attente.
+- **Monstre (15 décembre, Valentin)**. Le [concept 02](../assets/references/monster-02-concept.png) sert de référence pour les longs bras, les pattes arrière repliées, le cou arqué et les yeux-phares. Le nom reste ouvert. La [planche anatomique](../assets/references/monster-02-turnaround.png) est une étude sans échelle.
+- **Anatomie du monstre (15 décembre, Valentin)**. Planche à quatre membres validée, avec deux bras et deux pattes arrière. Accord pour l’étude des dimensions. Les cotes proposées attendent une validation distincte.
+- **Gabarit du monstre (15 décembre, Valentin)**. Cotes acceptées pour la première modélisation sous réserve du contrôle des calculs, effectué. Le repli du cou en saut et la représentation des frappes lointaines restent à étudier.
+- **Modèle du monstre (15 décembre, Valentin)**. V2 retenue pour le squelette Blender. Le nom reste ouvert.
