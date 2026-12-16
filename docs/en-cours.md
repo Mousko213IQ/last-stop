@@ -65,6 +65,16 @@ Les essais en Play solo, avec avatars pilotés et sur iPhone 13 simulé sont con
 - [ ] **Éclairage et performances sur mobile** — vérifier la lisibilité des objets sous G1, mesurer la fluidité et activer le réglage réel de réduction des mouvements pour confirmer la lueur fixe.
 - [ ] **Avec Valentin et le modèle définitif** — contrôler les quatre appuis, les contacts avec le toit, le ballast et le tablier, les prises aux fenêtres, le saut et la réception sans traversée des parois. Vérifier que le regard intérieur reste limité aux fenêtres latérales et que les six abris protègent du balayage.
 
+## Monstre 02 — passation de Valentin du 17 décembre 2026
+
+**Première version retenue par Valentin le 17 décembre.** La [V4.9](../assets/entities/monster-02/README.md) réunit les trois prises, le contre-regard, le balayage interrompu et l’inspection oblique. Garder ce périmètre jusqu’au bilan des tests avec Abderrahim. Les probabilités et les seuils de la simulation restent à ajuster en jeu.
+
+**Pour les tests avec Abderrahim.** [Mesures des wagons et du monstre](monstre-02-dimensions.md) · [Bilan, stocks de planches et variantes à tester](revue-2026-12-17.md) · [Sept fiches illustrées](last-stop-fiches.pdf) · [Essai cachettes et pannes](essai-cachettes-et-pannes.md). Garder la version actuelle comme référence. Les variantes sont des propositions, sans modification de Studio.
+
+**Maquettes Blender.** [Films, sources et contrôles](../assets/entities/monster-02/README.md). Trois prises retenues par Valentin, à la fenêtre, à la main sur le pont et à distance par fil noir. Lancer vers le milieu du pont, mise à terre et possibilité de réanimation. Vérifier la zone de chute dans la place réelle.
+
+**Contre-regard dès la mi-partie.** Deux extinctions brèves des yeux en plein scan, sans clic. Les battements du joueur proche accélèrent en cas de détection. Les interrompre à la mise à terre pour laisser la place au son du chantier 7. Entités secondaires hostiles reportées après les essais de difficulté.
+
 ## Problèmes connus à traiter
 
 | # | Problème | Signalé par | Conversation prévue |

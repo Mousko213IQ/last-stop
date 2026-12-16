@@ -5,6 +5,7 @@ from math import sin, cos, pi, exp
 from mathutils import Vector as V, Euler, Quaternion, Matrix
 
 out=Path(__file__).resolve().parent/'v2'
+bridge='--bridge' in sys.argv
 assert bpy.app.background and Path(bpy.data.filepath).resolve()==out/'monster-02-rig.blend'
 sc=bpy.context.scene
 rig=bpy.data.objects['monster-02-rig']
@@ -146,6 +147,8 @@ def smoothmix(a,b,u):
 def gripstep(t,a):
     return e(t,a+2,a+18),pulse(t,a,a+9,a+20)
 def suspend(i,x,y,z,roll,pitch):
+    if bridge:
+        x=y=z=roll=pitch=0
     ob=cars[i]
     ob.location=(i*gap+x,y,z)
     ob.rotation_euler=(roll,pitch,0)
@@ -278,7 +281,12 @@ r.ffmpeg.constant_rate_factor='HIGH'
 r.ffmpeg.audio_codec='NONE'
 r.filepath='//monster-02-grip.mp4'
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'monster-02-grip.blend'),compress=True)
+if bridge:
+    import runpy
+    runpy.run_path(str(out.parent/'bridge-stage.py'))['build'](stage,cars)
+    r.filepath='//monster-02-bridge.mp4'
+    sc.frame_set(1)
+bpy.ops.wm.save_as_mainfile(filepath=str(out/('monster-02-bridge.blend' if bridge else 'monster-02-grip.blend')),compress=True)
 if '--render' in sys.argv:
     if '--optix' in sys.argv:
         prefs=bpy.context.preferences.addons['cycles'].preferences
