@@ -4,6 +4,18 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 ## En cours
 
+Valentin · 19 décembre · Faucheuse, accélération des frappes et marche sur le toit terminées dans Studio. En solo, le fil frappe après 0,91 s (0,78 s en fin de partie) et les prises proches après 1,40 s (1,20 s en fin de partie). En Play solo sur le wagon B, marche de 16 studs avec appuis alternés, esquive par déplacement immédiat de 10 studs, capture sur place, une seule touche puis réveil sans blocage. 493/493 tests réussis. Sauvegarde Studio avant modification dans ServerStorage.Backups.Solo165_Whip.
+
+Valentin · Faucheuse · [trois prises](../assets/entities/monster-02/README.md) intégrées et testées en Play solo, 491/491. Essai coopératif et mobile à prévoir.
+
+Valentin · Faucheuse · appuis sur le wagon et teinte noire terminés. Contrôle solo des six griffes en balayage, saut et reprise de marche.
+
+Valentin · 18 décembre · [Faucheuse, anatomie et mouvement](retour-solo-2026-12-18.md) terminés. Blender V4.9 validé en Play solo après activation de l’API par Valentin.
+
+Valentin · 18 décembre · [Troisième passe solo](retour-solo-2026-12-18.md) terminée dans Studio, 487/487. Course, abris, silhouette et rythme.
+
+Valentin · 18 décembre · [Deuxième passe solo](retour-solo-2026-12-18.md) terminée dans Studio. Lampe, défibrillateur, abris, limites et première adaptation jouable de la Faucheuse. Import Blender complet à faire.
+
 Valentin · 18 décembre · [Correctifs solo sur la base v157](retour-solo-2026-12-18.md) terminés en Édition, 487/487. Validation manuelle et confirmation de sauvegarde cloud restantes.
 
 | Système | Chef de projet | Conversation | Depuis | Statut |

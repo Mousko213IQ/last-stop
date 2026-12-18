@@ -2,7 +2,13 @@
 
 **Version de référence pour les premiers essais · V4.9**
 
-Validée par Valentin le 17 décembre 2026. Conserver les trois prises de la V4.8, le contre-regard et les deux variantes ci-dessous. L’intégration dans Studio et l’équilibrage restent à vérifier.
+Validée par Valentin le 17 décembre 2026. Les trois prises sont intégrées dans Studio et testées en solo. Les variantes ci-dessous restent des études Blender.
+
+### Réglages Studio du 19 décembre
+
+En solo, le fil noir frappe 0,91 s après le repérage, contre 1,40 s pour les deux prises proches. En fin de partie, ces délais passent à 0,78 s et 1,20 s. Le fil se déploie sur les 13 dernières images de la préparation. La cible peut encore quitter le point visé.
+
+Après un saut, la Faucheuse se pose à −12 studs du centre du toit et avance jusqu’à +4. Les griffes alternent leurs appuis pendant la marche et les approches vers le pont ou une fenêtre. La position atteinte est conservée à la pause.
 
 ## V4.9 — Deux variantes avant la prise
 
@@ -72,7 +78,15 @@ Les trois plans illustrent une capture réussie avec un mannequin articulé. Le 
 
 Le fil remplace l’allongement du bras de la V4.7. Le mannequin retombe à mi-distance entre les wagons, sur le côté du tablier, à 11 studs de l’axe. Les contrôles portent sur ce mannequin et le gabarit Blender. La zone doit encore être confrontée aux abris, aux débris et aux autres joueurs de la place réelle.
 
-### Proposition de jeu à valider
+### Intégration dans Studio · 18 décembre
+
+Les scripts Studio adaptent les courbes de `captures.py` aux coordonnées des wagons et de la cible. La visée conserve le temps d’esquive du palier. Une cible vue par la fenêtre est extraite par la baie. Sur le pont, la prise directe couvre un rayon horizontal de 22 studs autour du bord du wagon côté passage. Plus loin, le poignet projette le fil noir. Les images 55, 105 et 138 correspondent à la confirmation serveur, au lâcher et à la réception. Le joueur reste libre avant confirmation. La prise dure ensuite 83/30 s.
+
+Le calcul partagé se trouve dans `ReplicatedStorage.Shared.FaucheuseMotion`. `MonsterService` vérifie le coup, pilote le déplacement et appelle `LifeService` une fois à la réception. Le client anime la main et le visage dans `MonsterClient`, le fil et les articulations du joueur dans `FaucheuseEffects`. Aucun changement de caméra imposé en partie. Les scripts de jeu restent dans Studio.
+
+L'objet porté tombe au point de saisie. Le serveur cherche un emplacement libre à 11 studs de l'axe du pont, d'abord au centre puis sur les emplacements voisins. En l'absence de place ou si le personnage est déjà immobilisé, le coup normal s'applique sans lancer. Une fin de partie pendant la prise annule celle-ci et libère le personnage.
+
+### Intention d’origine
 
 Conserver les parades, les délais par palier et les conditions de réanimation existantes. Seul un coup confirmé par le serveur devrait lancer la capture. Appliquer une seule mise à terre, sans dégâts supplémentaires à la réception. Le point de chute le plus proche du milieu devrait être libre et accessible à un coéquipier. Il reste à arbitrer la durée d’immobilisation, le comportement si la partie se termine pendant le lancer, la position de l’objet lâché et le démarrage du compte à rebours. La caméra et la croix sont des repères de présentation. Aucun script de jeu modifié.
 
