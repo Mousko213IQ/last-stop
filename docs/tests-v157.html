@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST STOP — Essais v157</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:18px;background:#0b1521;color:#eef3f8;font:16px/1.5 system-ui}h1{margin:0}small,strong,summary{color:#ffd17d}summary{cursor:pointer;font-weight:700;padding:16px}details{margin:12px 0;background:#142639;border-radius:8px}article{padding:14px 16px;border-top:1px solid #354554}article p{margin:5px 0;color:#ccdae7}input,select,button,textarea{font:inherit;border:1px solid #53718a;background:#0b1722;color:inherit;border-radius:5px;padding:8px;max-width:100%}input,textarea{width:100%}button{background:#ffcb6b;color:#101926;font-weight:bold;cursor:pointer}nav{background:#0b1521;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:8px}section{display:grid;grid-template-columns:145px 1fr;gap:8px}article[data-s="OK"]{border-left:4px solid #52d8b7}article[data-s="Bug"]{border-left:4px solid #ff6767}@media(max-width:550px){section{grid-template-columns:1fr}}
+</style>
+<small>GREYSPAN RAIL　 /　 LAST STOP　 /　 V157</small>
+<h1>Essais de jeu</h1>
+<p>Commencez par 01 à 04. Les autres blocs se jouent selon les pannes, le matériel et le nombre de joueurs. Ne cochez que ce que vous avez vu. Si Abde a sa propre liste, conservez son ordre.</p>
+<label>Session, joueurs, appareils et langues<input id="team" placeholder="Date · version · noms · appareils · langues Roblox"></label>
+<nav><strong id="score"></strong><button id="save">Exporter le bilan</button></nav>
+<small id="status">Notes locales dans ce navigateur. Exportez avant de fermer ou de changer de version.</small>
+<div id="list"></div>
+<label>Bilan libre<textarea id="endnote" rows="4" placeholder="Temps de fin, moment le plus stressant, temps morts, envie de rejouer /10, problème le plus urgent"></textarea></label>
+<script>
+const groups=[
+["01　Préparer le même serveur",
+"Vérifier la place LAST STOP 137362623389121 et noter la version au démarrage. Ouvrir Output et activer le son. Si possible, enregistrer les deux écrans.|Référence observée en édition le 18 décembre 2026, v157. Ne pas publier ni modifier les scripts pendant la session.",
+"Valentin choisit New Team Test puis Play. Abde rejoint la session de Valentin sous Team Tests puis Play. Le lancement sauvegarde la place.|Les deux avatars se voient au même quai. Si chacun est seul, vérifier le nom de session avant de monter.",
+"Prendre deux avatars de tailles différentes et, si possible, deux langues Roblox différentes. Vérifier les commandes.|PC · E pour les interactions selon l’invite, G pour lâcher, F pour la lampe après récupération, Maj gauche pour courir. Vérifier chaque texte dans la langue du joueur."],
+["02　Partie 1 · Découverte et victoire ensemble",
+"Jouez sans lire la suite de ce bloc pendant la première tentative. Montez dans le wagon B ensemble, restez à bord et chronométrez dès l’arrivée sur le pont.|Intro et arrivée sans blocage. Trois billets chacun en équipe. Temps initial de 11 minutes. Notez tout passage de plus de 20 s sans objectif compris.",
+"Valentin trouve le carnet, le tableau et les lampes dans A. Abde fouille B, sièges et porte-bagages compris. Communiquez le casier et ses trois chiffres.|Deux pièces du levier, poignée et bielle, et une panne à deux. Le carnet et le casier concordent, même avec un zéro initial.",
+"Abde entre un code erroné, s’éloigne puis revient et entre le bon code. Valentin observe la porte et l’objet.|Erreur compréhensible, fermeture à distance, ouverture unique pour les deux. Une seule poignée récupérable.",
+"Rapportez les pièces par les rampes sans sauter. Interrompez une pose avant 1,5 s puis terminez-la. Résolvez la panne tirée avec le bloc 05.|Pas de pièce perdue ou doublée. Le tableau de A et les postes se mettent à jour sur les deux écrans.",
+"Réarmez le levier dans A. Relâchez le tirage avant 3 s puis recommencez avec un maintien complet. Restez tous deux dans A.|Le tirage interrompu ne lance rien. Un seul compte à rebours de 18 s, victoire et retour au quai. Il faut partir avant l’arrivée du train.",
+"Relancez sans quitter le serveur et échangez les rôles.|Billets, inventaire, pannes, levier, planches, sons et messages réinitialisés. Un tirage identique peut arriver par hasard."],
+["03　Partie 2 · Chute, récupération et sauvetage",
+"Valentin porte une pièce et reste à découvert sur le pont pendant un vrai balayage. Abde attend à couvert près de lui.|À la frappe, objet au sol, un billet consommé, pas de ramassage proposé au joueur à terre. Abde peut toujours ramasser.",
+"Abde récupère la pièce, la repose à portée de Valentin puis commence à le relever. Relâcher avant 4 s et reprendre avant les 30 s de saignement.|Aucun relevé prématuré. Une fois debout, Valentin retrouve l’invite sans sortir de la zone. Vérifier que chacun peut reprendre la pièce.",
+"Chronométrer le retour à couvert avec l’objet. Écouter le cœur avant et après le relevé. Refaire avec les rôles inversés si possible.|Noter le délai avant le prochain scan, les sons masqués, les pulsations et toute frappe à travers un obstacle.",
+"Terminer ensemble ou provoquer une défaite collective. Attendre le quai.|Pas d’invite de ramassage en fin de partie, de cœur persistant ni de personnage bloqué."],
+["04　Partie 3 · Interactions simultanées et départ séparé",
+"Essayez deux casiers simultanément, puis le même. Tentez aussi de prendre le même objet au même instant.|Aucune saisie sur le mauvais clavier, aucun doublon. Chaque joueur voit le bon porteur.",
+"Réarmez à deux, interrompez et reprenez. Tirez en même temps puis laissez un seul joueur finir. Filmez les mains du conducteur depuis l’autre écran.|Progression conservée au réarmement, un seul tirage effectif, aucun double départ. Noter caméra forcée, bras décalé, objet masqué ou commande perdue.",
+"Une fois le départ lancé, Valentin reste dans A et Abde sur le pont, en vie. Relever les messages des deux côtés.|Victoire collective si A contient un participant non mort au départ à temps. Résultats individuels distincts Aboard et OnBridge côté serveur, pas forcément affichés tels quels.",
+"À la manche suivante, si possible, laisser A vide à la fin du décompte en sortant tous les deux.|Collision et retour au quai. Le wagon B ne compte pas comme A."],
+["05　Pannes · Répartir sur plusieurs manches",
+"Batterie · La prendre dans B avec lampe allumée. Traverser en se croisant sur chaque rampe, la lâcher puis la reprendre.|Lampe coupée pendant le portage, vitesse réduite puis normale au lâcher. Pas de chute à travers le pont. Mesurer le détour vers un abri.",
+"Batterie · Brancher dans A puis actionner la dynamo, d’abord seul, puis à deux après interruption.|Branchement 2 s, dynamo 12 s seul. La progression du poste reprend, l’aide accélère le travail. Vérifier le tableau des deux côtés.",
+"Fusibles · Lire les deux symboles hors service dans A. Dans B choisir parmi cinq fusibles, tenter un leurre puis rapporter les deux bons.|Le mauvais ne répare rien. Pose 1,5 s par bon fusible. Les deux réparations rétablissent l’éclairage normal et actualisent le tableau.",
+"Si la panne manque, laisser en non testé. À 4–6 joueurs, refaire les deux pannes dans une même partie.|Trois pièces de levier dont la goupille à 4–6 joueurs. À deux ou trois, une seule panne tirée."],
+["06　Regard, abris et planches",
+"Dans le wagon, comparer immobilité puis déplacement franc pendant deux inspections de vitre comparables.|En v157, le mouvement compte derrière la vitre. Sur le pont, être visible suffit même immobile. Distinguer une feinte d’une vraie attaque.",
+"Trouver les quatre planches dans B. Condamner une vitre de B puis une de A, tenter une seconde pose au même endroit et vérifier la vitre voisine.|Une planche consommée par nouvelle fenêtre, blocage partagé jusqu’à la fin de manche. Le voisin reste exposé. Noter le numéro de chaque fenêtre.",
+"Traverser les deux itinéraires dans les deux sens, avec et sans charge. Tester les deux rampes, les sièges arrachés, les ouvertures et les gyrophares.|Pas de saut imposé, coincement, sortie de carte ni différence durable de signal. Noter les angles morts et le trajet le moins utile.",
+...[1,2,3,4,5,6].map(i=>'Abri '+i+' · Repérer son côté et sa position sur une capture. Se placer entièrement derrière pendant un balayage qui le traverse.|Noter avatar, direction, charge et résultat. Si le faisceau ne passe pas, choisir À refaire. Un siège ordinaire ne garantit pas la protection.')],
+["07　Cas limites · Manches dédiées",
+"Laisser mourir un équipier à terre 30 s, l’autre reste debout. Prendre le défibrillateur dans A et intervenir avant 5 min 30 restantes, maintien de 3 s.|Spectateur avant intervention, retour au jeu avec dernière chance. Tester séparément le refus après la mi-partie et après usage.",
+"Relever deux fois le même joueur puis provoquer sa troisième chute. Tester aussi la fin de partie avec un joueur à terre dans A puis avec un mort.|Troisième chute mortelle. À terre dans A compte pour le départ, mort ne compte pas. Garder un équipier debout pour éviter la défaite collective anticipée.",
+"Dans une manche dédiée, quitter pendant un maintien du levier. Essayer aussi une manche qui va jusqu’à l’arrivée du train sans réparation.|Pas de verrou permanent pour le joueur restant. À expiration, collision, fin et retour au quai.",
+"Répéter à 4–6 avec première et troisième personne. Surveiller les apparitions tardives de la cabine et la circulation au départ.|Pas de poste inaccessible, de commande figée ni d’erreur répétée dans Output."],
+["08　Solo et téléphone réel",
+"Seul sur le serveur, faire une partie sans aide. Trouver les deux pièces, réparer et partir. Dans une autre, tomber deux fois.|Deux billets, aucune panne supplémentaire. Premier relevé automatique après environ 10 s, seconde chute fatale sans autre secours.",
+"Sur une version accessible et identifiée sur téléphone, traverser au joystick sans saut. Essayer K2 lentement puis vite, chiffres répétés et annonce radio.|Touches visibles, chiffres acceptés dans l’ordre. Capturer les appuis ignorés. Ne pas attribuer à v157 un défaut observé sur une autre version.",
+"Vérifier français et anglais selon la langue Roblox, portrait et paysage, barre d’objets, commandes tactiles, cœur, sous-titres et mouvements réduits.|Pas de texte tronqué ni de bouton masqué. Noter appareil, fluidité et fatigue visuelle. Un simulateur ne valide pas ce bloc."]]
+const $=id=>document.getElementById(id),key='laststop-v157-test-01'
+let state={}
+try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const rows=[]
+function update(){
+ state.team=$('team').value;state.endnote=$('endnote').value
+ let done=0,bugs=0
+ for(const [id,title,step,sel,note,art] of rows){
+ state[id]=[sel.value,note.value];art.dataset.s=sel.value
+ if(sel.value==='OK'||sel.value==='Bug')done++
+ if(sel.value==='Bug')bugs++
+ }
+ $('score').textContent=done+' / '+rows.length+' vérifiés · '+bugs+' bugs'
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('status').textContent='Stockage local indisponible. Exportez le bilan avant de fermer.'}
+}
+for(const id of ['team','endnote'])$(id).value=state[id]||''
+for(const [g,[title,...steps]] of groups.entries()){
+ const d=document.createElement('details');d.open=g===0;d.innerHTML='<summary>'+title+'</summary>'
+ for(const [i,step] of steps.entries()){
+ const id=(g+1)+'.'+(i+1),[task,expected]=step.split('|'),a=document.createElement('article')
+ a.innerHTML='<strong>'+id+'</strong> '+task+'<p>'+expected+'</p><section><select aria-label="Résultat '+id+'"><option>Non testé</option><option>OK</option><option>Bug</option><option>À refaire</option></select><input aria-label="Note '+id+'" placeholder="Heure, joueur, constat, capture, gravité"></section>'
+ const sel=a.querySelector('select'),note=a.querySelector('input')
+ if(state[id])[sel.value,note.value]=state[id]
+ rows.push([id,title,step,sel,note,a]);d.append(a)
+ }
+ $('list').append(d)
+}
+document.addEventListener('input',update);update()
+$('save').onclick=()=>{
+ update();let out=['# LAST STOP · Essais',state.team,$('score').textContent]
+ for(const [id,title,step,sel,note] of rows){
+ if(id.endsWith('.1'))out.push('## '+title)
+ out.push('**'+id+' · '+sel.value+'** '+step.replace('|',' — ')+'\n\n'+note.value)
+ }
+ out.push('## Bilan',state.endnote)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n\n')],{type:'text/markdown;charset=utf-8'}));a.download='last-stop-essais-'+Date.now()+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+</script></html>
