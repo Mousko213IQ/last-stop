@@ -99,9 +99,11 @@ Lecture en mode Édition de la place cloud 137362623389121. Toutes les cotes son
 | Toit central | 64 × 17, surface à Y = 11,60. Feu d’antenne à 14,90 au plus haut |
 | Vitres par flanc | 5 centres à X ≈ −25,44 / −8,44 / 0,06 / 8,56 / 25,56, Y = 6, Z = ±11,50 |
 | Ouverture visuelle | Vitres de 6 × 5 au milieu et 7 × 5 aux extrémités, Y de 3,50 à 8,50 |
-| Pont | Largeur 40, garde-corps à Z = ±19,50. Tablier à Y = −5,70 et dessus du rail à −4,40 |
+| Pont après chantier 6 | Largeur 40, garde-corps à Z = ±19,50. Tablier à Y = −3,50, ballast à −3,00 et dessus des rails à −2,20. Rails centrés à Z = ±3,60 |
 
-Le futur recalage vertical des wagons (chantier 6) changera les cotes du pont par rapport au plancher. Refaire alors les contrôles de portée vers le sol.
+Le plancher est à Y = 123,50 dans Studio. Le gabarit `monster-02-bridge.blend` prend le centre du plancher B comme origine, avec Z vertical dans Blender. Les centres des planchers sont espacés de 164,32 studs. Les 100 studs entre enveloppes donnent 100,32 entre seuils et 81,32 entre pieds des rampes. Chaque ouverture mesure 6 × 8,5. Chaque rampe descend de 3 sur 9,5 studs horizontaux.
+
+La variante du 16 décembre conserve le mouvement de la V2 avec les cibles des membres recalculées sur des caisses fixes. Les passages reprennent les 84 pièces par accès de `BridgeService.addPassage`. Le reste du wagon et les garde-corps restent simplifiés. Le contrôle image par image porte sur les enveloppes des caisses et les maillages du pont et des accès. Le point bas du monstre reste à +3,60 au-dessus du plancher pendant cette séquence. La portée des futures frappes au sol et les collisions en jeu restent à tester.
 
 ## Cotes proposées pour le modèle à quatre membres
 

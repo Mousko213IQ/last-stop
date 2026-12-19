@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAST STOP ・ Le Lest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e17;color:#f5eee2;font:16px system-ui;display:grid;place-items:center;min-height:100svh}
+main{width:min(96vw,1060px);padding:16px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{letter-spacing:.18em;font-size:12px;margin-bottom:12px;color:#edb353}header span{color:#a7b6c8}
+section{position:relative;background:#141d2a;overflow:hidden;border:1px solid #293549}
+video{display:block;width:100%;max-height:68vh;object-fit:contain}
+#cue{position:absolute;inset:auto 0 0;text-align:center;padding:35px 5% 3%;background:linear-gradient(transparent,#070c15eb);text-shadow:0 2px 6px black}
+h2{font-size:clamp(16px,2.4vw,25px);margin:0 0 10px}
+#track{position:relative;height:13px;width:min(470px,90%);margin:auto;background:#33404e}
+#track i{position:absolute;height:100%;width:32%;left:44%;background:#eda939;box-shadow:0 0 14px #f4a12d77}
+#pointer{position:absolute;top:-5px;height:23px;width:5px;background:white;box-shadow:0 0 5px black}
+footer{margin-top:16px}p{margin:0;color:#b5c3d6;font-size:14px;max-width:65ch}
+button{color:#101625;background:#ffc767;padding:14px 22px;min-width:120px;border:0;font:700 15px system-ui;touch-action:manipulation;cursor:pointer}
+button:disabled{background:#748292}#scan{position:absolute;left:0;top:0;height:5px;background:#ff5140;width:0}
+</style>
+<main><header><b>LAST STOP　/　LE LEST</b><span>ESSAI QTE</span></header>
+<section><video id="film" playsinline muted preload="auto" poster="affut.png" src="lest.mp4"></video><div id="scan"></div>
+<div id="cue"><h2 id="message">Libère ta cheville avant le scan</h2><div id="track" hidden><i></i><b id="pointer"></b></div></div></section>
+<footer><p>Appuie sur Espace ou sur le bouton quand le curseur traverse la zone jaune. Réussis deux fois avant que la barre rouge se remplisse.</p>
+<button id="action">Démarrer</button></footer></main>
+<script>
+const el=id=>document.getElementById(id)
+const video=el('film'), btn=el('action'), msg=el('message'), track=el('track')
+let mode='ready',hits=0,last=-1,delay=0
+function timing(t){
+ const elapsed=t-2, pass=Math.floor(elapsed/.92), phase=elapsed/.92-pass
+ return {pass,x:pass%2?1-phase:phase,ended:elapsed>=2.76}
+}
+function end(win){
+ mode='result';track.hidden=true
+ msg.textContent=win?'Libéré · Mets-toi à couvert !':'Trop tard · La Faucheuse te repère'
+ btn.textContent='Rejouer';btn.disabled=false
+ if(win){video.playbackRate=1;video.currentTime=4;video.play().catch(fail)}
+ else video.pause()
+}
+function fail(){mode='ready';btn.disabled=false;msg.textContent='Ouvre ce fichier avec lest.mp4 dans le même dossier.'}
+function loop(){
+ const t=video.currentTime
+ if(mode==='intro'&&t>=2){
+  mode='hold';video.playbackRate=.67;btn.disabled=false;btn.textContent='Tirer';track.hidden=false;msg.textContent='Dégage-toi　0 / 2'
+ }
+ if(mode==='hold'){
+  const {x,ended}=timing(t)
+  el('pointer').style.left=(100*x)+'%'
+  el('scan').style.width=Math.min(100,(t-2)*100/2.76)+'%'
+  if(ended)end(false)
+ }
+ requestAnimationFrame(loop)
+}
+function act(){
+ if(mode==='ready'||mode==='result'){
+  hits=0;last=-1;mode='intro';video.currentTime=0;video.playbackRate=1
+  el('scan').style.width='0';msg.textContent='Prépare-toi…';btn.disabled=true;btn.textContent='Attends'
+  video.play().catch(fail);return
+ }
+ if(mode!=='hold')return
+ const {x,pass,ended}=timing(video.currentTime)
+ if(ended||pass===last)return
+ last=pass
+ const ok=x>=.44&&x<=.76
+ if(ok)hits++
+ if(hits===2)return end(true)
+ msg.textContent=(ok?'Bien joué':'Raté · Essaie au retour')+'　'+hits+' / 2'
+}
+btn.onclick=act
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)act()}})
+loop()
+</script></html>

@@ -4,6 +4,20 @@ Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifi
 
 ## En cours
 
+Valentin · 19 décembre · Faucheuse, accélération des frappes et marche sur le toit terminées dans Studio. En solo, le fil frappe après 0,91 s (0,78 s en fin de partie) et les prises proches après 1,40 s (1,20 s en fin de partie). En Play solo sur le wagon B, marche de 16 studs avec appuis alternés, esquive par déplacement immédiat de 10 studs, capture sur place, une seule touche puis réveil sans blocage. 493/493 tests réussis. Sauvegarde Studio avant modification dans ServerStorage.Backups.Solo165_Whip.
+
+Valentin · Faucheuse · [trois prises](../assets/entities/monster-02/README.md) intégrées et testées en Play solo, 491/491. Essai coopératif et mobile à prévoir.
+
+Valentin · Faucheuse · appuis sur le wagon et teinte noire terminés. Contrôle solo des six griffes en balayage, saut et reprise de marche.
+
+Valentin · 18 décembre · [Faucheuse, anatomie et mouvement](retour-solo-2026-12-18.md) terminés. Blender V4.9 validé en Play solo après activation de l’API par Valentin.
+
+Valentin · 18 décembre · [Troisième passe solo](retour-solo-2026-12-18.md) terminée dans Studio, 487/487. Course, abris, silhouette et rythme.
+
+Valentin · 18 décembre · [Deuxième passe solo](retour-solo-2026-12-18.md) terminée dans Studio. Lampe, défibrillateur, abris, limites et première adaptation jouable de la Faucheuse. Import Blender complet à faire.
+
+Valentin · 18 décembre · [Correctifs solo sur la base v157](retour-solo-2026-12-18.md) terminés en Édition, 487/487. Validation manuelle et confirmation de sauvegarde cloud restantes.
+
 | Système | Chef de projet | Conversation | Depuis | Statut |
 |---|---|---|---|---|
 | Assets objets (phase 9) : modèles Blender (defibrillator, battery, lamp, fuse ×4, brake-crank, code-locker, plank), fichiers dans `assets/objects/` sur la branche `assets-objets-phase9`. **Aucune intégration au jeu** (ni PropFactory ni carte) ; import Studio par Abderrahim, rangement dans `ReplicatedStorage/Assets/objects/` seulement | Abderrahim | Décor et ambiance | 7 déc. 2026 | En pause : 3 assets faits (defibrillator, battery, torch), à réimporter avec « Upload to Roblox » (meshes non chargés chez Valentin) avant les suivants |
@@ -65,6 +79,16 @@ Les essais en Play solo, avec avatars pilotés et sur iPhone 13 simulé sont con
 - [ ] **Éclairage et performances sur mobile** — vérifier la lisibilité des objets sous G1, mesurer la fluidité et activer le réglage réel de réduction des mouvements pour confirmer la lueur fixe.
 - [ ] **Avec Valentin et le modèle définitif** — contrôler les quatre appuis, les contacts avec le toit, le ballast et le tablier, les prises aux fenêtres, le saut et la réception sans traversée des parois. Vérifier que le regard intérieur reste limité aux fenêtres latérales et que les six abris protègent du balayage.
 
+## Monstre 02 — passation de Valentin du 17 décembre 2026
+
+**Première version retenue par Valentin le 17 décembre.** La [V4.9](../assets/entities/monster-02/README.md) réunit les trois prises, le contre-regard, le balayage interrompu et l’inspection oblique. Garder ce périmètre jusqu’au bilan des tests avec Abderrahim. Les probabilités et les seuils de la simulation restent à ajuster en jeu.
+
+**Pour les tests avec Abderrahim.** [Mesures des wagons et du monstre](monstre-02-dimensions.md) · [Bilan, stocks de planches et variantes à tester](revue-2026-12-17.md) · [Sept fiches illustrées](last-stop-fiches.pdf) · [Essai cachettes et pannes](essai-cachettes-et-pannes.md). Garder la version actuelle comme référence. Les variantes sont des propositions, sans modification de Studio.
+
+**Maquettes Blender.** [Films, sources et contrôles](../assets/entities/monster-02/README.md). Trois prises retenues par Valentin, à la fenêtre, à la main sur le pont et à distance par fil noir. Lancer vers le milieu du pont, mise à terre et possibilité de réanimation. Vérifier la zone de chute dans la place réelle.
+
+**Contre-regard dès la mi-partie.** Deux extinctions brèves des yeux en plein scan, sans clic. Les battements du joueur proche accélèrent en cas de détection. Les interrompre à la mise à terre pour laisser la place au son du chantier 7. Entités secondaires hostiles reportées après les essais de difficulté.
+
 ## Problèmes connus à traiter
 
 | # | Problème | Signalé par | Conversation prévue |
@@ -79,6 +103,7 @@ Les essais en Play solo, avec avatars pilotés et sur iPhone 13 simulé sont con
 
 | Système | Chef de projet | Conversation | Date | Ctrl+S fait |
 |---|---|---|---|---|
+| Invites de ramassage et localisation. [Bilan des essais et correction](essais-solo-154.md). Sauvegarde préalable dans ServerStorage.Backups.V0_3_154_avant_invites_langue. | Valentin | Essais solo | 17 déc. 2026 | Oui, version cloud 157, sans publication |
 | **Chantier 7 — 7A à 7D validés par Abderrahim.** 14 sources modifiées et 7 créées dans Studio. Sauvegarde `ServerStorage.Backups.V0_3_Chantier7_avant` de 27 sources vérifiée avant modification. [Bilan et contrôles restants](#chantier-7--bilan-et-contrôles-restants). | Abderrahim | Systèmes de jeu | 16 déc. 2026 | Oui (version cloud 153, sans publication) |
 | **Chantier 6D validé par Abderrahim le 16 décembre 2026.** Les quatre sources sauvegardées dans `ServerStorage.Backups.V0_3_Chantier6D_avant` ont été contrôlées avant intervention. **D7** — `BridgeService` et `BridgeService_Test` incluent les derniers 1,26 stud de plancher dans les 6 studs de largeur de l’ouverture P1 du A. La jonction, la rampe et les côtés restent dehors. À X = 3050,90 et Z = 0, sur le plancher, le même essai solo donne désormais `Aboard` et la victoire. **D8** — `RepairClient` et `Subtitles` respectent `SoundCaptions` pour le klaxon et la chute de batterie. Option désactivée par défaut, annonces radio conservées. `LockerUI` inchangé. Sur iPhone 13 simulé en paysage, saisie 7–8–9, `ERR` sans doublon et vérification de l’option dans les deux états. **421/421 après corrections.** Sources vérifiées avant le Ctrl+S, empreintes de la carte inchangées. | Abderrahim | Décor et ambiance | 16 déc. 2026 | Oui, version cloud 146 le 16 déc. 2026, sans publication |
 | **Chantier 6D — diagnostic initial sur v143, avant D7 et D8.** Contrôle des 6 arrivées, 8 portes, 42 points des rampes et 6 abris. Aller-retour sans saut, croisement d’avatars pilotés, batterie transportée, déposée et reprise sur les deux pentes. Trois parties solo pilotées en Play, 20 fenêtres, planche, lampe, casier et levier. Victoire en cabine, collision au seuil puis collision avec arrivée du train accélérée. Retour au quai et nettoyage de G1 vérifiés. Le plancher du A commençait à X = 3050,10 et la zone intérieure à X = 3051,36. Le sous-titre du klaxon recouvrait 20,75 pixels de la rangée 7–8–9. Ces deux constats ont conduit à D7 et D8. | Abderrahim | Décor et ambiance | 16 déc. 2026 | Diagnostic sur la version 143 |

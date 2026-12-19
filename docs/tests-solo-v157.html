@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAST STOP — Solo v157</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:950px;padding:18px;background:#0b1521;color:#eef3f8;font:16px/1.5 system-ui}h1{margin:0}small,strong,summary{color:#ffd17d}summary{cursor:pointer;font-weight:700;padding:16px}details{margin:12px 0;background:#142639;border-radius:8px}article{padding:14px 16px;border-top:1px solid #354554}article p{margin:5px 0;color:#ccdae7}input,select,button,textarea{font:inherit;border:1px solid #53718a;background:#0b1722;color:inherit;border-radius:5px;padding:8px;max-width:100%}input,textarea{width:100%}button{background:#ffcb6b;color:#101926;font-weight:bold;cursor:pointer}nav{background:#0b1521;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:8px}section{display:grid;grid-template-columns:145px 1fr;gap:8px}article[data-s="OK"]{border-left:4px solid #52d8b7}article[data-s="Bug"]{border-left:4px solid #ff6767}@media(max-width:550px){section{grid-template-columns:1fr}}
+</style>
+<small>GREYSPAN RAIL　 /　 LAST STOP　 /　 SOLO V157</small>
+<h1>Essais solo sur PC</h1>
+<p>Fais trois manches sur le même serveur. Pour la première, garde les autres blocs fermés si tu veux découvrir les objectifs seul. Les blocs 05 et 06 sont facultatifs. Si un événement ne se produit pas, laisse le contrôle en attente.</p><label>Session, avatar et langue<input id="team" placeholder="Date · version · avatar · langue Roblox"></label>
+<nav><strong id="score"></strong><button id="save">Exporter le bilan</button></nav>
+<small id="status">Notes locales dans ce navigateur. Exportez avant de fermer ou de changer de version.</small>
+<div id="list"></div>
+<label>Bilan libre<textarea id="endnote" rows="4" placeholder="Temps de fin, moment le plus stressant, temps morts, envie de rejouer /10, problème le plus urgent"></textarea></label>
+<script>
+const groups=[
+["01　Démarrage et première manche sans aide",
+"Dans LAST STOP, ouvre Output, active le son puis choisis Test et appuie sur F5. Monte seul dans le wagon B.|Tu apparais au quai avec ton avatar. Le départ se déclenche seul. Vérifie l’intro, les sous-titres et l’arrivée sur le pont.",
+"Au début de la survie, regarde le temps et les billets. Lance un chrono si tu veux mesurer ta partie.|11 minutes, deux billets, deux pièces de levier et aucune panne supplémentaire. L’absence de panne de batterie ou de fusibles est normale.",
+"Essaie de gagner sans ouvrir le guide ci-dessous. Note le premier moment où tu ne sais plus quoi faire pendant plus de 20 secondes.|Note le lieu, l’indice recherché, ta première réaction au monstre, le résultat et le temps restant. Si tu bloques, ouvre le bloc 02.",
+"Après le résultat, reste dans la simulation et remonte dans B.|Retour au quai, commandes actives et nouvelle manche sans objet conservé. Ne fais pas Maj+F5 entre les manches."],
+["02　Guide de victoire et contrôles du levier · à lire après la première tentative",
+"Dans A, trouve le tableau de bord, le carnet du conducteur et le casier à lampes. Note le numéro du casier et ses trois chiffres.|Le carnet est lisible. F allume et éteint la lampe après récupération. Vérifie la langue et les textes coupés.",
+"Dans B, ouvre le clavier du casier indiqué. Essaie un mauvais code, éloigne-toi puis reviens taper le bon, zéro initial compris.|Erreur lisible, fermeture quand tu pars, nouvelle saisie possible. La poignée sort une seule fois. La radio ne masque pas les chiffres.",
+"Fouille B au pied des sièges et dans les porte-bagages pour trouver la bielle. Essaie de ramasser, lâcher avec G et reprendre chaque pièce.|L’invite correspond à l’objet visé. Note tout problème de portée en hauteur. Si la bielle est au sol, laisse le test en hauteur pour une autre manche.",
+"Rapporte les pièces une par une dans la cabine de A. Utilise les rampes sans sauter. Interromps une pose à mi-chemin puis termine-la.|La pose prend 1,5 s. Aucune pièce perdue ou doublée. Chaque emplacement installé est reconnaissable.",
+"Réarme le levier pendant quelques secondes, relâche, puis reprends.|Les progrès de réarmement sont conservés. Compte environ 15 s de travail au total.",
+"Tire pendant 2 s puis lâche. Recommence et maintiens 3 s. Reste dans A jusqu’au départ.|Le premier essai ne lance rien. Le second déclenche un seul compte à rebours de 18 s. Surveille les mains et la caméra. Prévois plus de 21 s avant l’arrivée du train pour ce dernier tirage.",
+"Attends la fin et rejoue sur le même serveur.|Victoire si tu pars à temps dans A. Vérifie que le levier, les billets, les planches et les messages sont remis à zéro. Un tirage identique peut survenir."],
+["03　Deuxième manche · Regard, cachettes et planches",
+"Repère les quatre planches dans B. À une vitre non condamnée, reste immobile pendant une vraie inspection. À la suivante, déplace-toi franchement si tu peux prendre le risque.|En v157, le mouvement compte derrière la vitre. Note la fenêtre, la visibilité du faisceau et le délai pour réagir.",
+"Pose une planche sur une vitre de B puis une autre dans A. Essaie la même fenêtre deux fois. Observe une inspection si elle survient.|Une planche consommée par nouvelle fenêtre, protection conservée durant la manche. La vitre voisine reste exposée.",
+"Traverse le pont par les deux côtés, à la marche puis en courant avec Maj gauche. Passe les rampes et les sièges arrachés.|Pas de saut obligatoire ni de coincement. Sur le pont, l’immobilité à découvert ne protège pas.",
+"Rejoins un abri avant le balayage et écoute les indices sonores. Termine la manche comme tu veux.|Vérifie si tu comprends d’où vient le danger. Distingue une frappe avant l’arrivée à couvert d’une frappe reçue derrière l’obstacle."],
+["04　Troisième manche · Chute et récupération",
+"Prends une pièce ou une planche. Reste à découvert au centre du pont jusqu’à une frappe.|L’objet tombe. À terre, l’invite de ramassage disparaît et la touche E ne récupère rien. Écoute le cœur et vérifie la lisibilité de l’écran.",
+"Attends sans bouger environ 10 s. Si l’objet est encore à portée, reprends-le dès ton relevé puis cours à couvert.|Un seul relevé automatique. L’invite doit revenir sans quitter la zone. Note le temps pour récupérer l’objet et atteindre un abri.",
+"Retourne volontairement à découvert avec l’objet jusqu’à la deuxième chute.|Défaite sans deuxième relevé. Pas d’invite de ramassage à l’écran de fin ni de son bloqué au quai.",
+"Remonte dans B une dernière fois pour vérifier la réinitialisation. Termine la simulation avec Maj+F5 quand tu as fini.|Deux billets à la nouvelle manche. Note les erreurs rouges de Output et exporte ton bilan."],
+["05　Facultatif · Les six abris sur plusieurs manches",
+...[1,2,3,4,5,6].map(i=>'Abri '+i+' · Numérote les abris sur une capture en partant de B vers A. Indique côté et position. Attends un balayage qui traverse réellement la zone.|Reste entièrement derrière l’obstacle. Note le résultat et la direction du faisceau. Sans balayage, indique À refaire.')],
+["06　Facultatif · Fins alternatives",
+"Dans une manche dédiée, tire le levier puis sors de A avant la fin des 18 s. Reste vivant hors de A.|Collision si A est vide au départ. Distingue ce cas d’une défaite par deuxième chute.",
+"Dans une autre manche, survis sans déclencher le départ jusqu’à l’expiration des 11 minutes.|Collision suivie du retour au quai. Si tu meurs avant la fin, indique À refaire."]]
+const $=id=>document.getElementById(id),key='laststop-v157-solo-01'
+let state={}
+try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+const rows=[]
+function update(){
+ state.team=$('team').value;state.endnote=$('endnote').value
+ let done=0,bugs=0
+ for(const [id,title,step,sel,note,art] of rows){
+ state[id]=[sel.value,note.value];art.dataset.s=sel.value
+ if(sel.value==='OK'||sel.value==='Bug')done++
+ if(sel.value==='Bug')bugs++
+ }
+ $('score').textContent=done+' / '+rows.length+' vérifiés · '+bugs+' bugs'
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('status').textContent='Stockage local indisponible. Exportez le bilan avant de fermer.'}
+}
+for(const id of ['team','endnote'])$(id).value=state[id]||''
+for(const [g,[title,...steps]] of groups.entries()){
+ const d=document.createElement('details');d.open=g===0;d.innerHTML='<summary>'+title+'</summary>'
+ for(const [i,step] of steps.entries()){
+ const id=(g+1)+'.'+(i+1),[task,expected]=step.split('|'),a=document.createElement('article')
+ a.innerHTML='<strong>'+id+'</strong> '+task+'<p>'+expected+'</p><section><select aria-label="Résultat '+id+'"><option>Non testé</option><option>OK</option><option>Bug</option><option>À refaire</option></select><input aria-label="Note '+id+'" placeholder="Temps restant, lieu, constat, capture"></section>'
+ const sel=a.querySelector('select'),note=a.querySelector('input')
+ if(state[id])[sel.value,note.value]=state[id]
+ rows.push([id,title,step,sel,note,a]);d.append(a)
+ }
+ $('list').append(d)
+}
+document.addEventListener('input',update);update()
+$('save').onclick=()=>{
+ update();let out=['# LAST STOP · Solo v157',state.team,$('score').textContent]
+ for(const [id,title,step,sel,note] of rows){
+ if(id.endsWith('.1'))out.push('## '+title)
+ out.push('**'+id+' · '+sel.value+'** '+step.replace('|',' — ')+'\n\n'+note.value)
+ }
+ out.push('## Bilan',state.endnote)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n\n')],{type:'text/markdown;charset=utf-8'}));a.download='last-stop-solo-'+Date.now()+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+</script></html>
+
