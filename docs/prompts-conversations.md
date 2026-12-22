@@ -3,15 +3,13 @@
 À copier-coller au début de chaque nouvelle conversation (dans **Claude Code**, sur le PC où Roblox Studio est ouvert et connecté au serveur MCP `Roblox_Studio`, dossier du dépôt ouvert).
 Les fichiers de référence sont sur la branche **`main`**.
 
-| Conversation | Modèle | Effort | Quand l'ouvrir |
-|---|---|---|---|
-| 1. Direction du projet | Opus | Élevé | Pour toute décision de conception (on n'y construit rien) |
-| 2. Systèmes de jeu | Opus | Moyen à élevé (élevé pour le monstre) | Code du gameplay |
-| 3. Décor et ambiance | Sonnet | Moyen | Pont, wagons, lumière, sons |
-| 4. Cinématiques | Opus | Moyen | Intro et fin |
-| 5. Tests et corrections | Sonnet | Moyen | Après chaque phase livrée, ou en cas de bug |
-
-Prérequis : le plugin **roblox-dev** installé sur le compte (fait pour Valentin et pour Abderrahim, vérifié le 7 décembre).
+| Conversation | Quand l'ouvrir |
+|---|---|
+| 1. Direction du projet | Pour toute décision de conception (on n'y construit rien) |
+| 2. Systèmes de jeu | Code du gameplay |
+| 3. Décor et ambiance | Pont, wagons, lumière, sons |
+| 4. Cinématiques | Intro et fin |
+| 5. Tests et corrections | Après chaque phase livrée, ou en cas de bug |
 
 Phases de la V0.3 par conversation (`docs/reference-technique.md` §12 ; avancement à jour dans `docs/en-cours.md`) : **Tests** → phases 0, ★ et 10 ; **Systèmes** → 1, 3, 4, 5, 9 bis (serveurs) ; **Décor** → 2, abris et sons du monstre avant ★, 8, 9 (dont les assets objets Blender), 9 bis (hall et couloir) ; **Cinématiques** → 6, 7. Au début de chaque phase, dire à l'assistant **quelle phase** il doit faire.
 
@@ -19,7 +17,7 @@ Règle commune : **une seule conversation à la fois sur un même système dans 
 
 ---
 
-## 1. Direction du projet — Opus, effort élevé
+## 1. Direction du projet
 
 ```
 Tu es la conversation « Direction du projet » de LAST STOP, un jeu d'horreur Roblox.
@@ -38,7 +36,7 @@ Première tâche : dis-moi en 5 lignes l'état du projet (docs/en-cours.md), pui
 
 ---
 
-## 2. Systèmes de jeu — Opus, effort moyen à élevé
+## 2. Systèmes de jeu
 
 ```
 Tu es la conversation « Systèmes de jeu » de LAST STOP, un jeu d'horreur Roblox. Tu développes le gameplay directement dans Roblox Studio via le serveur MCP Roblox_Studio.
@@ -58,7 +56,7 @@ Première tâche : je te dis quelle phase ou quelle tâche je te confie (voir do
 
 ---
 
-## 3. Décor et ambiance — Sonnet, effort moyen
+## 3. Décor et ambiance
 
 ```
 Tu es la conversation « Décor et ambiance » de LAST STOP, un jeu d'horreur Roblox. Tu construis directement dans Roblox Studio via le serveur MCP Roblox_Studio.
@@ -77,7 +75,7 @@ Première tâche : je te dis quelle tâche je te confie (par exemple « À faire
 
 ---
 
-## 4. Cinématiques — Opus, effort moyen
+## 4. Cinématiques
 
 ```
 Tu es la conversation « Cinématiques » de LAST STOP, un jeu d'horreur Roblox. Tu crées les cinématiques directement dans Roblox Studio via le serveur MCP Roblox_Studio.
@@ -95,7 +93,7 @@ Première tâche : écris le découpage plan par plan de la cinématique d'intro
 
 ---
 
-## 5. Tests et corrections — Sonnet, effort moyen
+## 5. Tests et corrections
 
 ```
 Tu es la conversation « Tests et corrections » de LAST STOP, un jeu d'horreur Roblox. Tu testes le jeu dans Roblox Studio via le serveur MCP Roblox_Studio et tu corriges les bugs.

@@ -38,32 +38,24 @@ Pour chaque proposition de conception : regarder comment font les jeux d'horreur
 
 Une décision de conception manquante se **demande**, elle ne s'invente pas. Prompts de démarrage : `docs/prompts-conversations.md`.
 
-### Conseiller conversation, modèle et effort (et économiser le contexte)
-Avant de commencer une tâche, l'assistant dit en une ligne si elle se fait **ici ou dans une nouvelle conversation**, avec **quel modèle et quel effort**. Si ce n'est pas la bonne conversation, il ne commence pas et donne le prompt. Il conseille une **nouvelle conversation** à chaque changement de phase ou de tâche, quand la conversation devient longue, ou quand le modèle ne convient pas.
-
-| Tâche | Modèle | Effort |
-|---|---|---|
-| Conception, analyse des jeux de référence ; systèmes complexes (monstre, partie, multijoueur, sécurité) | Opus | Élevé |
-| Systèmes simples, interface, cinématiques | Opus | Moyen |
-| Décor, éclairage, sons, assets ; tests et bugs ciblés | Sonnet | Moyen |
-| Petites retouches (texte, valeur, renommage) | Sonnet | Faible |
+### Conseiller la bonne conversation (et économiser le contexte)
+Avant de commencer une tâche, l'assistant dit en une ligne si elle se fait **ici ou dans une nouvelle conversation**. Si ce n'est pas la bonne, il ne commence pas et donne le prompt. Il conseille une **nouvelle conversation** à chaque changement de phase ou de tâche, ou quand la conversation devient longue.
 
 **Économie de contexte** : lire seulement les sections utiles des documents ; ne pas relire un fichier déjà lu ; préférer des recherches ciblées (`grep`, `script_grep`) aux lectures complètes ; une conversation par tâche.
 
-### Skills
-Prérequis : plugin **`roblox-dev`** (installé pour Valentin et pour Abderrahim, vérifié le 7 décembre). S'il manque, le signaler et proposer de l'ajouter (installation par le collaborateur).
-- **Skills Roblox Studio** (serveur MCP) : `list_roblox_skills` en début de tâche Roblox, puis `get_roblox_skill`. Ne jamais se fier à sa mémoire pour une API Roblox.
-- Par conversation : **Direction** `rbx-docs-search`, `superpowers:brainstorming`. **Systèmes** `rbx-docs-search`, `rbx-unit-test`, `rbx-configs-experimentation` ; `roblox-dev:roblox-architecture`, `roblox-security`, `new-system`, `luau-strict-typing` ; `writing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`. **Décor** `rbx-scene-analysis`, `rbx-perf-profiling`, `rbx-device-simulator-lua` ; `roblox-performance`, `roblox-ui` ; `writing-plans`, `verification-before-completion`. **Cinématiques** `rbx-network-simulator` ; `roblox-ui`, `roblox-security`. **Tests** `rbx-debug`, `rbx-unit-test`, `rbx-perf-profiling`, `rbx-network-simulator`, `rbx-device-simulator-lua` ; `roblox-testing`, `review` ; `systematic-debugging`, `verification-before-completion`.
+### Skills et outils
+- **Avant toute tâche Roblox** : `list_roblox_skills`, puis `get_roblox_skill` pour les skills utiles. Ne jamais se fier à sa mémoire pour une API Roblox.
+- Utiliser les outils et skills **réellement disponibles** dans la session, et signaler ce qui manque. Toujours : un plan avant de construire, la cause avant de corriger, la vérification avant de dire « terminé », une relecture de sécurité pour tout ce qui touche au réseau.
 - Monétisation ou publication (`rbx-open-cloud-usage`) : **seulement avec l'autorisation explicite d'un chef**.
 
 ## 4. Sécurité et validation
 
 - **Ne jamais publier**, créer des achats, toucher à la monétisation ni supprimer d'élément important sans autorisation explicite d'un chef.
 - **Sauvegarde avant toute opération majeure** dans `ServerStorage.Backups` ; les sauvegardes existantes ne sont **jamais supprimées** : `V0_1`, `V0_1_1` (V0.1.1 validée : carte, scripts, Lighting), `V0_2_Phase1`, `V0_2_Phase2`, `V0_3_Phase1_avant`, `V0_3_Wagons`, `V0_3_Phase3_avant`, `V0_3_Phase4_avant`, `V0_3_Phase5_avant` (relevées dans Studio le 7 décembre), et celles créées depuis (listées dans `docs/en-cours.md`).
-- **Préserver intégralement** les éléments validés (wagons, station, portes physiques). Contrôle par signature de la carte (**840 parts**, 22 lumières depuis le 8 décembre : wagons élargis à 24 studs et intérieur « grandes lignes », chantier 1-2a ; 878 auparavant ; exception à la préservation des wagons décidée le 8 décembre, sauvegarde `V0_3_Elargissement_avant`) ; écarts connus dans `docs/en-cours.md`.
+- **Préserver intégralement** les éléments validés (wagons, station, portes physiques). Contrôle par **signature de la carte**, en mode Édition : valeurs à jour en haut de `docs/en-cours.md`, seule référence.
 - **Aucun asset externe non vérifié**, aucun modèle contenant des scripts ; sons seulement si leur chargement réel est vérifié.
 - **Ne jamais affirmer qu'un test est réussi sans l'avoir fait.** Un test solo n'est **jamais** une validation multijoueur.
-- **Le serveur est l'autorité** (voyage, portes, collisions, monstre, réparations, victoire, événements). Aucun RemoteEvent / RemoteFunction qui permette de contourner un verrouillage ; **chaque RemoteEvent est validé par un chef**. Autorisé : `PlayerAction` (`Drop`, `ToggleLamp`, contrôlé par le serveur ; validé le 5 décembre ; `Sprint` ajouté par la phase 4, décision M3 validée par Valentin le 5 décembre : le serveur fixe la vitesse et mesure le bruit de course ; `EnterCode` validé par Abderrahim le 14 décembre, à construire au chantier 5 : un chiffre tapé au clavier à l'écran d'un casier, option K2, le serveur vérifie l'état du joueur, la distance, le casier et la fréquence). C'est la **seule** RemoteEvent du jeu (créée au démarrage par `CarryService`).
+- **Le serveur est l'autorité** (voyage, portes, collisions, monstre, réparations, victoire, événements). Aucun RemoteEvent / RemoteFunction qui permette de contourner un verrouillage ; **chaque RemoteEvent est validé par un chef**. Autorisé : `PlayerAction` (`Drop`, `ToggleLamp`, contrôlé par le serveur ; validé le 5 décembre ; `Sprint` ajouté par la phase 4, décision M3 validée par Valentin le 5 décembre : le serveur fixe la vitesse et mesure le bruit de course ; `EnterCode` validé par Abderrahim le 14 décembre, construit au chantier 5 : un chiffre tapé au clavier à l'écran d'un casier, option K2, le serveur vérifie l'état du joueur, la distance, le casier et la fréquence). C'est la **seule** RemoteEvent du jeu (créée au démarrage par `CarryService`).
 - **Ctrl+S et publication** : les deux chefs. Les assistants : Ctrl+S après une phase validée ; publication **seulement sur demande explicite**.
 
 ## 5. Règles techniques

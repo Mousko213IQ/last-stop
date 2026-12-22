@@ -131,3 +131,9 @@ Décisions d'Abderrahim, avec les détails dans `docs/conception.md` §1, §3, �
 - **Anatomie du monstre (15 décembre, Valentin)**. Planche à quatre membres validée, avec deux bras et deux pattes arrière. Accord pour l’étude des dimensions. Les cotes proposées attendent une validation distincte.
 - **Gabarit du monstre (15 décembre, Valentin)**. Cotes acceptées pour la première modélisation sous réserve du contrôle des calculs, effectué. Le repli du cou en saut et la représentation des frappes lointaines restent à étudier.
 - **Modèle du monstre (15 décembre, Valentin)**. V2 retenue pour le squelette Blender. Le nom reste ouvert.
+
+## 22 décembre 2026 (Abderrahim, « Direction du projet »)
+
+- **Nettoyage des consignes de travail**. `CLAUDE.md` et `docs/prompts-conversations.md` ne prescrivent plus de modèle ni de niveau d'effort, ni d'inventaire de plugins. Remplace sur ce point la demande de Valentin du 3 décembre ; le conseil sur la bonne conversation reste.
+- **Signature de la carte** : une seule référence, en haut de `docs/en-cours.md`.
+- **Protocole de test V0.3** marqué périmé, contenu conservé.
