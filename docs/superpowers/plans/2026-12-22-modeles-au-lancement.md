@@ -12,7 +12,7 @@
 - [x] Fabrication sur le serveur, vérification chez le joueur, repli en blocs
 - [x] Voile de la Mue avec le vrai modèle
 - [x] Essais en Play solo, iPhone simulé, échec forcé
-- [ ] Validation par Valentin de la fabrication sur le serveur
+- [x] Validation par Valentin de la fabrication sur le serveur et de l'apparence en jeu
 - [ ] Essai à plusieurs et sur un vrai téléphone
 
 ## Scripts Studio

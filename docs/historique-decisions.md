@@ -153,6 +153,7 @@ Détail : [fiches de jeu](fiches/README.md). La conception §5 (« inoffensives 
 ## 22 décembre 2026 (Valentin, vrais modèles des entités)
 
 - **Modèles fabriqués au lancement**. Le Veilleur, le Lest et la Mue sont fabriqués par le jeu, comme la peau de la Faucheuse, sans envoi d'asset. Remplace l'autorisation d'envoi du même jour. L'apparence validée dans Blender ne change pas, tout reste éteint.
-- **À valider par Valentin** : la fabrication se fait sur le serveur, qui transmet le résultat aux joueurs, et non sur chaque écran. La Faucheuse occupe tout le budget disponible chez le joueur.
+- **Fabrication sur le serveur**, qui transmet le résultat aux joueurs, et non sur chaque écran : validée par Valentin. La Faucheuse occupe tout le budget disponible chez le joueur.
+- **Apparence en jeu** validée par Valentin. Améliorations possibles plus tard.
 
 Détail : [fabrication au lancement](../assets/entities/export-commun/README.md#fabrication-au-lancement) et [plan](superpowers/plans/2026-12-22-modeles-au-lancement.md).
