@@ -1,5 +1,7 @@
 # Protocole de test LAST STOP, version 2 (8 déc. 2026, après relecture de GitHub et de Studio)
 
+> **Périmé, conservé comme trace (22 décembre 2026).** Écrit avant les wagons élargis et les chantiers 1-2b à 7. Pour les essais actuels, suivre les contrôles restants de [`en-cours.md`](en-cours.md).
+
 Remplace la version 1. Textes joueur relevés dans les modules de Studio (ils doivent tous être en anglais).
 
 ## Ce qui a changé depuis la version 1 (GitHub, PR n° 27 du 8 déc.)

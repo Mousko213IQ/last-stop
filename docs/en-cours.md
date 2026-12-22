@@ -2,6 +2,10 @@
 
 Règles : `CLAUDE.md` §14 (« Une seule version du monde »). **Avant de modifier Studio, l'assistant vérifie ce tableau et s'y inscrit ; à la fin, il passe la ligne à « terminé ».** Si un système est déjà pris par l'autre chef de projet, il ne commence pas.
 
+## Signature de référence de la carte
+
+Relevée dans Studio **en mode Édition** le 22 décembre 2026, `PlaceVersion` 176 : `Workspace.Map` **890 pièces, 22 lumières**, dont `Map.Train` **530** ; `Workspace.Pont` **286 pièces**, dont 16 pour les 4 abris (294 et 6 abris avant les corrections de Valentin du 18 décembre). À mettre à jour ici à chaque changement validé de la carte.
+
 ## En cours
 
 Valentin · 19 décembre · Faucheuse, accélération des frappes et marche sur le toit terminées dans Studio. En solo, le fil frappe après 0,91 s (0,78 s en fin de partie) et les prises proches après 1,40 s (1,20 s en fin de partie). En Play solo sur le wagon B, marche de 16 studs avec appuis alternés, esquive par déplacement immédiat de 10 studs, capture sur place, une seule touche puis réveil sans blocage. 493/493 tests réussis. Sauvegarde Studio avant modification dans ServerStorage.Backups.Solo165_Whip.
