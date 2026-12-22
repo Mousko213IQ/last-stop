@@ -157,3 +157,8 @@ Détail : [fiches de jeu](fiches/README.md). La conception §5 (« inoffensives 
 - **Apparence en jeu** validée par Valentin. Améliorations possibles plus tard.
 
 Détail : [fabrication au lancement](../assets/entities/export-commun/README.md#fabrication-au-lancement) et [plan](superpowers/plans/2026-12-22-modeles-au-lancement.md).
+
+## 22 décembre 2026 (Abderrahim, « Direction du projet », report)
+
+- **Conception mise à jour** à la demande d'Abderrahim avec les décisions de Valentin du même jour : entités secondaires (§5), lampe et Mue (§6), activation en attente (§10), vue à la première personne (§13). `Look` et `Struggle` ajoutés aux actions autorisées de `CLAUDE.md` §4.
+- **Restent ouverts** (§11) : les réglages de Valentin des 18 et 19 décembre, à garder ou non après les essais, et les maillages fabriqués par le code, à trancher avant l'ouverture au public.
