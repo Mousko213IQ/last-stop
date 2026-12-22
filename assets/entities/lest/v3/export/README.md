@@ -1,6 +1,14 @@
 # Le Lest V3 · fichiers pour Roblox
 
-Import non essayé dans Roblox. Marche à suivre, repère et limites : [partie commune](../../../export-commun/README.md).
+**Dans le jeu**, le modèle est fabriqué au lancement, sans envoi d'asset : [fabrication, mesures et limites](../../../export-commun/README.md#fabrication-au-lancement). L'import des FBX n'a pas été essayé.
+
+![Le Lest au garde-corps, main fermée sur la cheville](en-jeu.jpg)
+
+Vu en Play solo le 22 décembre 2026 : tenue de la cheville, en première personne, vue de l'extérieur et sur iPhone simulé. Le bras s'étire jusqu'à la vraie cheville sans trou. Corps et bras gardent les couleurs éclaircies du jeu.
+
+En jeu, le bras forme une pièce à part (`Lest_Main`), pour garder sa propre couleur : 5 pièces au lieu de 4. Les autres poses sont sur la [planche commune](../../../export-commun/poses-en-jeu.jpg).
+
+## Fichiers et comparaison Blender
 
 ![Source, FBX relu et blocs](comparaison.jpg)
 
@@ -9,6 +17,7 @@ Import non essayé dans Roblox. Marche à suivre, repère et limites : [partie c
 | `Lest.fbx` | Modèle et squelette, sans animation |
 | `animations/Lest_*.fbx` | Une animation par fichier |
 | `LestPoses.luau` | Les mêmes animations en poses par os (39 000 caractères) |
+| `LestGeometry.luau` | Géométrie compacte utilisée dans le jeu |
 | `LestBlocs.luau` | Repli : 41 blocs natifs qui suivent les poses |
 
 **9 670 triangles**, contre 20 252 dans la source. **36 os**, contre 169 objets animés. Au repos : 4,55 × 6,66 × 4,25 studs, dont environ 4 sous le tablier.

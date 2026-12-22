@@ -1,6 +1,14 @@
 # La Mue V2 · fichiers pour Roblox
 
-Import non essayé dans Roblox. Marche à suivre, repère et limites : [partie commune](../../../export-commun/README.md).
+**Dans le jeu**, le modèle est fabriqué au lancement, sans envoi d'asset : [fabrication, mesures et limites](../../../export-commun/README.md#fabrication-au-lancement). L'import des FBX n'a pas été essayé.
+
+![La Mue ouverte sur son pilier dans le wagon B](en-jeu.jpg)
+
+Vue en Play solo le 22 décembre 2026 : cocon, réveil, ailes ouvertes et voile devant la caméra, en première personne, en vue normale et sur iPhone simulé. Formes et couleurs conformes.
+
+Deux différences avec Blender : la fente ivoire s'élargit au réveil, comme sur les blocs, et `Mue_Regard` ne s'affiche jamais, car la version courte de `MuePoses` placée dans le jeu garde cette marque éteinte. Les antennes ont leur épaisseur d'origine, plus fine que celle des blocs.
+
+## Fichiers et comparaison Blender
 
 ![Source, FBX relu et blocs](comparaison.jpg)
 
@@ -9,6 +17,7 @@ Import non essayé dans Roblox. Marche à suivre, repère et limites : [partie c
 | `Mue.fbx` | Modèle et squelette, sans animation |
 | `animations/Mue_*.fbx` | Une animation par fichier |
 | `MuePoses.luau` | Les mêmes animations en poses par os, et la visibilité des marques (91 000 caractères) |
+| `MueGeometry.luau` | Géométrie compacte utilisée dans le jeu |
 | `MueBlocs.luau` | Repli : 30 blocs natifs, un groupe `Cocon` et un groupe `Ouvert` |
 
 **484 triangles**, contre 376 dans la source : les marques plates ont reçu une épaisseur. **36 os**. Cocon : 0,83 × 3,31 studs. Ouverte : **4,85 studs** de large. **Origine au point d'accroche**, sous le porte-bagages.

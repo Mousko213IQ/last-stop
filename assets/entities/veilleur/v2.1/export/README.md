@@ -1,6 +1,12 @@
 # Le Veilleur V2.1 · fichiers pour Roblox
 
-Import non essayé dans Roblox. Marche à suivre, repère et limites : [partie commune](../../../export-commun/README.md).
+**Dans le jeu**, le modèle est fabriqué au lancement, sans envoi d'asset : [fabrication, mesures et limites](../../../export-commun/README.md#fabrication-au-lancement). L'import des FBX n'a pas été essayé.
+
+![Le Veilleur dans le wagon B, pose de saisie](en-jeu.jpg)
+
+Vu en Play solo le 22 décembre 2026 : marche, observation et saisie, en première personne, en vue normale et sur iPhone simulé. Silhouette et anneau conformes ; le corps paraît noir uni, ses facettes ne se voient pas dans la lumière rouge.
+
+## Fichiers et comparaison Blender
 
 ![Source, FBX relu et blocs](comparaison.jpg)
 
@@ -9,6 +15,7 @@ Import non essayé dans Roblox. Marche à suivre, repère et limites : [partie c
 | `Veilleur.fbx` | Modèle et squelette, sans animation |
 | `animations/Veilleur_*.fbx` | Une animation par fichier |
 | `VeilleurPoses.luau` | Les mêmes animations en poses par os (46 000 caractères) |
+| `VeilleurGeometry.luau` | Géométrie compacte utilisée dans le jeu |
 | `VeilleurBlocs.luau` | Repli : 45 blocs natifs qui suivent les poses |
 
 **2 004 triangles**, comme la source. **34 os**. Au repos : 5,38 × 10,38 studs (largeur, hauteur). Origine au sol, entre les pieds.
