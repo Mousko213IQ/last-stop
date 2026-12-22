@@ -5,7 +5,7 @@
 | Point | Règle |
 |---|---|
 | Où | Un seul wagon à la fois, jamais sur le pont |
-| Abri | La cabine du wagon A : il n'y entre pas et n'y saisit personne (validé par Valentin le 22 décembre) |
+| Abri | Toute la cabine du wagon A : il n'y vise ni n'y saisit personne, et s'en va après 8 s si le wagon est vide hors de la cabine (abri validé par Valentin le 22 décembre) |
 | Quand | Après la première traversée, jamais pendant un répit de la Faucheuse |
 | Signal | Gouttes, puis silhouette au bout du wagon, une main sur un siège |
 | Parade | Un seul joueur qui le regarde le fige ; ou quitter le wagon |
@@ -26,7 +26,7 @@
 
 **Regard (`Look`)** : le client envoie seulement les changements « je le regarde / je ne le regarde plus », vers le centre de l'écran. Le serveur vérifie wagon, distance, obstacles et fréquence, avec une tolérance de 0,3 s. Pas de saisie si un regard vient d'arriver. Un tricheur ne peut que le figer.
 
-## Dans Studio : construit et éteint (22 décembre 2026, version 190)
+## Dans Studio : construit et éteint (22 décembre 2026, version 190 ; abri complet, version 202)
 
 **Essayer en Play dans Studio** : attribut `VeilleurPreview` = vrai sur Workspace, ou `DebugBridge:Invoke("Veilleur", true)`. Puis `DebugBridge:Invoke("VeilleurGo", "B")` (ou `"A"`) lance une visite tout de suite ; `VeilleurState` et `VeilleurStop` complètent. Sans effet dans une partie publiée.
 
@@ -50,6 +50,7 @@
 ### Contrôles
 
 - **Suite complète, éteint** : 590/590 (517 avant), dont 59 tests du Veilleur, 6 de la règle commune, 8 du lecteur de poses. 1 à 6 joueurs **simulés** : ce n'est pas un vrai duo.
+- **Abri, version 202** : 678/678 avec le Lest et la Mue. En Play solo, un joueur qui passe la porte pendant le geste de saisie y échappe.
 - **Éteint, en partie** : aucune présence, aucun état publié ; les messages `Look` sont ignorés.
 - **Allumé, Play solo** : gouttes, silhouette, marche, gel en 0,1 s environ, reprise 0,3 s après, départ à 3 s de regard, saisie de 3 s, retour debout, protection de 4 s, planche lâchée, lampe éteinte, dynamo interrompue à 11,8 % sans perte, gel de 7 s pendant un regard de la Faucheuse, puis balayage 1,6 s après la saisie. Une visite est aussi partie toute seule dans une partie normale. Mort et fin de partie pendant une tenue : joueur rendu.
 - **Vues** : première personne, vue normale, iPhone simulé (750 × 381).
