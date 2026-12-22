@@ -5,6 +5,7 @@
 | Point | Règle |
 |---|---|
 | Où | Un seul wagon à la fois, jamais sur le pont |
+| Abri | La cabine du wagon A : il n'y entre pas et n'y saisit personne (validé par Valentin le 22 décembre) |
 | Quand | Après la première traversée, jamais pendant un répit de la Faucheuse |
 | Signal | Gouttes, puis silhouette au bout du wagon, une main sur un siège |
 | Parade | Un seul joueur qui le regarde le fige ; ou quitter le wagon |
@@ -38,7 +39,6 @@
 | Sujet | Choix |
 |---|---|
 | Sièges | Il n'en reste parfois que 2 par wagon. Sans dossier libre assez loin, il se tient au bout du wagon, bras pendant |
-| Cabine du wagon A | Hors d'atteinte : le linteau (7,5 studs) est plus bas que lui. Un joueur au levier est à l'abri |
 | Rythme | Première visite 25 à 60 s après la première traversée, puis 50 à 90 s entre deux. Une visite dure 60 s au plus |
 | Signal | 2,6 s de gouttes, puis 3 s immobile. Il n'apparaît jamais sous un regard ; après 14 s il renonce et la visite ne compte pas |
 | Geste de saisie | Commence à 4,6 studs, 1,47 s avant le contact. S'éloigner ou le regarder l'arrête |
