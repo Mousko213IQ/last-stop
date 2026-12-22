@@ -1,6 +1,6 @@
 # LAST STOP — Document de conception
 
-> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées puis tranchées par Valentin et Abderrahim le 7 décembre, M5 à M12 validées explicitement ; 8 décembre, conversation « Direction du projet » : demandes de Valentin validées par Abderrahim : wagons élargis à 24 studs et intérieur « grandes lignes », pont à 40 studs, cabine du conducteur, levier à reconstruire, objets plus lisibles, cohérence « train »). Décrit **le jeu** (ce qu'on construit et pourquoi).
+> Mise à jour du 2 décembre 2026 (décisions sur le départ, la mort, l'équilibrage et la durée validées par Valentin et Abderrahim ; 3 décembre : pannes, wagon B, transport d'objets, lampes, monstre, mises à terre et accessibilité validés par Valentin ; cinématique d'intro, monde complet, mode solo, écart des wagons, direction artistique, règles des assets et expérience de jeu (§13) décidés par Valentin le 3 décembre ; 5 décembre : embarquement dans le wagon B, règles du départ, décompte du quai, hall de gare et serveurs de partie décidés par Valentin dans la conversation « Systèmes de jeu » ; 4 et 5 décembre, conversation « Direction du projet » : quai fermé par le décor, textes du jeu en anglais, allée des wagons élargie ; phase 1 de la V0.3 validée avec le réglage « seul sur le serveur = train solo », lampes dans le wagon A et veilleuses de secours dans le wagon B ; plan de la phase 3 : victoire d'équipe, réparations à deux sur les postes longs, fusibles, comptes à rebours, planches ; 7 décembre, conversation « Direction du projet » : report des décisions des phases 4 (monstre, M1 à M12) et 5 (mort, R1 à R12) validées par Valentin les 5 et 6 décembre, contradictions avec le texte existant signalées puis tranchées par Valentin et Abderrahim le 7 décembre, M5 à M12 validées explicitement ; 8 décembre, conversation « Direction du projet » : demandes de Valentin validées par Abderrahim : wagons élargis à 24 studs et intérieur « grandes lignes », pont à 40 studs, cabine du conducteur, levier à reconstruire, objets plus lisibles, cohérence « train » ; 22 décembre : première personne et trois entités secondaires, décidées par Valentin, construites et éteintes). Décrit **le jeu** (ce qu'on construit et pourquoi).
 > Les **règles de travail** de l'assistant sont dans [`CLAUDE.md`](../CLAUDE.md).
 > Statut de chaque point : **Validé** (décidé par l'équipe), **Proposé** (à valider), **Plus tard** (hors première version).
 
@@ -174,8 +174,27 @@ Construit en phase 4 (valeurs de `MonsterDefinitions`) : pauses entre deux actio
 - **Sous-titres qui indiquent la direction** de chaque son du monstre (ex. « ⟵ pas sur le toit », « BOUM ⟶ »). **Construits en phase 4** (M4), en attendant les vrais sons. **Désactivés par défaut depuis le 14 décembre** (demande de Valentin, validée par Abderrahim) : les vrais sons sont là, les sous-titres deviennent une option d'accessibilité (attribut `SoundCaptions`, pour le futur menu de réglages).
 - **Vibration sur mobile** pour les chocs et les secousses.
 
-### Petites entités de pression (idée de Valentin) — Proposé, à détailler
-Des créatures secondaires **inoffensives ou presque** (ex. des **rats**) qui mettent la pression, comme Screech dans DOORS (le « psst » qui surgit dans les pièces sombres). Règles à définir (où, quand, signal, parade, dégâts éventuels) en restant fidèle au principe « un signal, une parade ».
+### Entités secondaires (décidé le 22 décembre, Valentin) — Validé, construites et éteintes
+Remplace les « petites entités de pression, inoffensives ou presque » (idée des rats). Trois créatures **gênent, retiennent ou exposent** les joueurs ; **aucune ne met à terre directement**. La Faucheuse (le monstre principal) reste la menace centrale.
+
+| Entité | Où | Ce qu'elle fait | Signal | Parade |
+|---|---|---|---|---|
+| **Le Veilleur**, complice de la Faucheuse | Un wagon à la fois, jamais le pont | Avance quand personne ne le regarde ; tient un joueur 3 s, puis le bruit attire la Faucheuse vers ce wagon | Gouttes, puis silhouette au bout du wagon | Un seul joueur qui le regarde le fige ; quitter le wagon ; la cabine du A est un abri |
+| **Le Lest** | Garde-corps du pont, entre les wagons | Attrape la cheville et retient le joueur, exposé au balayage suivant s'il ne se libère pas | Câble qui grince, crochet qui racle, puis masse sombre | Rester à plus de 4 studs du garde-corps ; sinon lutte (2 appuis réussis) ou aide d'un coéquipier |
+| **La Mue** | Porte-bagages des wagons | Réveillée par une lampe : ailes devant la vue 2,5 s et 20 s de lampe en moins | Antennes qui tremblent et froissement, 1,5 s | Éteindre ou détourner sa lampe |
+
+| Joueurs | Visites du Veilleur | Saisies du Lest | Cocons de la Mue |
+|---|---|---|---|
+| 1 | 1 | 1 | 1 |
+| 2-3 | 2 | 2 | 2 |
+| 4-6 | 3 | 3 | 3 |
+
+**Règles communes**
+- **Une seule active à la fois**, jamais pendant la première traversée, les 2 dernières minutes, les 18 s du départ ou la fin de partie.
+- **La Faucheuse est prioritaire** : aucune entité n'impose une parade contraire à la sienne au même moment.
+- **Le regard compte pour le Veilleur seulement** : la caméra du joueur le signale, le serveur contrôle le wagon, la distance et les obstacles. Pour la Faucheuse, rien ne change : la caméra ne compte pas.
+- **Livrées éteintes**. Un chef décide de les allumer, après le bilan de difficulté (essai solo d'Abderrahim, puis duo).
+- Valeurs de départ, **à régler en jouant**. Détail, choix de construction à valider et limites : [fiches de jeu](fiches/README.md).
 
 ### Plus tard
 - **Gyrophares réactifs** (option G3, idée du 14 décembre, à essayer après le test ★) : les gyrophares du wagon B accélèrent quand le monstre s'énerve et ralentissent au répit ; un signal de plus à lire, avec les faux signaux.
@@ -248,6 +267,7 @@ Chaque panne suit le même chemin : **un indice dans le wagon A → un objet dan
 - **Première version** : un **casier du conducteur** dans le wagon A contient **autant de lampes que de joueurs**.
 - La lampe se **fixe à l'épaule** (mains libres) ; elle est **inutilisable pendant le transport de la batterie** (deux mains).
 - **Allumer sa lampe rend visible** : une lampe allumée derrière une fenêtre attire le regard du monstre, qu'elle bouge ou non (M6, retenu le 7 décembre : la fenêtre devient prioritaire pour son prochain regard). Choix permanent entre voir (wagon B dans le noir) et rester discret.
+- **Une lampe allumée peut aussi réveiller la Mue** (décidé le 22 décembre, Valentin ; entité éteinte pour l'instant, §5) : une deuxième raison de l'éteindre.
 - **Départ sans lampe** (décidé le 5 décembre, Valentin) : la partie commence dans le wagon B, **sans lampe**. La **première traversée** va du B sombre vers le A éclairé, que l'on voit par les fenêtres : un but évident, qui sert aussi de tutoriel. Le directeur du monstre reste **calme** pendant cette première traversée. Les lampes restent dans le casier du conducteur du wagon A.
 - **Plus tard** : boutique avant la partie, façon DOORS (voir §10).
 
@@ -403,6 +423,9 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 ### Avant le premier test public (décidé le 5 décembre)
 - **Hall de gare et un serveur réservé par partie** (§2, « Hall et serveurs de partie »), avec train d'équipe et train solo. Le premier test entre amis peut se faire sans.
 
+### Construit, en attente d'activation (22 décembre)
+- **Première personne** (§13) et **trois entités secondaires** (§5). Éteintes dans la place en ligne ; à allumer sur décision d'un chef après le bilan de difficulté.
+
 ### Ensuite
 - Fragments d'histoire (peu coûteux, donnent envie de rejouer) — tôt.
 - Équilibrage solo et 6 joueurs, aides en solo (volets, fusée, radio).
@@ -429,7 +452,7 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 1. *(En partie résolu le 8 décembre : téléportation dans le même serveur pour l'instant, noir du tunnel conçu comme point de coupure, §3.)* Faisabilité technique de la cinématique : décor qui défile, téléportation du train et des joueurs vers le pont dans le noir du tunnel, transition directe de la caméra vers le jeu (§3). À valider par les conversations « Systèmes de jeu » et « Cinématiques ». Avec la cible du 5 décembre, la téléportation devient un **changement de serveur** (hall → partie) : sa durée et son rendu dans le noir du tunnel sont à vérifier.
 2. **Histoire** : qui est le monstre, pourquoi « LAST STOP », que racontent les fragments d'histoire ? En réflexion (Valentin et Abderrahim). Non bloquant avant la phase 9.
-3. **Nom du monstre** (nom de travail : « le Gardien ») : en réflexion. Non bloquant avant la phase 9.
+3. **Nom du monstre** (noms de travail : « le Gardien », puis « la Faucheuse » dans les documents et les scripts depuis décembre) : en réflexion. Non bloquant avant la phase 9.
 4. Aides au solo (volets, fusée, radio) : plus tard (§8).
 5. ~~**Départ dans le wagon B, lampes dans le wagon A**~~ : **résolu le 5 décembre** (Valentin) : les lampes restent dans le wagon A, départ du B sans lampe, veilleuses de secours dans le B (§6).
 6. ~~**Sens des coups sur le toit pendant la cinématique**~~ : **résolu le 8 décembre** (Abderrahim, « Cinématiques ») : du wagon A vers le wagon B, le monstre se rapproche des joueurs (§3).
@@ -437,6 +460,8 @@ Objectif : savoir si le jeu fait peur et donne envie de rejouer.
 
 8. **Taille des avatars** (option B validée le 15 décembre). Viser une taille commune d'environ 5 studs. Vérifier en jeu la compatibilité des apparences, le passage des portes, les abris et la visibilité par les fenêtres.
 9. **Introduction déjà vue** (option C validée le 15 décembre, à intégrer avec la phase 9 bis). Le serveur conserve dans un DataStore le fait que chaque joueur a terminé l'introduction. Le hall transmet le contexte du groupe au serveur de partie via `TeleportData`. Seule la sauvegarde persistante fait foi pour la progression. La version courte (~20 s) est réservée aux groupes dont tous les membres ont déjà vu l'introduction. Sinon, le groupe voit la version complète de 59 s.
+10. **Réglages de Valentin du 18 et du 19 décembre, en essai dans le jeu** et pas encore dans ce document : lampe de 120 s avec 4 recharges partagées de 60 s, accroupissement, 4 abris au lieu de 6, trois prises de la Faucheuse, frappes plus rapides (les délais de M2, §5, ne sont plus ceux du jeu). À reporter ici ou à annuler après le bilan de difficulté. Détail : [retour solo du 18 décembre](retour-solo-2026-12-18.md) et [Faucheuse](../assets/entities/monster-02/README.md).
+11. **Maillages fabriqués par le code** (Faucheuse et entités secondaires) : gardés pour les essais (Valentin, 22 décembre). À trancher avant l'ouverture au public, car Roblox demande de ne pas charger depuis le code de contenu proche d'un asset ([annonce](https://devforum.roblox.com/t/4541898)).
 
 > Résolu le 3 décembre : écart entre les wagons (100 studs, §4) ; mode solo (minimum 1 joueur, §2 et §8) ; découpage en phases (`CLAUDE.md` §12) ; expérience de jeu (§13).
 
@@ -553,6 +578,13 @@ Les limites propres à Roblox (par modèle importé) sont à vérifier dans sa d
 ### Serveurs
 - **Première partie jouable** (jusqu'au test entre amis) : **un seul train par serveur**, **6 joueurs maximum**.
 - **Cible avant le premier test public** (décidé le 5 décembre, remplace « plusieurs trains par serveur : plus tard ») : **grand hall + un serveur réservé par partie** (§2, « Hall et serveurs de partie ») ; hall ~20 à 30 joueurs, partie 6 joueurs.
+
+### Vue du joueur (décidé le 22 décembre, Valentin) — Validé, construite et éteinte
+- **Première personne verrouillée pendant la partie**, bras et mains visibles. La bascule se fait dans le noir de l'intro.
+- **Caméra libre** sur le quai et pour les spectateurs.
+- Aucune règle de repérage, de vitesse ou de difficulté ne change.
+- **Confort** : l'horizon reste stable, les balancements sont légers et s'arrêtent avec l'option « mouvements réduits ».
+- À vérifier avant de l'allumer pour tous : confort sur un vrai téléphone, partie à deux. Détail et choix à valider : [fiche](fiches/premiere-personne.md).
 
 ### Apprentissage
 - Le joueur **apprend en jouant**, comme dans DOORS : pas de tutoriel imposé.

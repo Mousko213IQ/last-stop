@@ -4,10 +4,10 @@ Décisions de Valentin, 22 décembre 2026. **Toutes les valeurs sont des points 
 
 | Fiche | Rôle | État |
 |---|---|---|
-| [Première personne](premiere-personne.md) | Vue du joueur pendant la partie | À construire, étape 1 |
-| [Le Veilleur](veilleur.md) | Complice de la Faucheuse, dans les wagons | À construire, étape 2 |
-| [Le Lest](lest.md) | Retient la cheville sur le pont | À construire, étape 3 |
-| [La Mue](mue.md) | Attirée par la lampe, porte-bagages | À construire, étape 4 |
+| [Première personne](premiere-personne.md) | Vue du joueur pendant la partie | Construite, éteinte |
+| [Le Veilleur](veilleur.md) | Complice de la Faucheuse, dans les wagons | Construit, éteint |
+| [Le Lest](lest.md) | Retient la cheville sur le pont | Construit, éteint |
+| [La Mue](mue.md) | Attirée par la lampe, porte-bagages | Construite, éteinte |
 
 ## Règles communes
 
