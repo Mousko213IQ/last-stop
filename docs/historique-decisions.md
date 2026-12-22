@@ -137,3 +137,15 @@ Décisions d'Abderrahim, avec les détails dans `docs/conception.md` §1, §3, �
 - **Nettoyage des consignes de travail**. `CLAUDE.md` et `docs/prompts-conversations.md` ne prescrivent plus de modèle ni de niveau d'effort, ni d'inventaire de plugins. Remplace sur ce point la demande de Valentin du 3 décembre ; le conseil sur la bonne conversation reste.
 - **Signature de la carte** : une seule référence, en haut de `docs/en-cours.md`.
 - **Protocole de test V0.3** marqué périmé, contenu conservé.
+
+## 22 décembre 2026 (Valentin, première personne et entités)
+
+- **Première personne** retenue pendant la partie après un essai jetable en version 176. Bras et mains visibles. Caméra libre au quai et pour les spectateurs.
+- **Veilleur** : complice de la Faucheuse, regard détecté par la caméra. Nouvelle action `Look` de `PlayerAction` validée.
+- **Lest** : lutte reprise du prototype de navigateur. Nouvelle action `Struggle` de `PlayerAction` validée.
+- **Mue** : attirée par la lampe allumée.
+- **Livraison** : construction dans la place en ligne, tout éteint jusqu'au bilan de difficulté. Ordre : première personne, Veilleur, Lest, Mue.
+- **Modèles** : envoi des trois entités sur Roblox autorisé, sans publication de la place.
+- **Autonomie** : en cas d'imprévu, option la plus simple et réversible, notée puis validée par Valentin.
+
+Détail : [fiches de jeu](fiches/README.md). La conception §5 (« inoffensives ou presque ») est à mettre à jour par « Direction du projet ».
