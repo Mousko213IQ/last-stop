@@ -5,10 +5,10 @@
 | Point | Règle |
 |---|---|
 | Où | Porte-bagages d'un wagon, jamais juste au-dessus d'un poste de réparation ou d'une pièce indispensable |
-| Réveil | Un joueur à moins de 12 studs garde sa lampe allumée sur elle pendant 1 s |
+| Réveil | Un joueur à moins de 16 studs garde sa lampe allumée sur elle pendant 1 s |
 | Signal | Les antennes tremblent, froissement, pendant 1,5 s |
 | Parade | Éteindre la lampe ou la détourner avant l'ouverture |
-| Effet | Six ailes ouvertes devant le joueur pendant 2,5 s, et 20 s de lampe en moins |
+| Effet | Six ailes ouvertes devant le joueur, **immobile** pendant 2,5 s, et 20 s de lampe en moins |
 | Ensuite | Elle se referme et change de place ; 60 s de repos |
 
 | Joueurs | Cocons dans la partie |
@@ -21,7 +21,7 @@
 
 **Intérêt** : la lampe attire déjà la Faucheuse aux fenêtres. La Mue ajoute une deuxième raison de l'éteindre.
 
-**Allumée pour tous par Valentin le 24 décembre 2026, version 242.** La suite décrit la livraison du 22 décembre, entité éteinte.
+**Allumée pour tous par Valentin le 24 décembre 2026, version 242.** **Version 244, même jour, après son essai** : portée de 12 à 16 studs, réveil de près, victime immobile. La suite décrit la livraison du 22 décembre, entité éteinte.
 
 ## Dans Studio : construit et éteint (22 décembre 2026, version 201)
 
@@ -49,7 +49,7 @@ Réglages provisoires, tous modifiables.
 | Repos | Le cocon disparaît pendant les 60 s, puis revient ailleurs, à 16 studs au moins des joueurs |
 | Après une parade | Il garde sa place et reste calme 5 s |
 | Latence | L'ouverture arrive 1,7 s après le début du signal, soit 0,2 s de marge |
-| Juste dessous | À moins de 4,8 studs environ, la lampe ne le réveille pas |
+| Juste dessous | Depuis le 24 décembre (version 244), la lampe le réveille même de tout près, sauf pile dessous ; avant, rien à moins de 4,8 studs |
 | Faucheuse | Si elle interrompt une ouverture, les 20 s de lampe restent perdues |
 | Places de secours | Faute de mieux, un cocon peut pendre devant une vitre au bout du wagon |
 | Voile | Chez la victime seulement, une petite Mue s'ouvre devant la caméra : moitié de la largeur de l'écran au plus. Toujours en blocs |
