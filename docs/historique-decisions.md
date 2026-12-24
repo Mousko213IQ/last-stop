@@ -162,3 +162,32 @@ Détail : [fabrication au lancement](../assets/entities/export-commun/README.md#
 
 - **Conception mise à jour** à la demande d'Abderrahim avec les décisions de Valentin du même jour : entités secondaires (§5), lampe et Mue (§6), activation en attente (§10), vue à la première personne (§13). `Look` et `Struggle` ajoutés aux actions autorisées de `CLAUDE.md` §4.
 - **Restent ouverts** (§11) : les réglages de Valentin des 18 et 19 décembre, à garder ou non après les essais, et les maillages fabriqués par le code, à trancher avant l'ouverture au public.
+
+## 24 décembre 2026 (Valentin, cinématique d'intro)
+
+- **Construction de l'intro autorisée avant le test ★**, alors que le plan V0.3 la plaçait après.
+- **Intro livrée éteinte** : tant que `MatchDefinitions.Phases.Intro.Enabled` vaut `false`, le jeu garde son fondu de 4 s.
+- **Fin de l'intro sur la vue actuelle du joueur** : derrière lui, ou première personne si elle est allumée.
+- **Arrêt après l'étape 2** (serveur et 9 plans en formes simples) pour juger le rythme. Décor, vrai modèle, sons et version courte définitive attendent son accord.
+
+**Reste ouvert** : à la fin de l'intro le monstre court vers le wagon A (découpage du 8 décembre), mais la partie commence avec lui sur le toit du wagon B (`MonsterDefinitions.Start.Wagon`). Rien n'a été changé ; un chef doit choisir A ou B.
+
+**Retours de Valentin après essai (même jour)** : « pas mal », avec quatre corrections demandées et faites (départ du train, fente sous le toit, impact du monstre, démarche). Valentin demande que cette session **ne fasse que l'intro** ; Abderrahim s'occupe de la suite.
+
+**Deuxièmes retours de Valentin (même jour)** : lumières qui clignotent plus vite et une qui casse ; détachement du wagon A à revoir ; saut du monstre plus naturel (jambes pliées, impact au départ et à l'arrivée) ; **textes de bruits retirés de l'intro** (ils restent une option, éteinte par défaut). Il propose un **modèle de voix féminine** façon annonce de gare pour les stations : à recevoir, puis à choisir avec des droits d'utilisation clairs.
+
+### Nouveau déroulé de l'intro (24 décembre 2026, Valentin)
+
+Remplace sur ces points le découpage validé par Abderrahim le 8 décembre :
+- **Coups sur le toit retirés** : rien ne tremble ni ne clignote avant le tunnel. Seule l'annonce grésille puis déraille.
+- **Le train entre normalement et en entier dans le tunnel**, plan fixe extérieur plus long.
+- **La Faucheuse attend au-dessus de la sortie** et saute sur le toit du wagon B, vue de côté.
+- **Les joueurs sont éjectés de leurs sièges**, caméra face à eux ; lumières affolées au choc, puis noir et alarme.
+- **L'attelage casse sans second saut** : elle reste sur le wagon B.
+- Plan des pattes gardé, plus court. Le joueur se relève avant de reprendre la main.
+- Durée : 58 s ; version courte de 20 s (tunnel, saut, choc, attelage, reprise).
+
+### Sons et voix de l'intro (24 décembre 2026, Valentin)
+
+- **Bruits et voix de l'annonce validés à l'oreille par Valentin** en Play solo, version 234.
+- **Voix** : deux phrases en anglais générées par Valentin avec ElevenLabs, effet haut-parleur « léger ». La première s'arrête avant le nom de la gare, pas encore choisi.
