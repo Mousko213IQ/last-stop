@@ -41,7 +41,7 @@
 | Téléphone | Bouton « PULL » de 108 pixels à la place du saut ; l'appui compte dès le toucher |
 | Manette | Bouton A pour lutter, X pour aider |
 | Première personne | La vue reste libre. Les jambes du joueur tenu apparaissent ; il faut baisser les yeux pour voir la main |
-| Sons | Câble et crochet de la bibliothèque Roblox : ils chargent et se jouent, mais personne ne les a jugés à l'oreille |
+| Sons | Signal : échelle qui grince sous l'eau (9120335254, choix de Valentin, 24 décembre), puis le crochet. Se jouent en jeu ; équilibre pas encore jugé à l'oreille |
 
 ### Contrôles
 

@@ -45,7 +45,7 @@
 | Joueur entre les sièges | Atteint jusqu'à 8,4 studs, puis ramené dans l'allée et soulevé de 1,6 stud |
 | Bruit | Gardé en mémoire par la Faucheuse jusqu'à sa prochaine action, 40 s au plus |
 | Couleurs | Ivoire assombri (136, 106, 76), car celui de l'export devenait blanc bleuté en jeu. Encre bleu nuit pour rester visible |
-| Son | Aucun son de goutte dans le projet : il manque pour prévenir un joueur qui a le dos tourné |
+| Son | Murmure (9114228524, choix de Valentin, 24 décembre) quand il apparaît, puis plus grave quand il saisit ; sous-titre `[Whispering]`. Toujours aucun son pour les gouttes |
 
 ### Contrôles
 

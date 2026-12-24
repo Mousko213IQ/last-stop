@@ -195,3 +195,4 @@ Remplace sur ces points le découpage validé par Abderrahim le 8 décembre :
 ## 24 décembre 2026 (Valentin, session « Intro »)
 
 - **Le jeu se joue uniquement en première personne**, quai et écran de fin compris. Remplace « caméra libre sur le quai » (22 décembre). Allumé en version 239. `docs/conception.md` reste à mettre à jour par « Direction du projet ».
+- **Cris choisis à l'oreille** : Faucheuse, métal qui se tord (« pas mal ») ; Veilleur, murmure de démon ; Lest, échelle qui grince sous l'eau ; Mue, ailes d'insectes. Posés en version 241. Les trois entités restent éteintes.

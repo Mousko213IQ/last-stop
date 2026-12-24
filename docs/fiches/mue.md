@@ -57,7 +57,7 @@ Réglages provisoires, tous modifiables.
 | Couleurs | Éclaircies pour rester lisibles la nuit |
 | Modèle importé | Version courte des poses : repliée et ouverte, avec un passage direct |
 | Textes | `[Dry rustling]` au signal, `Its wings drained your lamp.` à l'ouverture |
-| Sons | Froissement et ouverture de la bibliothèque Roblox : ils chargent, mais personne ne les a jugés à l'oreille |
+| Sons | Signal : ailes d'insectes (9113977489, choix de Valentin, 24 décembre) ; ouverture inchangée. Se jouent en jeu ; équilibre pas encore jugé à l'oreille |
 
 **Limite connue** : le serveur connaît la direction du corps, pas la hauteur du regard. Un joueur tourné vers le cocon mais qui regarde ses pieds est compté comme l'éclairant.
 
