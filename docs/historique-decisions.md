@@ -203,3 +203,5 @@ Remplace sur ces points le découpage validé par Abderrahim le 8 décembre :
 - **Conception mise à jour** à la demande d'Abderrahim avec les décisions de Valentin du même jour : nouveau déroulé de l'intro (§3), entités allumées et cris (§5), état du projet (§10), première personne partout (§13).
 - **Wagon où commence la Faucheuse** : le wagon B. Le nouveau déroulé la laisse sur le B, comme `MonsterDefinitions.Start.Wagon` ; la question ouverte par la session « Intro » n'a plus lieu d'être.
 - **Restent ouverts** (§11) : la fente sous le plafond des wagons et les droits de la voix de l'annonce.
+
+Retours d'essai du 24 décembre 2026 (Valentin, version 244) : la **Mue** doit immobiliser sa victime ; la **Faucheuse** doit attraper le joueur vu par une fenêtre ; le **Veilleur** ne doit pas disparaître sans que rien ne se passe. Réglages choisis par l'assistant, **à confirmer après un nouvel essai** : visée qui suit la cible jusqu'à 0,2 s de l'impact ; Mue à 16 studs, 2,5 s d'immobilité ; Veilleur en solo, 2 visites et 8 s de regard. `docs/conception.md` §5 est à mettre à jour par « Direction du projet ».
