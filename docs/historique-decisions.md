@@ -186,3 +186,8 @@ Remplace sur ces points le découpage validé par Abderrahim le 8 décembre :
 - **L'attelage casse sans second saut** : elle reste sur le wagon B.
 - Plan des pattes gardé, plus court. Le joueur se relève avant de reprendre la main.
 - Durée : 58 s ; version courte de 20 s (tunnel, saut, choc, attelage, reprise).
+
+### Sons et voix de l'intro (24 décembre 2026, Valentin)
+
+- **Bruits et voix de l'annonce validés à l'oreille par Valentin** en Play solo, version 234.
+- **Voix** : deux phrases en anglais générées par Valentin avec ElevenLabs, effet haut-parleur « léger ». La première s'arrête avant le nom de la gare, pas encore choisi.
