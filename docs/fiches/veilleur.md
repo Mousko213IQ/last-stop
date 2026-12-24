@@ -26,6 +26,8 @@
 
 **Regard (`Look`)** : le client envoie seulement les changements « je le regarde / je ne le regarde plus », vers le centre de l'écran. Le serveur vérifie wagon, distance, obstacles et fréquence, avec une tolérance de 0,3 s. Pas de saisie si un regard vient d'arriver. Un tricheur ne peut que le figer.
 
+**Allumé pour tous par Valentin le 24 décembre 2026, version 242.** La suite décrit la livraison du 22 décembre, entité éteinte.
+
 ## Dans Studio : construit et éteint (22 décembre 2026, version 190 ; abri complet, version 202)
 
 **Essayer en Play dans Studio** : attribut `VeilleurPreview` = vrai sur Workspace, ou `DebugBridge:Invoke("Veilleur", true)`. Puis `DebugBridge:Invoke("VeilleurGo", "B")` (ou `"A"`) lance une visite tout de suite ; `VeilleurState` et `VeilleurStop` complètent. Sans effet dans une partie publiée.
@@ -45,7 +47,7 @@
 | Joueur entre les sièges | Atteint jusqu'à 8,4 studs, puis ramené dans l'allée et soulevé de 1,6 stud |
 | Bruit | Gardé en mémoire par la Faucheuse jusqu'à sa prochaine action, 40 s au plus |
 | Couleurs | Ivoire assombri (136, 106, 76), car celui de l'export devenait blanc bleuté en jeu. Encre bleu nuit pour rester visible |
-| Son | Aucun son de goutte dans le projet : il manque pour prévenir un joueur qui a le dos tourné |
+| Son | Murmure (9114228524, choix de Valentin, 24 décembre) quand il apparaît, puis plus grave quand il saisit ; sous-titre `[Whispering]`. Toujours aucun son pour les gouttes |
 
 ### Contrôles
 

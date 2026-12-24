@@ -191,3 +191,9 @@ Remplace sur ces points le découpage validé par Abderrahim le 8 décembre :
 
 - **Bruits et voix de l'annonce validés à l'oreille par Valentin** en Play solo, version 234.
 - **Voix** : deux phrases en anglais générées par Valentin avec ElevenLabs, effet haut-parleur « léger ». La première s'arrête avant le nom de la gare, pas encore choisi.
+
+## 24 décembre 2026 (Valentin, session « Intro »)
+
+- **Le jeu se joue uniquement en première personne**, quai et écran de fin compris. Remplace « caméra libre sur le quai » (22 décembre). Allumé en version 239. `docs/conception.md` reste à mettre à jour par « Direction du projet ».
+- **Cris choisis à l'oreille** : Faucheuse, métal qui se tord (« pas mal ») ; Veilleur, murmure de démon ; Lest, échelle qui grince sous l'eau ; Mue, ailes d'insectes. Posés en version 241.
+- **Le Veilleur, le Lest et la Mue sont allumés** (version 242). Remplace « aucune entité hostile de plus avant le bilan de difficulté » (17 décembre) et « livrées éteintes » (22 décembre). `docs/conception.md` §5 reste à mettre à jour par « Direction du projet ».

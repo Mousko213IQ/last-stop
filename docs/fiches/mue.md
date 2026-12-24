@@ -21,6 +21,8 @@
 
 **Intérêt** : la lampe attire déjà la Faucheuse aux fenêtres. La Mue ajoute une deuxième raison de l'éteindre.
 
+**Allumée pour tous par Valentin le 24 décembre 2026, version 242.** La suite décrit la livraison du 22 décembre, entité éteinte.
+
 ## Dans Studio : construit et éteint (22 décembre 2026, version 201)
 
 **Essayer en Play dans Studio** : attribut `MuePreview` = vrai sur Workspace, ou `DebugBridge:Invoke("Mue", true)`. Prendre une lampe, monter dans un wagon du pont et éclairer un cocon, de face, pendant 1 s.
@@ -57,7 +59,7 @@ Réglages provisoires, tous modifiables.
 | Couleurs | Éclaircies pour rester lisibles la nuit |
 | Modèle importé | Version courte des poses : repliée et ouverte, avec un passage direct |
 | Textes | `[Dry rustling]` au signal, `Its wings drained your lamp.` à l'ouverture |
-| Sons | Froissement et ouverture de la bibliothèque Roblox : ils chargent, mais personne ne les a jugés à l'oreille |
+| Sons | Signal : ailes d'insectes (9113977489, choix de Valentin, 24 décembre) ; ouverture inchangée. Se jouent en jeu ; équilibre pas encore jugé à l'oreille |
 
 **Limite connue** : le serveur connaît la direction du corps, pas la hauteur du regard. Un joueur tourné vers le cocon mais qui regarde ses pieds est compté comme l'éclairant.
 

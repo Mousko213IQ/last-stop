@@ -17,6 +17,8 @@
 
 **Réseau (`Struggle`)** : le serveur fixe l'heure de départ et la vitesse du curseur, et juge chaque appui avec une petite tolérance de latence ; un seul appui compté par passage. Le client n'envoie jamais « réussi ».
 
+**Allumé pour tous par Valentin le 24 décembre 2026, version 242.** La suite décrit la livraison du 22 décembre, entité éteinte.
+
 ## Dans Studio : construit et éteint (22 décembre 2026, version 197)
 
 **Essayer en Play dans Studio** : attribut `LestPreview` = vrai sur Workspace, ou `DebugBridge:Invoke("Lest", true)`. Traverser jusqu'au wagon A, puis rester à moins de 4 studs du garde-corps entre les wagons. `DebugBridge:Invoke("LestGo")` lance une attaque tout de suite, à l'emplacement le plus proche ; `LestState` et `LestStop` complètent. Sans effet dans une partie publiée.
@@ -41,7 +43,7 @@
 | Téléphone | Bouton « PULL » de 108 pixels à la place du saut ; l'appui compte dès le toucher |
 | Manette | Bouton A pour lutter, X pour aider |
 | Première personne | La vue reste libre. Les jambes du joueur tenu apparaissent ; il faut baisser les yeux pour voir la main |
-| Sons | Câble et crochet de la bibliothèque Roblox : ils chargent et se jouent, mais personne ne les a jugés à l'oreille |
+| Sons | Signal : échelle qui grince sous l'eau (9120335254, choix de Valentin, 24 décembre), puis le crochet. Se jouent en jeu ; équilibre pas encore jugé à l'oreille |
 
 ### Contrôles
 
