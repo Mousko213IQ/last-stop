@@ -162,3 +162,12 @@ Détail : [fabrication au lancement](../assets/entities/export-commun/README.md#
 
 - **Conception mise à jour** à la demande d'Abderrahim avec les décisions de Valentin du même jour : entités secondaires (§5), lampe et Mue (§6), activation en attente (§10), vue à la première personne (§13). `Look` et `Struggle` ajoutés aux actions autorisées de `CLAUDE.md` §4.
 - **Restent ouverts** (§11) : les réglages de Valentin des 18 et 19 décembre, à garder ou non après les essais, et les maillages fabriqués par le code, à trancher avant l'ouverture au public.
+
+## 24 décembre 2026 (Valentin, cinématique d'intro)
+
+- **Construction de l'intro autorisée avant le test ★**, alors que le plan V0.3 la plaçait après.
+- **Intro livrée éteinte** : tant que `MatchDefinitions.Phases.Intro.Enabled` vaut `false`, le jeu garde son fondu de 4 s.
+- **Fin de l'intro sur la vue actuelle du joueur** : derrière lui, ou première personne si elle est allumée.
+- **Arrêt après l'étape 2** (serveur et 9 plans en formes simples) pour juger le rythme. Décor, vrai modèle, sons et version courte définitive attendent son accord.
+
+**Reste ouvert** : à la fin de l'intro le monstre court vers le wagon A (découpage du 8 décembre), mais la partie commence avec lui sur le toit du wagon B (`MonsterDefinitions.Start.Wagon`). Rien n'a été changé ; un chef doit choisir A ou B.
