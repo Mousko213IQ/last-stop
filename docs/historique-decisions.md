@@ -171,3 +171,5 @@ Détail : [fabrication au lancement](../assets/entities/export-commun/README.md#
 - **Arrêt après l'étape 2** (serveur et 9 plans en formes simples) pour juger le rythme. Décor, vrai modèle, sons et version courte définitive attendent son accord.
 
 **Reste ouvert** : à la fin de l'intro le monstre court vers le wagon A (découpage du 8 décembre), mais la partie commence avec lui sur le toit du wagon B (`MonsterDefinitions.Start.Wagon`). Rien n'a été changé ; un chef doit choisir A ou B.
+
+**Retours de Valentin après essai (même jour)** : « pas mal », avec quatre corrections demandées et faites (départ du train, fente sous le toit, impact du monstre, démarche). Valentin demande que cette session **ne fasse que l'intro** ; Abderrahim s'occupe de la suite.
