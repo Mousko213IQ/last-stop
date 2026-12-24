@@ -2,6 +2,8 @@
 
 **Décision (Valentin, 22 décembre)** : première personne verrouillée pendant la partie, bras et mains visibles, animations plus immersives. Caméra libre sur le quai et pour les spectateurs.
 
+**Mise à jour (Valentin, 24 décembre)** : le jeu est **entièrement en première personne**, quai et écran de fin compris. **Allumée** en version 239. Restent libres la cinématique d'intro (la caméra appartient alors à `IntroClient`, qui remontre le corps du joueur) et la vue d'un joueur mort. Là où la suite de cette fiche dit « éteinte » ou « caméra libre au quai », c'est l'état du 22 décembre.
+
 **État (22 décembre)** : construite et enregistrée dans la place en ligne, **éteinte**. Version 176 avant, 183 après. Rien n'est publié. Plan : [`2026-12-22-premiere-personne.md`](../superpowers/plans/2026-12-22-premiere-personne.md).
 
 ## Allumer, éteindre
