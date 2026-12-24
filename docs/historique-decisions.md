@@ -173,3 +173,5 @@ Détail : [fabrication au lancement](../assets/entities/export-commun/README.md#
 **Reste ouvert** : à la fin de l'intro le monstre court vers le wagon A (découpage du 8 décembre), mais la partie commence avec lui sur le toit du wagon B (`MonsterDefinitions.Start.Wagon`). Rien n'a été changé ; un chef doit choisir A ou B.
 
 **Retours de Valentin après essai (même jour)** : « pas mal », avec quatre corrections demandées et faites (départ du train, fente sous le toit, impact du monstre, démarche). Valentin demande que cette session **ne fasse que l'intro** ; Abderrahim s'occupe de la suite.
+
+**Deuxièmes retours de Valentin (même jour)** : lumières qui clignotent plus vite et une qui casse ; détachement du wagon A à revoir ; saut du monstre plus naturel (jambes pliées, impact au départ et à l'arrivée) ; **textes de bruits retirés de l'intro** (ils restent une option, éteinte par défaut). Il propose un **modèle de voix féminine** façon annonce de gare pour les stations : à recevoir, puis à choisir avec des droits d'utilisation clairs.
